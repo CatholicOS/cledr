@@ -221,6 +221,32 @@ class AddSanctoraleTest(unittest.TestCase):
             self.assertEqual(len(hits), 2, layer)
             self.assertTrue(all(i.startswith(owner) for i in hits))
 
+    def test_a_particular_key_never_joins_another_owners_saved_entry(self):
+        self.add_key("XTestina", {"nl": "HH. Testina en gezellinnen, maagden"}, 7, 9, "nation:XX")
+        registry, _ = self.run_add()
+        self.add_key("YTestina", {"nl": "HH. Testina en gezellinnen, maagden"}, 7, 9, "nation:YY")
+        _, by_id = self.run_add(registry)
+        owner = {k: i.partition(":")[0] for i, e in by_id.items() for k in e["litcal_keys"]}
+        self.assertEqual((owner["XTestina"], owner["YTestina"]), ("xx", "yy"))
+
+    def test_a_key_found_by_a_joined_keys_other_name_joins_its_group(self):
+        # A and B share a Dutch name, B and C an Italian one: one succession, one ID in a single run
+        self.add_key("ATestina", {"nl": "ZZ. Testina en gezellinnen"}, 7, 9, "nation:XX", until=1990)
+        self.add_key("BTestina", {"nl": "ZZ. Testina en gezellinnen", "it": "Beate Testina e compagne"}, 7, 9,
+                     "nation:XX", since=1990, until=2000)
+        self.add_key("CTestina", {"it": "Beate Testina e compagne"}, 7, 9, "nation:XX", since=2000)
+        _, by_id = self.run_add()
+        hits = [i for i, e in by_id.items() if {"ATestina", "BTestina", "CTestina"} & set(e["litcal_keys"])]
+        self.assertEqual(len(hits), 1, hits)
+
+    def test_a_new_reviewed_curated_entry_still_takes_the_keys_of_its_run(self):
+        self.add_key("AGregory", {"it": "San Gregorio Magno, papa"}, 9, 3)
+        self.inventory["keys"]["ZGregory"] = dict(self.inventory["keys"]["AGregory"])
+        self.curated = {"ZGregory": {"id": "gregorius-magnus", "status": "reviewed"}}
+        _, by_id = self.run_add()
+        e = by_id["gregorius-magnus"]
+        self.assertEqual((e["status"], set(e["litcal_keys"]) >= {"AGregory", "ZGregory"}), ("reviewed", True))
+
     def test_a_particular_beatus_and_saint_of_one_owner_are_one_minted_entry(self):
         # Breda: ZZ. Maria Adolfina (beatae) until 2000, HH. Maria Adolfina (saints) after
         self.add_key("ZTestina", {"nl": "ZZ. Testina en gezellinnen, maagden"}, 7, 9, "nation:XX", since=1979, until=2000)

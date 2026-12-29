@@ -207,15 +207,17 @@ def _entry(id_, info, kind, owner, martyrology, match_tier, status, source, note
             "litcal_keys": [], "status": status, "match": match_tier, "note": note}
 
 
-def _place(registry, by_id, key, new):
-    """Put key in the entry with new's ID, or add new; return 1 when an entry was added."""
+def _place(registry, by_id, key, new, frozen=()):
+    """Put key in the entry with new's ID, or add new; return 1 when an entry was added.
+
+    An entry reviewed before this run (its ID in `frozen`) takes no new key."""
     old = by_id.get(new["id"])
     if old is None:
         new["litcal_keys"] = [key]
         registry["entries"].append(new)
         by_id[new["id"]] = new
         return 1
-    if old["status"] != "reviewed" and key not in old["litcal_keys"]:
+    if (old["status"] != "reviewed" or old["id"] not in frozen) and key not in old["litcal_keys"]:
         old["litcal_keys"].append(key)
         old["rite"] = sorted(set(old["rite"]) | set(new["rite"]))
     return 0
@@ -283,11 +285,23 @@ def add_sanctorale(registry, inventory, crmedr, cecdr, curated=None):
         learn(new["id"], key)
 
     group_owner = {}
+    decided_owner = {n["id"]: n["owner"] for _, n in decided}
+
+    def owner_of(id_):
+        if id_.startswith("~"):
+            return group_owner[id_]
+        return by_id[id_]["owner"] if id_ in by_id else decided_owner.get(id_)
+
+    def may_own(id_, owner):
+        # a group of keys still to mint ("~n") is joined only by a key of its own owner, an owned entry by none
+        # of another owner; an ownerless entry is joined by any key
+        if id_.startswith("~"):
+            return group_owner[id_] == owner
+        return owner is None or owner_of(id_) in (None, owner)
 
     def joined(key, info, owner=None):
-        # a group of keys still to mint ("~n") is joined only by a key of its own owner
         ids = {i for ns in _namesets(info) for i in index.get(ns, set())
-               if (not i.startswith("~") or group_owner[i] == owner) and may_join(key, info, i, ns)}
+               if may_own(i, owner) and may_join(key, info, i, ns)}
         return ids.pop() if len(ids) == 1 else None
 
     to_mint = []
@@ -295,10 +309,10 @@ def add_sanctorale(registry, inventory, crmedr, cecdr, curated=None):
     for key, info, owner, general, source in sorted(unmatched, key=lambda u: not u[3]):
         id_ = joined(key, info, None if general else owner)
         if id_ and id_.startswith("~"):
-            members[id_].append(key)
+            learn(id_, key)
             to_mint.append((key, info, owner, source, id_))
         elif id_:
-            members[id_].append(key)
+            learn(id_, key)
             decided.append((key, dict(next((n for k, n in decided if n["id"] == id_), None) or by_id[id_], id=id_)))
         elif general:
             id_, note = _free(propose_slug(_title(info)), taken)
@@ -322,9 +336,10 @@ def add_sanctorale(registry, inventory, crmedr, cecdr, curated=None):
         id_, note = group_id[group]
         decided.append((key, _entry(id_, info, "particular", owner, (), "minted", "draft", source, note)))
     added = 0
+    frozen = {i for i, e in by_id.items() if e["status"] == "reviewed"}
     # a curated decision makes its entry, so that an automatic key of the same new ID only joins it
     for key, new in sorted(decided, key=lambda kn: kn[1]["match"] != "curated"):
-        added += _place(registry, by_id, key, dict(new, rite=sorted(set(new["rite"]) | set(keys[key]["rite"]))))
+        added += _place(registry, by_id, key, dict(new, rite=sorted(set(new["rite"]) | set(keys[key]["rite"]))), frozen)
     return added
 
 
