@@ -282,29 +282,62 @@ def add_sanctorale(registry, inventory, crmedr, cecdr, curated=None):
     for key, new in decided:
         learn(new["id"], key)
 
-    def joined(key, info):
-        ids = {i for ns in _namesets(info) for i in index.get(ns, set()) if may_join(key, info, i, ns)}
+    group_owner = {}
+
+    def joined(key, info, owner=None):
+        # a group of keys still to mint ("~n") is joined only by a key of its own owner
+        ids = {i for ns in _namesets(info) for i in index.get(ns, set())
+               if (not i.startswith("~") or group_owner[i] == owner) and may_join(key, info, i, ns)}
         return ids.pop() if len(ids) == 1 else None
 
     to_mint = []
+    taken = set(by_id) | {n["id"] for _, n in decided}
     for key, info, owner, general, source in sorted(unmatched, key=lambda u: not u[3]):
-        id_ = joined(key, info)
-        if id_:
+        id_ = joined(key, info, None if general else owner)
+        if id_ and id_.startswith("~"):
+            members[id_].append(key)
+            to_mint.append((key, info, owner, source, id_))
+        elif id_:
             members[id_].append(key)
             decided.append((key, dict(next((n for k, n in decided if n["id"] == id_), None) or by_id[id_], id=id_)))
         elif general:
-            new = _entry(propose_slug(_title(info)), info, "sanctorale", None, (), "minted", "provisional", source)
+            id_, note = _free(propose_slug(_title(info)), taken)
+            new = _entry(id_, info, "sanctorale", None, (), "minted", "provisional", source, note)
             decided.append((key, new))
             learn(new["id"], key)
         else:
-            to_mint.append((key, info, owner, source))
-    ids = _minted_ids([(key, owner, _title(info)) for key, info, owner, _ in to_mint], by_id)
-    for key, info, owner, source in to_mint:
-        decided.append((key, _entry(ids[key], info, "particular", owner, (), "minted", "draft", source)))
+            group = f"~{len(group_owner)}"
+            group_owner[group] = owner
+            learn(group, key)
+            to_mint.append((key, info, owner, source, group))
+    # one ID per group of keys to mint: its first key's title decides it
+    firsts = {}
+    for key, info, owner, _, group in to_mint:
+        firsts.setdefault(group, (key, owner, _title(info)))
+    ids = _minted_ids(list(firsts.values()), by_id)
+    group_id = {}
+    for group, (key, _, _) in firsts.items():
+        group_id[group] = _free(ids[key], taken)
+    for key, info, owner, source, group in to_mint:
+        id_, note = group_id[group]
+        decided.append((key, _entry(id_, info, "particular", owner, (), "minted", "draft", source, note)))
     added = 0
-    for key, new in decided:
+    # a curated decision makes its entry, so that an automatic key of the same new ID only joins it
+    for key, new in sorted(decided, key=lambda kn: kn[1]["match"] != "curated"):
         added += _place(registry, by_id, key, dict(new, rite=sorted(set(new["rite"]) | set(keys[key]["rite"]))))
     return added
+
+
+TAKEN = "placeholder taken by another celebration with this title, kept apart: give it its own ID"
+
+
+def _free(id_, taken):
+    """(id, note): `id_` if no other celebration has it, else `id_-2`, `id_-3`, … with a note; the result is taken."""
+    free, note, n = id_, None, 2
+    while free in taken:
+        free, note, n = f"{id_}-{n}", TAKEN, n + 1
+    taken.add(free)
+    return free, note
 
 
 def _minted_ids(candidates, by_id):

@@ -78,6 +78,8 @@ class _Collector:
 def build_inventory(api_root):
     api_root = Path(api_root)
     base = api_root / "jsondata" / "sourcedata" / "rite"
+    if not all((base / rite / "missals").is_dir() for rite in RITES):
+        raise ValueError(f"{api_root} is not a LiturgicalCalendarAPI checkout (no jsondata/sourcedata/rite/*/missals)")
     c = _Collector()
     for rite in RITES:
         for folder in sorted(p for p in (base / rite / "missals").glob("*") if p.is_dir()):
@@ -139,7 +141,11 @@ def main(argv):
     if len(argv) != 2:
         print(__doc__.strip().splitlines()[2].strip(), file=sys.stderr)
         return 2
-    inv = build_inventory(argv[1])
+    try:
+        inv = build_inventory(argv[1])
+    except ValueError as err:
+        print(err, file=sys.stderr)
+        return 2
     OUT.parent.mkdir(exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(inv, fh, ensure_ascii=False, indent=2)

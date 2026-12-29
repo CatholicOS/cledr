@@ -188,11 +188,21 @@ def lint(registry, inventory, crmedr_root, cecdr_root, generated=None):
     return out
 
 
+ALLOW = ROOT / "data" / "lint_allow.json"
+
+
+def allow(findings, allowed):
+    """Findings with the errors `allowed` names ({code: [id, …]}) made warnings: known data to fix elsewhere."""
+    return [f._replace(level="warning") if f.level == "error" and f.id in allowed.get(f.code, ()) else f
+            for f in findings]
+
+
 def main(argv):
     if len(argv) != 3:
         print("usage: lint_registry.py /path/to/crmedr /path/to/cecdr", file=sys.stderr)
         return 2
-    findings = lint(load_registry(), _read(INVENTORY), argv[1], argv[2])
+    allowed = {k: v for k, v in _read(ALLOW).items() if not k.startswith("$")} if ALLOW.is_file() else {}
+    findings = allow(lint(load_registry(), _read(INVENTORY), argv[1], argv[2]), allowed)
     for f in findings:
         print(f"{f.level}: {f.code}: {f.id or '-'}: {f.message}")
     errors = sum(f.level == "error" for f in findings)

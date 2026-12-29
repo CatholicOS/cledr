@@ -37,16 +37,31 @@ REVIEW = ROOT / "data" / "cathopedia_review.json"
 BATCH = 50
 
 
+def _query(params):
+    return urllib.parse.urlencode(sorted({**params, "format": "json"}.items()))
+
+
+def _cache_path(params):
+    return CACHE / f"{hashlib.sha256(_query(params).encode()).hexdigest()}.json"
+
+
 def fetch(params):
-    """The API's answer to `params` (format=json added), from the cache when it has it."""
-    query = urllib.parse.urlencode(sorted({**params, "format": "json"}.items()))
-    path = CACHE / f"{hashlib.sha256(query.encode()).hexdigest()}.json"
+    """The API's answer to `params` (format=json added), from the cache when it has a good one.
+
+    An error answer (rate limit, bad request) raises RuntimeError and is never cached, so no run takes it for "no
+    candidates" or "no such item"; an error found in the cache is dropped and asked again."""
+    path = _cache_path(params)
     if path.is_file():
-        return json.loads(path.read_text(encoding="utf-8"))
-    req = urllib.request.Request(f"{API}?{query}", headers={"User-Agent": USER_AGENT})
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if "error" not in data:
+            return data
+        path.unlink()
+    CACHE.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(f"{API}?{_query(params)}", headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as resp:
         data = json.load(resp)
-    CACHE.mkdir(parents=True, exist_ok=True)
+    if "error" in data:
+        raise RuntimeError(f"Cathopedia: {data['error'].get('code')}: {data['error'].get('info', '')}")
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     return data
 

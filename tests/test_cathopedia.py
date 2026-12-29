@@ -62,6 +62,53 @@ class CheckTest(unittest.TestCase):
         self.assertEqual([len(c["ids"].split("|")) for c in fetch.calls], [50, 50, 20])
 
 
+class FetchTest(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        import cathopedia
+        self.mod = cathopedia
+        self.tmp = Path(tempfile.mkdtemp())
+        self.saved = (cathopedia.CACHE, cathopedia.urllib.request.urlopen)
+        cathopedia.CACHE = self.tmp
+        self.answers = []
+
+        class Resp:
+            def __init__(self, data):
+                self.data = json.dumps(data).encode()
+
+            def read(self, *a):
+                return self.data
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def urlopen(req, timeout=None):
+            return Resp(self.answers.pop(0))
+
+        cathopedia.urllib.request.urlopen = urlopen
+
+    def tearDown(self):
+        import shutil
+        self.mod.CACHE, self.mod.urllib.request.urlopen = self.saved
+        shutil.rmtree(self.tmp)
+
+    def test_an_api_error_is_raised_and_not_cached(self):
+        self.answers = [{"error": {"code": "ratelimited", "info": "slow down"}}, {"entities": {}, "success": 1}]
+        with self.assertRaises(RuntimeError):
+            self.mod.fetch({"action": "wbgetentities", "ids": "Q970"})
+        self.assertEqual(list(self.tmp.iterdir()), [])
+        self.assertEqual(self.mod.fetch({"action": "wbgetentities", "ids": "Q970"}), {"entities": {}, "success": 1})
+
+    def test_a_cached_error_is_fetched_again(self):
+        self.answers = [{"entities": {}, "success": 1}]
+        path = self.mod._cache_path({"action": "wbgetentities", "ids": "Q970"})
+        path.write_text(json.dumps({"error": {"code": "ratelimited"}}), encoding="utf-8")
+        self.assertEqual(self.mod.fetch({"action": "wbgetentities", "ids": "Q970"}), {"entities": {}, "success": 1})
+
+
 class SuggestTest(unittest.TestCase):
     def setUp(self):
         self.crmedr = Crmedr(HERE / "fixtures" / "crmedr")

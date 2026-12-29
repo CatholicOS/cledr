@@ -203,6 +203,32 @@ class AddSanctoraleTest(unittest.TestCase):
         registry, _ = self.run_add()
         self.assertIn("No eulogy matched", self.section(self.report(registry), "Minted"))
 
+    def test_a_curated_decision_wins_over_an_earlier_automatic_key_of_its_id(self):
+        self.add_key("AGregory", {"it": "San Gregorio Magno, papa"}, 9, 3)
+        self.inventory["keys"]["ZGregory"] = dict(self.inventory["keys"]["AGregory"])
+        self.curated = {"ZGregory": {"id": "gregorius-magnus", "martyrology": ["mr:0312-gregorius-magnus"], "note": "curated"}}
+        _, by_id = self.run_add()
+        e = by_id["gregorius-magnus"]
+        self.assertEqual((e["match"], e["martyrology"], e["note"]), ("curated", ["mr:0312-gregorius-magnus"], "curated"))
+
+    def test_a_refused_join_never_shares_its_id(self):
+        for layer, owner in (("missal:propriumdesanctis_2002", ""), ("nation:XX", "xx:")):
+            self.inventory["keys"] = {k: v for k, v in self.inventory["keys"].items() if not k.startswith("Testo")}
+            self.add_key("TestoA", {"la": "Sancti Testoni, abbatis"}, 5, 3, layer)
+            self.add_key("TestoB", {"la": "Sancti Testoni, abbatis"}, 5, 4, layer)
+            _, by_id = self.run_add()
+            hits = [i for i, e in by_id.items() if {"TestoA", "TestoB"} & set(e["litcal_keys"])]
+            self.assertEqual(len(hits), 2, layer)
+            self.assertTrue(all(i.startswith(owner) for i in hits))
+
+    def test_a_particular_beatus_and_saint_of_one_owner_are_one_minted_entry(self):
+        # Breda: ZZ. Maria Adolfina (beatae) until 2000, HH. Maria Adolfina (saints) after
+        self.add_key("ZTestina", {"nl": "ZZ. Testina en gezellinnen, maagden"}, 7, 9, "nation:XX", since=1979, until=2000)
+        self.add_key("HTestina", {"nl": "HH. Testina en gezellinnen, maagden"}, 7, 9, "nation:XX", since=2000)
+        _, by_id = self.run_add()
+        hits = [e for e in by_id.values() if {"ZTestina", "HTestina"} & set(e["litcal_keys"])]
+        self.assertEqual([sorted(e["litcal_keys"]) for e in hits], [["HTestina", "ZTestina"]])
+
     def test_report_tables_are_aligned(self):
         from mint_sanctorale import _table
         out = _table([("`a`", "Święty"), ("`bcd`", "x|y")], ["ID", "Name"])

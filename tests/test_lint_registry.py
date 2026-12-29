@@ -155,6 +155,18 @@ class LintTest(unittest.TestCase):
         bad = {"entries": [entry("x", ["BlX", "StY"]), entry("y", ["StX"])]}
         self.assertEqual([f.code for f in lint(bad, inv, CRMEDR, CECDR, generated={}) if f.level == "error"], ["merge-collision"])
 
+    def test_an_allowed_collision_is_a_warning_and_others_stay_errors(self):
+        from lint_registry import Finding, allow
+        found = [Finding("error", "merge-collision", "x", "m"), Finding("error", "merge-collision", "y", "m"),
+                 Finding("error", "grammar", "x", "m")]
+        out = allow(found, {"merge-collision": ["x"]})
+        self.assertEqual([(f.level, f.code, f.id) for f in out],
+                         [("warning", "merge-collision", "x"), ("error", "merge-collision", "y"), ("error", "grammar", "x")])
+
+    def test_the_allowed_collisions_name_their_api_issue(self):
+        data = json.loads((Path(__file__).resolve().parent.parent / "data" / "lint_allow.json").read_text(encoding="utf-8"))
+        self.assertIn("1336", data["$comment"])
+
     def test_ambiguous_crmedr_slug_is_a_warning(self):
         reg = self.mutate(3, id="ioannes-bonus", martyrology=["mr:0102-ioannes-bonus"])
         findings = [f for f in self.run_lint(reg) if f.code == "ambiguous-slug"]

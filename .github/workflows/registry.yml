@@ -29,7 +29,5 @@ jobs:
         working-directory: cledr
         run: python3 -m unittest discover -s tests
       - name: Lint the registry
-        # two merge collisions are API data to fix (docs/mint-report.md, "Merge collisions"); drop this then
-        continue-on-error: true
         working-directory: cledr
         run: python3 scripts/lint_registry.py ../crmedr ../cecdr

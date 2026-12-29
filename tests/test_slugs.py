@@ -36,5 +36,8 @@ class SlugsTest(unittest.TestCase):
         self.assertEqual(propose_slug("Our Lady, Mother of Africa"), "our-lady-mother-of-africa")
         self.assertEqual(propose_slug("Heilige Maagd Maria, Sterre der Zee"), "maagd-maria-sterre-der-zee")
 
+    def test_an_article_before_a_marian_opener_keeps_the_next_part(self):
+        self.assertEqual(propose_slug("The Blessed Virgin Mary, Help of Christians"), "virgin-mary-help-of-christians")
+
     def test_propose_slug_never_empty(self):
         self.assertEqual(propose_slug("Sancti"), "sancti")

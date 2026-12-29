@@ -57,6 +57,10 @@ class InventoryTest(unittest.TestCase):
         self.assertEqual(years, {"missal:propriumdesanctis_2002": 2002, "missal:propriumdesanctis_US_2011": 2011})
         self.assertIsNone(self.keys["Easter"]["layers"][0]["since_year"])
 
+    def test_a_path_that_is_not_the_api_is_refused(self):
+        with self.assertRaises(ValueError):
+            build_inventory(Path(__file__).parent)
+
     def test_decree_row_is_a_layer_with_its_url(self):
         layer = self.keys["StPaulVI"]["layers"][0]
         self.assertEqual(layer["layer"], "decree:StPaulVI_Create")

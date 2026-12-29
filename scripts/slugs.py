@@ -87,9 +87,13 @@ OPENERS = {"our-lady", "our-lord-jesus-christ", "maagd-maria", "onze-lieve-vrouw
            "notre-dame", "madonna", "domina-nostra", "dominus-noster-iesus-christus", "gospa"}
 
 
+# Articles that may open a title before its rank (The Blessed Virgin Mary).
+ARTICLES = {"the", "il", "lo", "la", "l", "le", "el", "het", "de", "die", "der"}
+
+
 def _slug_of(text):
     ws = words(text)
-    while ws and ws[0] in RANKS:
+    while ws and (ws[0] in RANKS or ws[0] in ARTICLES):
         ws.pop(0)
     return "-".join(ws) or "-".join(words(text))
 

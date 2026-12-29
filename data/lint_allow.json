@@ -1,0 +1,7 @@
+{
+  "$comment": "Linter errors that are known data to fix elsewhere, reported as warnings meanwhile. merge-collision: Haarlem-Amsterdam and Roermond re-create Athanasius and Gregory the Great instead of transferring them (Liturgical-Calendar/LiturgicalCalendarAPI#1336); remove each ID once the API data is fixed.",
+  "merge-collision": [
+    "athanasius-alexandriae",
+    "gregorius-magnus"
+  ]
+}
