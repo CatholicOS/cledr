@@ -1,0 +1,33 @@
+name: Registry
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: cledr
+      - uses: actions/checkout@v4
+        with:
+          repository: CatholicOS/crmedr
+          path: crmedr
+      - uses: actions/checkout@v4
+        with:
+          repository: CatholicOS/cecdr
+          path: cecdr
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        working-directory: cledr
+        run: python3 -m unittest discover -s tests
+      - name: Lint the registry
+        working-directory: cledr
+        run: python3 scripts/lint_registry.py ../crmedr ../cecdr

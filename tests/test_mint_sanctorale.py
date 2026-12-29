@@ -116,6 +116,11 @@ class AddSanctoraleTest(unittest.TestCase):
         ids = sorted(i for i, e in by_id.items() if set(e["litcal_keys"]) & {"OurLadyA", "OurLadyB"})
         self.assertEqual(ids, ["xx:domina-nostra-auxilium-christianorum", "xx:domina-nostra-regina-testlandiae"])
 
+    def test_report_tables_are_aligned(self):
+        from mint_sanctorale import _table
+        out = _table([("`a`", "Święty"), ("`bcd`", "x|y")], ["ID", "Name"])
+        self.assertEqual(out, ["| ID    | Name   |", "|-------|--------|", "| `a`   | Święty |", "| `bcd` | x\\|y   |"])
+
     def test_temporale_keys_are_left_alone(self):
         _, by_id = self.run_add()
         self.assertFalse(any("Easter" in e["litcal_keys"] for e in by_id.values()))
