@@ -49,6 +49,7 @@ class Crmedr:
 
     def __init__(self, root):
         root = Path(root)
+        self.italian = {}
         self.entries = [e for e in _read(root / "data" / "martyrology_ids.json")["entries"] if not e.get("deprecated")]
         names = {}
         for lang in ("la", "it", "en"):
@@ -57,6 +58,8 @@ class Crmedr:
                 for k, v in _read(path).items():
                     if v:
                         names.setdefault(k, []).append(v)
+                        if lang == "it":
+                            self.italian[k] = v
         self.by_day = {}
         self.name_stems = {}
         self.heads = {}

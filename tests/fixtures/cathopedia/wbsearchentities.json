@@ -1,0 +1,35 @@
+{
+  "Stanislao Kostka": {
+    "searchinfo": {
+      "search": "Stanislao Kostka"
+    },
+    "search": [
+      {
+        "id": "Q4958",
+        "title": "Item:Q4958",
+        "pageid": 5031,
+        "concepturi": "https://data.cathopedia.org/entity/Q4958",
+        "repository": "local",
+        "url": "https://data.cathopedia.org/wiki/Item:Q4958",
+        "display": {
+          "label": {
+            "value": "Stanislao Kostka",
+            "language": "it"
+          },
+          "description": {
+            "value": "Martirologio Romano, 15 agosto",
+            "language": "it"
+          }
+        },
+        "label": "Stanislao Kostka",
+        "description": "Martirologio Romano, 15 agosto",
+        "match": {
+          "type": "label",
+          "language": "it",
+          "text": "Stanislao Kostka"
+        }
+      }
+    ],
+    "success": 1
+  }
+}
