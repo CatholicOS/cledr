@@ -1,0 +1,311 @@
+{
+  "$comment": "Keys the API's engine generates rather than reads from source data, as families. Placeholders in key: {w} and {n} integers over their range, {day} Monday..Saturday (or `days`), {mmdd} each date over `dates`. In id: {feria} (feria-ii .. feria-vi, sabbatum), {W} = w + offset and {N} = n as Roman numerals, {D} the day of the month, {O} the day of the Christmas octave (date minus 24), all lowercase. The ID follows the key: where the API keys an Ambrosian weekday by date, its ID names the date, and where a key's Latin name changes with the year (Dominica penultima/ultima post Epiphaniam, Dominica ante Decollationem), the ID keeps the key's number.",
+  "patterns": [
+    {
+      "key": "OrdWeekday{w}{day}",
+      "w": [
+        1,
+        34
+      ],
+      "id": "{feria}-hebdomadae-{W}-per-annum",
+      "rite": [
+        "roman"
+      ]
+    },
+    {
+      "key": "AdventWeekday{w}{day}",
+      "w": [
+        1,
+        4
+      ],
+      "id": "{feria}-hebdomadae-{W}-adventus",
+      "rite": [
+        "roman"
+      ]
+    },
+    {
+      "key": "AdventWeekdayDec{n}",
+      "n": [
+        17,
+        24
+      ],
+      "id": "dies-{N}-decembris",
+      "rite": [
+        "roman"
+      ]
+    },
+    {
+      "key": "ChristmasWeekdayDec{n}",
+      "n": [
+        29,
+        31
+      ],
+      "id": "dies-{O}-infra-octavam-nativitatis",
+      "rite": [
+        "roman"
+      ]
+    },
+    {
+      "key": "ChristmasWeekdayJan{n}",
+      "n": [
+        2,
+        7
+      ],
+      "id": "dies-{N}-ianuarii",
+      "rite": [
+        "roman"
+      ]
+    },
+    {
+      "key": "DayAfterEpiphanyJan{n}",
+      "n": [
+        7,
+        12
+      ],
+      "id": "dies-{N}-ianuarii-post-epiphaniam",
+      "rite": [
+        "roman"
+      ]
+    },
+    {
+      "key": "DayAfterEpiphany{day}",
+      "id": "{feria}-post-epiphaniam",
+      "rite": [
+        "roman"
+      ]
+    },
+    {
+      "key": "{day}AfterAshWednesday",
+      "days": [
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "id": "{feria}-post-cineres",
+      "rite": [
+        "roman"
+      ]
+    },
+    {
+      "key": "LentWeekday{w}{day}",
+      "w": [
+        1,
+        5
+      ],
+      "id": "{feria}-hebdomadae-{W}-quadragesimae",
+      "rite": [
+        "roman",
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "LentWeekday{w}{day}",
+      "w": [
+        6,
+        6
+      ],
+      "id": "{feria}-hebdomadae-authenticae",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "EasterWeekday{w}{day}",
+      "w": [
+        2,
+        7
+      ],
+      "id": "{feria}-hebdomadae-{W}-paschae",
+      "rite": [
+        "roman",
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "SatMemBVM{n}",
+      "n": [
+        1,
+        53
+      ],
+      "id": "memoria-sanctae-mariae-in-sabbato",
+      "rite": [
+        "roman"
+      ]
+    },
+    {
+      "key": "ChristmasSundayAfterOctave",
+      "id": "dominica-ii-post-nativitatem",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "AdventWeekday{mmdd}",
+      "dates": [
+        "1113",
+        "1130"
+      ],
+      "id": "dies-{D}-novembris",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "AdventWeekday{mmdd}",
+      "dates": [
+        "1201",
+        "1224"
+      ],
+      "id": "dies-{D}-decembris",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "ChristmasWeekday{mmdd}",
+      "dates": [
+        "1229",
+        "1231"
+      ],
+      "id": "dies-{O}-infra-octavam-nativitatis",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "ChristmasWeekday{mmdd}",
+      "dates": [
+        "0102",
+        "0105"
+      ],
+      "id": "dies-{D}-ianuarii",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "ChristmasWeekday{mmdd}",
+      "dates": [
+        "0107",
+        "0112"
+      ],
+      "id": "dies-{D}-ianuarii-post-epiphaniam",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "AfterEpiphany{n}",
+      "n": [
+        2,
+        8
+      ],
+      "id": "dominica-{N}-post-epiphaniam",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "AfterEpiphanyWeekday{w}{day}",
+      "w": [
+        2,
+        9
+      ],
+      "offset": -1,
+      "id": "{feria}-post-dominicam-{W}-post-epiphaniam",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "AfterPentecost{n}",
+      "n": [
+        2,
+        12
+      ],
+      "id": "dominica-{N}-post-pentecosten",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "AfterPentecostWeekday{w}{day}",
+      "w": [
+        1,
+        1
+      ],
+      "id": "{feria}-post-pentecosten",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "AfterPentecostWeekday{w}{day}",
+      "w": [
+        2,
+        12
+      ],
+      "offset": -1,
+      "id": "{feria}-post-dominicam-{W}-post-pentecosten",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "AfterPentecostMartyrdom{n}",
+      "n": [
+        1,
+        7
+      ],
+      "id": "dominica-{N}-post-decollationem",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "AfterPentecostMartyrdomWeekday{w}{day}",
+      "w": [
+        1,
+        7
+      ],
+      "id": "{feria}-post-dominicam-{W}-post-decollationem",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "AfterPentecostDedication{n}",
+      "n": [
+        1,
+        3
+      ],
+      "id": "dominica-{N}-post-dedicationem",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "AfterPentecostDedicationWeekday{w}{day}",
+      "w": [
+        1,
+        1
+      ],
+      "id": "{feria}-post-dedicationem",
+      "rite": [
+        "ambrosian"
+      ]
+    },
+    {
+      "key": "AfterPentecostDedicationWeekday{w}{day}",
+      "w": [
+        2,
+        4
+      ],
+      "offset": -1,
+      "id": "{feria}-post-dominicam-{W}-post-dedicationem",
+      "rite": [
+        "ambrosian"
+      ]
+    }
+  ]
+}

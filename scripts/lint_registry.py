@@ -9,7 +9,7 @@ Reads data/celebration_ids.json and data/litcal_keys.json. Errors fail (exit 1),
 - unique-id           no ID is used twice;
 - enum                rite, kind and status take their allowed values;
 - key-once            a LitCal key belongs to one entry;
-- key-coverage        every inventory key belongs to an entry, and every entry key is in the inventory;
+- key-coverage        every inventory or generated key belongs to an entry, and every entry key is one of them;
 - owner-kind          only a particular celebration has an owner, and it always has one;
 - owner-prefix        an ID has a prefix exactly when it has an owner, and the prefix is that owner;
 - owner-known         an owner is a nation, a wider region or a CECDR circumscription;
@@ -126,7 +126,11 @@ def _check_entry(e, known_owners, mr_ids, ambiguous, out):
                            f"({ambiguous[m.group(2)]['status']}; {ambiguous[m.group(2)]['issue'].replace('CatholicOS/', '')})"))
 
 
-def lint(registry, inventory, crmedr_root, cecdr_root):
+def lint(registry, inventory, crmedr_root, cecdr_root, generated=None):
+    """generated: {key: (id, rites)} of the engine's generated keys; by default data/weekday_patterns.json's."""
+    if generated is None:
+        from mint_temporale import generated_keys
+        generated = generated_keys()
     out = []
     keys = inventory["keys"]
     known_owners = ({c.removeprefix("nation:").lower() for c in inventory["calendars"] if c.startswith("nation:")}
@@ -145,9 +149,9 @@ def lint(registry, inventory, crmedr_root, cecdr_root):
             if k in owner_of_key:
                 out.append(Finding("error", "key-once", eid, f"{k} already belongs to {owner_of_key[k]}"))
             owner_of_key.setdefault(k, eid)
-            if k not in keys:
+            if k not in keys and k not in generated:
                 out.append(Finding("error", "key-coverage", eid, f"{k} is not an API key"))
-    for k in keys:
+    for k in [*keys, *generated]:
         if k not in owner_of_key:
             out.append(Finding("error", "key-coverage", None, f"{k} belongs to no entry"))
     all_chains = chains(inventory)

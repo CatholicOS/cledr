@@ -41,8 +41,8 @@ class LintTest(unittest.TestCase):
     def setUpClass(cls):
         cls.inv = build_inventory(FIX / "api")
 
-    def run_lint(self, registry):
-        return lint(registry, self.inv, CRMEDR, CECDR)
+    def run_lint(self, registry, generated=None):
+        return lint(registry, self.inv, CRMEDR, CECDR, generated={} if generated is None else generated)
 
     def codes(self, registry, level="error"):
         return sorted({f.code for f in self.run_lint(registry) if f.level == level})
@@ -75,6 +75,14 @@ class LintTest(unittest.TestCase):
         del reg["entries"][0]
         self.assertIn("key-coverage", self.codes(reg))
         self.assertIn("key-coverage", self.codes(self.mutate(0, litcal_keys=["Easter", "NoSuchKey"])))
+
+    def test_generated_keys_are_known_and_covered(self):
+        generated = {"OrdWeekday1Monday": ("feria-ii-hebdomadae-i-per-annum", ["roman"])}
+        reg = valid_registry()
+        codes = sorted({f.code for f in self.run_lint(reg, generated) if f.level == "error"})
+        self.assertEqual(codes, ["key-coverage"])
+        reg["entries"].append(entry("feria-ii-hebdomadae-i-per-annum", ["OrdWeekday1Monday"], kind="temporale"))
+        self.assertEqual([f for f in self.run_lint(reg, generated) if f.level == "error"], [])
 
     def test_owner_kind(self):
         self.assertIn("owner-kind", self.codes(self.mutate(2, owner="xx")))
