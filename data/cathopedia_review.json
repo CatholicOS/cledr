@@ -20,6 +20,13 @@
       "qid": "Q747"
     }
   ],
+  "agathon-papa": [
+    {
+      "description": "Martirologio Romano, 14 febbraio",
+      "label": "Agatone di Alessandria",
+      "qid": "Q1886"
+    }
+  ],
   "agnes-romae": [
     {
       "description": "giovane romana che, scegliendo Cristo come Sposo, preferì il martirio alla vita (metà del III secolo); modello di vergine cristiana per Ambrogio e Agostino",
@@ -275,6 +282,13 @@
       "description": "dotto monaco della Northumbria († 735) che unì lo studio alla contemplazione; nella Storia ecclesiastica dei popoli angli narrò la loro conversione al cristianesimo",
       "label": "Beda il Venerabile",
       "qid": "Q837"
+    }
+  ],
+  "benedictus-et-socii": [
+    {
+      "description": "Martirologio Romano, 12 novembre",
+      "label": "Benedetto e compagni",
+      "qid": "Q7770"
     }
   ],
   "benedictus-iosephus-labre": [
@@ -747,6 +761,13 @@
       "qid": "Q6537"
     }
   ],
+  "gelasius-i": [
+    {
+      "description": "Giovanni Caetani, papa dal 1118 al 1119",
+      "label": "Gelasio II papa",
+      "qid": "Q7873"
+    }
+  ],
   "genovefa-parisiorum": [
     {
       "description": "Martirologio Romano, 3 gennaio",
@@ -826,6 +847,13 @@
       "description": "Alessandro Ludovisi, papa dal 1621 al 1623",
       "label": "Gregorio XV papa",
       "qid": "Q7933"
+    }
+  ],
+  "hadrianus-cantuariae": [
+    {
+      "description": "Martirologio Romano, 9 gennaio",
+      "label": "Adriano di Canterbury",
+      "qid": "Q1234"
     }
   ],
   "henricus-imperator": [
@@ -1137,7 +1165,7 @@
       "qid": "Q790"
     }
   ],
-  "it-agrigento:san-pancrazio": [
+  "it-agrigento:pancrazio": [
     {
       "description": "Martirologio Romano, 8 luglio",
       "label": "Pancrazio di Taormina",
@@ -1149,7 +1177,7 @@
       "qid": "Q832"
     }
   ],
-  "it-agrigento:san-pellegrino": [
+  "it-agrigento:pellegrino": [
     {
       "description": "Martirologio Romano, 26 aprile",
       "label": "Pellegrino",
@@ -1176,7 +1204,7 @@
       "qid": "Q4523"
     }
   ],
-  "it-agrigento:santa-venera": [
+  "it-agrigento:venera": [
     {
       "description": "stato di chi la Chiesa ha riconosciuto per le virtù eroiche o l’offerta della vita",
       "label": "venerabile",
@@ -1207,27 +1235,6 @@
       "description": "Martirologio Romano, 15 ottobre",
       "label": "Tecla di Kitzingen",
       "qid": "Q6384"
-    }
-  ],
-  "it-roma:beato-giovanni-paolo-ii": [
-    {
-      "description": "Karol Wojtyła, arcivescovo di Cracovia, papa dal 1978 al 2005: pellegrino nel mondo, annunciò Cristo Redentore dell’uomo e guidò la Chiesa nel grande Giubileo del 2000",
-      "label": "Giovanni Paolo II papa",
-      "qid": "Q1004"
-    }
-  ],
-  "it-roma:san-gelasio-i": [
-    {
-      "description": "Giovanni Caetani, papa dal 1118 al 1119",
-      "label": "Gelasio II papa",
-      "qid": "Q7873"
-    }
-  ],
-  "it-roma:sant-agatone": [
-    {
-      "description": "Martirologio Romano, 14 febbraio",
-      "label": "Agatone di Alessandria",
-      "qid": "Q1886"
     }
   ],
   "ivanus-merz": [
@@ -1588,6 +1595,13 @@
       "qid": "Q7714"
     }
   ],
+  "nicolaus-tavelic-et-socii": [
+    {
+      "description": "Martirologio Romano, 14 novembre",
+      "label": "Nicola Tavelic e compagni",
+      "qid": "Q7771"
+    }
+  ],
   "nomen-iesu": [
     {
       "description": "memoria facoltativa del 3 gennaio che onora il nome di Gesù, nel quale soltanto c’è salvezza",
@@ -1876,18 +1890,18 @@
       "qid": "Q558"
     }
   ],
+  "restituta": [
+    {
+      "description": "Martirologio Romano, 12 febbraio e 17 maggio",
+      "label": "Restituta d'Africa",
+      "qid": "Q1812"
+    }
+  ],
   "robertus-bellarmino": [
     {
       "description": "gesuita, teologo delle controversie del suo tempo e autore di catechismi; cardinale e arcivescovo di Capua, difese a Roma la Sede Apostolica e la dottrina della fede († 1621)",
       "label": "Roberto Bellarmino",
       "qid": "Q976"
-    }
-  ],
-  "romualdi": [
-    {
-      "description": "monaco ravennate († 1027) che scelse una rigorosa vita eremitica, promosse la riforma del monachesimo e fondò alcune comunità, tra cui Camaldoli",
-      "label": "Romualdo",
-      "qid": "Q851"
     }
   ],
   "sacratissimum-cor-iesu": [
@@ -1940,6 +1954,13 @@
       "qid": "Q7865"
     }
   ],
+  "simon-de-lipnica": [
+    {
+      "description": "Martirologio Romano, 18 luglio",
+      "label": "Simone da Lipnica",
+      "qid": "Q4370"
+    }
+  ],
   "stanislaus-cracoviensis": [
     {
       "description": "vescovo di Cracovia, completò la cristianizzazione della Polonia, riformò il clero e curò i poveri; ucciso per ordine del re Boleslao II nel 1079, patrono della Polonia",
@@ -1954,31 +1975,11 @@
       "qid": "Q4958"
     }
   ],
-  "stephani": [
+  "stephanus-hierosolymorum": [
     {
-      "description": "Martirologio Romano, 11 giugno",
-      "label": "Stefano Bandelli",
-      "qid": "Q3631"
-    },
-    {
-      "description": "Martirologio Romano, 2 febbraio",
-      "label": "Stefano Bellesini",
-      "qid": "Q1654"
-    },
-    {
-      "description": "Martirologio Romano, 13 agosto",
-      "label": "Stefano Casadevall Puig",
-      "qid": "Q4902"
-    },
-    {
-      "description": "Martirologio Romano, 2 settembre",
-      "label": "Stefano Francesco Deusdedit de Ravinel",
-      "qid": "Q5408"
-    },
-    {
-      "description": "Martirologio Romano, 28 marzo",
-      "label": "Stefano Harding",
-      "qid": "Q2407"
+      "description": "Martirologio Romano, 6 novembre (Q141945767)",
+      "label": "Stefano di Gerusalemme",
+      "qid": "Q6713"
     }
   ],
   "syrus-papiae": [
