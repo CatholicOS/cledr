@@ -57,6 +57,27 @@ class MatchTest(unittest.TestCase):
         m = match(key_info({"it": "San Giovanni Buono II"}, 4, 1), self.crmedr)
         self.assertEqual(m.tier, "none")
 
+    def test_stephen_is_not_a_common_name(self):
+        m = match(key_info({"la": "Sancti Stephani, protomartyris"}, 12, 26), self.crmedr)
+        self.assertEqual((m.tier, m.slug), ("same-day", "stephanus-hierosolymorum"))
+
+    def test_same_day_one_distinctive_surname_when_the_only_candidate(self):
+        m = match(key_info({"nl": "H. Jozefmaria Escrivá, priester"}, 6, 26), self.crmedr)
+        self.assertEqual((m.tier, m.slug), ("same-day", "iosephus-maria-escriva-de-balaguer"))
+
+    def test_near_day_by_the_subjects_own_name(self):
+        m = match(key_info({"nl": "H. Athanasius, bisschop en kerkleraar"}, 5, 4), self.crmedr)
+        self.assertEqual((m.tier, m.slug), ("near-day", "athanasius-alexandriae"))
+
+    def test_near_day_for_several_subjects_needs_two_shared_words(self):
+        # the Ambrosian Felix and Abundius are not Felix and Adauctus
+        m = match(key_info({"la": "Sanctorum Athanasii et Testini, episcoporum"}, 5, 4), self.crmedr)
+        self.assertEqual(m.tier, "none")
+
+    def test_typographic_apostrophe_in_crmedr_names(self):
+        m = match(key_info({"it": "Sant'Atanasio, vescovo"}, 5, 2), self.crmedr)
+        self.assertEqual((m.tier, m.slug), ("same-day", "athanasius-alexandriae"))
+
     def test_a_shared_honorific_is_not_a_match(self):
         m = match(key_info({"en": "Saint Testino, bishop"}, 9, 3), self.crmedr)
         self.assertEqual(m.tier, "none")
@@ -115,6 +136,72 @@ class AddSanctoraleTest(unittest.TestCase):
         _, by_id = self.run_add()
         ids = sorted(i for i, e in by_id.items() if set(e["litcal_keys"]) & {"OurLadyA", "OurLadyB"})
         self.assertEqual(ids, ["xx:domina-nostra-auxilium-christianorum", "xx:domina-nostra-regina-testlandiae"])
+
+    def add_key(self, key, names, month, day, layer="missal:propriumdesanctis_1970", rite="roman", **years):
+        self.inventory["keys"][key] = {"rite": [rite], "kind_hint": "sanctorale", "names": names, "name_keys": [],
+                                       "layers": [{"layer": layer, "rite": rite, "action": "createNew", "month": month,
+                                                   "day": day, "since_year": years.get("since"), "until_year": years.get("until")}]}
+
+    def test_a_key_with_no_eulogy_joins_an_entry_of_the_same_name_in_another_rite(self):
+        self.add_key("StTestonus", {"la": "Sancti Testoni, abbatis"}, 5, 3)
+        self.add_key("StTestonusAmbr", {"la": "Sancti Testoni, abbatis"}, 5, 4, "missal:propriumdesanctis_2024", "ambrosian")
+        _, by_id = self.run_add()
+        e = next(e for e in by_id.values() if "StTestonus" in e["litcal_keys"])
+        self.assertEqual((e["litcal_keys"], e["rite"]), (["StTestonus", "StTestonusAmbr"], ["ambrosian", "roman"]))
+
+    def test_a_one_word_name_far_from_its_namesakes_day_does_not_join(self):
+        # Agrigento's San Pancrazio (3 April) is not Pancras of Rome (12 May)
+        self.add_key("StRomuald", {"la": "Sancti Romualdi, abbatis"}, 6, 19)
+        self.add_key("SanRomualdo", {"it": "San Romualdo"}, 3, 3, "nation:XX")
+        _, by_id = self.run_add()
+        self.assertEqual(by_id["romualdus-ravennae"]["litcal_keys"], ["StRomuald"])
+
+    def test_a_join_that_would_collide_is_not_made(self):
+        # Agrigento's Maria Madre della Chiesa (8 May) beside the universal memorial: two celebrations in one calendar
+        self.add_key("MotherA", {"la": "Testae Matris Ecclesiae"}, 5, 8, "missal:propriumdesanctis_2002")
+        self.add_key("MotherB", {"la": "Testae Matris Ecclesiae"}, 6, 9, "nation:XX")
+        _, by_id = self.run_add()
+        hits = [e for e in by_id.values() if {"MotherA", "MotherB"} & set(e["litcal_keys"])]
+        self.assertEqual(len(hits), 2)
+
+    def test_a_beatus_joins_the_saints_provisional_entry_by_name(self):
+        self.add_key("BeatoTestino", {"it": "Beato Pio Testino, papa"}, 10, 22, "nation:XX", since=2011, until=2014)
+        self.add_key("StTestino", {"it": "San Pio Testino, papa"}, 10, 22, "missal:propriumdesanctis_2002", since=2014)
+        _, by_id = self.run_add()
+        hits = [e for e in by_id.values() if {"BeatoTestino", "StTestino"} & set(e["litcal_keys"])]
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]["status"], "provisional")
+
+    def report(self, registry, crmedr=None):
+        write_report(registry, self.inventory, self.tmp / "report.md", crmedr=crmedr or self.crmedr)
+        return (self.tmp / "report.md").read_text(encoding="utf-8")
+
+    def section(self, text, title):
+        return text.split(f"## {title}\n", 1)[1].split("\n## ", 1)[0]
+
+    def test_report_lists_a_key_kept_on_several_days(self):
+        # StIsidore before #939: Seville on 4 April in the 1970 missal, the Farmer on 15 May in US_2011
+        self.add_key("StIsidore", {"la": "Sancti Isidori, episcopi"}, 4, 4)
+        self.inventory["keys"]["StIsidore"]["layers"].append(
+            {"layer": "missal:propriumdesanctis_US_2011", "rite": "roman", "action": "createNew", "month": 5, "day": 15,
+             "since_year": 2011, "until_year": None})
+        registry, _ = self.run_add()
+        self.assertIn("StIsidore", self.section(self.report(registry), "Several days"))
+
+    def test_report_lists_a_same_day_match_by_a_different_name(self):
+        self.add_key("SantaRestituta", {"it": "Santa Restituta"}, 5, 27, "nation:XX")
+        registry, by_id = self.run_add()
+        self.assertEqual(by_id["restitutus-romae"]["litcal_keys"], ["SantaRestituta"])
+        self.assertIn("SantaRestituta", self.section(self.report(registry), "Different name"))
+
+    def test_report_lists_a_key_naming_more_subjects_than_its_eulogies(self):
+        self.add_key("StsRomualdTestinus", {"it": "Santi Romualdo e Testino, abati"}, 6, 19)
+        registry, _ = self.run_add()
+        self.assertIn("StsRomualdTestinus", self.section(self.report(registry), "Several subjects"))
+
+    def test_minted_blurb_says_no_eulogy_matched(self):
+        registry, _ = self.run_add()
+        self.assertIn("No eulogy matched", self.section(self.report(registry), "Minted"))
 
     def test_report_tables_are_aligned(self):
         from mint_sanctorale import _table

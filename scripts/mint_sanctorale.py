@@ -16,6 +16,7 @@ check: the other-day matches, the weak same-day ones, the minted and provisional
 adopt an ambiguous crmedr slug (crmedr#324) and the linter's merge collisions.
 """
 import json
+from datetime import date, timedelta
 import re
 import sys
 from collections import Counter, namedtuple
@@ -24,8 +25,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from lint_registry import INVENTORY, REGISTRY, ambiguous_slugs, lint, load_registry, save_registry  # noqa: E402
-from slugs import COMMON_NAMES, head, propose_slug, stems, tokens  # noqa: E402
+from lint_registry import (INVENTORY, REGISTRY, _collision, ambiguous_slugs, chains, lint, load_registry,  # noqa: E402
+                           save_registry)
+from slugs import COMMON_NAMES, STOP, fold, head, propose_slug, stems, tokens, words  # noqa: E402
 
 CURATED = ROOT / "data" / "sanctorale_curated.json"
 REPORT = ROOT / "docs" / "mint-report.md"
@@ -62,11 +64,17 @@ class Crmedr:
                             self.italian[k] = v
         self.by_day = {}
         self.name_stems = {}
+        self.name_tokens = {}
+        self.place_stems = {}
         self.heads = {}
         for e in self.entries:
             self.by_day.setdefault((e["month"], e["day"]), []).append(e["id"])
             sets = [stems(tokens(n)) for n in names.get(e["id"], [])] + [stems(tokens(_slug(e["id"]).replace("-", " ")))]
             self.name_stems[e["id"]] = [s for s in sets if s]
+            self.name_tokens[e["id"]] = set().union(tokens(_slug(e["id"]).replace("-", " ")),
+                                                    *(tokens(n) for n in names.get(e["id"], [])))
+            places = [p.get(f) for p in e.get("places", []) for f in ("la", "it", "label") if p.get(f)]
+            self.place_stems[e["id"]] = set().union(set(), *(stems(tokens(p)) for p in places))
             heads = {head(n) for n in names.get(e["id"], [])} | {_slug(e["id"]).split("-")[0]}
             self.heads[e["id"]] = stems({h for h in heads if h}) - COMMON_NAMES
 
@@ -98,9 +106,38 @@ def _name_stems(key, info):
     return [s for s in sets if s]
 
 
+CONJUNCTIONS = {"e", "et", "and", "en", "i", "und", "y", "es", "ed"}
+
+
+def _joined_names(name):
+    """Whether a name joins two subjects: a conjunction before a capitalised word (Felicis et Abundii), not a rank
+    (püspök és vértanú)."""
+    ws = name.replace(",", " ").split()
+    return any(fold(a) in CONJUNCTIONS and b[:1].isupper() and not set(words(b)) <= STOP for a, b in zip(ws, ws[1:]))
+
+
+def _crmedr_language_names(info):
+    """A key's Latin, Italian and English names: the languages crmedr names its subjects in."""
+    return [n for lang, n in info["names"].items() if lang.split("_")[0] in ("la", "it", "en")]
+
+
+def _several_subjects(info):
+    return any(_joined_names(n) for n in _crmedr_language_names(info))
+
+
+def _days(info):
+    return {(l["month"], l["day"]) for l in info["layers"] if l["action"] == "createNew" and l["month"]}
+
+
+def _near(day, reach=3):
+    """The days within `reach` of a (month, day), the day itself left out (a leap year, so 29 February is one)."""
+    d = date(2024, *day)
+    return {((d + timedelta(n)).month, (d + timedelta(n)).day) for n in range(-reach, reach + 1) if n}
+
+
 def match(info, crmedr, key=""):
     have = _key_stems(key, info)
-    days = {(l["month"], l["day"]) for l in info["layers"] if l["action"] == "createNew" and l["month"]}
+    days = _days(info)
     best, best_score = None, 0
     for day in sorted(days):
         for mrid in crmedr.by_day.get(day, []):
@@ -110,6 +147,13 @@ def match(info, crmedr, key=""):
                 score = 1
             if score > best_score:
                 best, best_score = mrid, score
+    if not best:
+        # one surname or other distinctive word (not a given name, not a place) shared with one eulogy of the day only
+        found = {m for d in days for m in crmedr.by_day.get(d, [])
+                 if {s for s in have & set().union(*crmedr.name_stems[m])
+                     if len(s) >= 5 and s not in COMMON_NAMES and s not in crmedr.place_stems[m]}}
+        if len({_slug(m) for m in found}) == 1:
+            best = found.pop()
     if best:
         same = sorted(m for d in days for m in crmedr.by_day.get(d, []) if _slug(m) == _slug(best))
         return Match("same-day", same, _slug(best))
@@ -118,6 +162,15 @@ def match(info, crmedr, key=""):
     if len(slugs) == 1:
         slug = slugs.pop()
         return Match("other-day", crmedr.of_slug(slug), slug)
+    # a few days off (a diocese keeping the saint on a free day nearby), by the subject's own name only
+    heads = stems({h for h in (head(n) for n in info["names"].values()) if h}) - COMMON_NAMES
+    near = set().union(set(), *(_near(d) for d in days)) - days
+    several = _several_subjects(info)
+    found = {m for d in near for m in crmedr.by_day.get(d, []) if heads & crmedr.heads[m]
+             and (not several or have & set().union(*crmedr.name_stems[m]) - heads - crmedr.heads[m])}
+    if len({_slug(m) for m in found}) == 1:
+        slug = _slug(found.pop())
+        return Match("near-day", sorted(m for d in near for m in crmedr.by_day.get(d, []) if _slug(m) == slug), slug)
     return Match("none", [], None)
 
 
@@ -164,16 +217,23 @@ def _place(registry, by_id, key, new):
         return 1
     if old["status"] != "reviewed" and key not in old["litcal_keys"]:
         old["litcal_keys"].append(key)
-        old["rite"] += [r for r in new["rite"] if r not in old["rite"]]
+        old["rite"] = sorted(set(old["rite"]) | set(new["rite"]))
     return 0
+
+
+def _namesets(info):
+    """The stem sets of a key's names that can identify it: two stems or more, or one that is not a given name."""
+    sets = {frozenset(stems(tokens(n))) for n in info["names"].values()}
+    return {x for x in sets if len(x) >= 2 or (x and not x <= COMMON_NAMES)}
 
 
 def add_sanctorale(registry, inventory, crmedr, cecdr, curated=None):
     curated = _read(CURATED) if curated is None else curated
+    keys = inventory["keys"]
     held = {k for e in registry["entries"] for k in e["litcal_keys"]}
     by_id = {e["id"]: e for e in registry["entries"]}
-    decided, to_mint = [], []
-    for key, info in inventory["keys"].items():
+    decided, unmatched = [], []
+    for key, info in keys.items():
         if key in held or info["kind_hint"] == "temporale":
             continue
         first = _created(info)[0]
@@ -193,9 +253,49 @@ def add_sanctorale(registry, inventory, crmedr, cecdr, curated=None):
                                              for s in crmedr.name_stems[i]), default=0) < 2:
                 weak = "same day, one shared word"
             decided.append((key, _entry(m.slug, info, "sanctorale", None, m.eulogy_ids, m.tier, "draft", source, weak)))
+        else:
+            unmatched.append((key, info, owner, general, source))
+
+    # a key with no eulogy joins the one entry whose keys bear the same name (another rite, a beatus later a saint):
+    # a one-word name only within a few days of theirs, and never where one calendar would then keep both keys
+    index, members = {}, {}
+    all_chains = chains(inventory)
+
+    def learn(id_, key):
+        members.setdefault(id_, []).append(key)
+        for ns in _namesets(keys.get(key, {"names": {}})):
+            index.setdefault(ns, set()).add(id_)
+
+    def may_join(key, info, id_, ns):
+        theirs = [k for k in members[id_] if k in keys]
+        if len(ns) < 2:
+            near = set().union(*(_days(info) | _near(d) for d in _days(info))) if _days(info) else set()
+            if not near & set().union(set(), *(_days(keys[k]) for k in theirs)):
+                return False
+        merged = theirs + [key]
+        created = {k: [l for l in keys[k]["layers"] if l["action"] == "createNew"] for k in merged}
+        return _collision(merged, created, all_chains) is None
+
+    for e in registry["entries"]:
+        for k in e["litcal_keys"]:
+            learn(e["id"], k)
+    for key, new in decided:
+        learn(new["id"], key)
+
+    def joined(key, info):
+        ids = {i for ns in _namesets(info) for i in index.get(ns, set()) if may_join(key, info, i, ns)}
+        return ids.pop() if len(ids) == 1 else None
+
+    to_mint = []
+    for key, info, owner, general, source in sorted(unmatched, key=lambda u: not u[3]):
+        id_ = joined(key, info)
+        if id_:
+            members[id_].append(key)
+            decided.append((key, dict(next((n for k, n in decided if n["id"] == id_), None) or by_id[id_], id=id_)))
         elif general:
-            decided.append((key, _entry(propose_slug(_title(info)), info, "sanctorale", None, (), "minted",
-                                        "provisional", source)))
+            new = _entry(propose_slug(_title(info)), info, "sanctorale", None, (), "minted", "provisional", source)
+            decided.append((key, new))
+            learn(new["id"], key)
         else:
             to_mint.append((key, info, owner, source))
     ids = _minted_ids([(key, owner, _title(info)) for key, info, owner, _ in to_mint], by_id)
@@ -203,7 +303,7 @@ def add_sanctorale(registry, inventory, crmedr, cecdr, curated=None):
         decided.append((key, _entry(ids[key], info, "particular", owner, (), "minted", "draft", source)))
     added = 0
     for key, new in decided:
-        added += _place(registry, by_id, key, new)
+        added += _place(registry, by_id, key, dict(new, rite=sorted(set(new["rite"]) | set(keys[key]["rite"]))))
     return added
 
 
@@ -243,7 +343,49 @@ def _table(rows, header):
     return [line(cells[0]), "|" + "|".join("-" * (w + 2) for w in widths) + "|"] + [line(r) for r in cells[1:]]
 
 
-def write_report(registry, inventory, path=REPORT, findings=()):
+def _key_sections(entries, inventory, crmedr):
+    """The report's per-key sections: keys kept on several days, and same-day matches a reviewer could misread."""
+    keys = inventory["keys"]
+    several_days, different, subjects = [], [], []
+    for e in sorted(entries, key=lambda e: e["id"]):
+        for k in e["litcal_keys"]:
+            info = keys.get(k)
+            if not info:
+                continue
+            days = sorted(_days(info))
+            if len(days) > 1:
+                several_days.append((f"`{e['id']}`", k, ", ".join(f"{m}/{d}" for m, d in days),
+                                     ", ".join(e["martyrology"])))
+            if crmedr is None or e["match"] != "same-day" or not e["martyrology"]:
+                continue
+            title = _title(info)
+            theirs = set().union(set(), *(crmedr.name_tokens.get(m, set()) for m in e["martyrology"]))
+            mine = set().union(set(), *(tokens(n) for n in info["names"].values()))
+            if mine and not mine & theirs:
+                different.append((f"`{e['id']}`", k, title, ", ".join(e["martyrology"])))
+            if _several_subjects(info):
+                for n in _crmedr_language_names(info):
+                    # four-letter prefixes: a Latin genitive (Nerei, Petri) meets its nominative (Nereus, Petrus)
+                    if _joined_names(n) and {t[:4] for t in tokens(n)} - {t[:4] for t in theirs}:
+                        subjects.append((f"`{e['id']}`", k, n, ", ".join(e["martyrology"])))
+                        break
+    header = ["ID", "LitCal key", "Days", "Eulogies"]
+    out = ["", "## Several days", "",
+           "A key the API creates on more than one day: one celebration moved, or two saints sharing a key (as",
+           f"`StIsidore` before #939). Check that the eulogy is that of every day's celebration. ({len(several_days)})", ""]
+    out += _table(several_days, header)
+    if crmedr is not None:
+        out += ["", "## Different name", "",
+                f"A same-day match whose names share no whole word with the eulogy's (a stem only). ({len(different)})", ""]
+        out += _table(different, ["ID", "LitCal key", "Name", "Eulogies"])
+        out += ["", "## Several subjects", "",
+                "A key naming several subjects, some of them in none of its eulogies: add theirs, or curate the key.",
+                f"({len(subjects)})", ""]
+        out += _table(subjects, ["ID", "LitCal key", "Name", "Eulogies"])
+    return out
+
+
+def write_report(registry, inventory, path=REPORT, findings=(), crmedr=None):
     entries = [e for e in registry["entries"] if e["kind"] != "temporale"]
     counts = Counter(e["match"] for e in entries)
 
@@ -271,13 +413,16 @@ def write_report(registry, inventory, path=REPORT, findings=()):
         ("Ambiguous crmedr slugs", "The slug names more than one subject without its day (crmedr#324).",
          [e for e in entries if e["id"].split(":")[-1] in ambiguous]),
         ("Merged keys", "Several LitCal keys become one ID.", [e for e in entries if len(e["litcal_keys"]) > 1]),
-        ("Minted", "No eulogy: the slug is a placeholder from the title, to put in crmedr's form.",
+        ("Near day", "A eulogy a few days from the key's own, by the subject's own name (a diocese's free day).",
+         [e for e in entries if e["match"] == "near-day"]),
+        ("Minted", "No eulogy matched: the slug is a placeholder from the title, to put in crmedr's form.",
          [e for e in entries if e["match"] == "minted" and e["status"] != "provisional"]),
         ("Provisional", "No eulogy yet in the general calendar (spec rule 7).",
          [e for e in entries if e["status"] == "provisional"]),
     ]
     for title, blurb, sel in sections:
         lines += ["", f"## {title}", "", f"{blurb} ({len(sel)})", ""] + _table(rows(sel, lambda e: e["note"] or ""), header)
+    lines += _key_sections(entries, inventory, crmedr)
     collisions = [f for f in findings if f.code == "merge-collision"]
     lines += ["", "## Merge collisions", "",
               "One calendar would define two keys of one ID. Where the keys are one celebration, the API holds a",
@@ -297,7 +442,8 @@ def main(argv):
     inventory = _read(INVENTORY)
     added = add_sanctorale(registry, inventory, Crmedr(argv[1]), Cecdr(argv[2]))
     save_registry(REGISTRY, registry)
-    counts = write_report(registry, inventory, REPORT, lint(registry, inventory, argv[1], argv[2]))
+    crmedr = Crmedr(argv[1])
+    counts = write_report(registry, inventory, REPORT, lint(registry, inventory, argv[1], argv[2]), crmedr)
     print(f"{added} entries added; {counts}")
     return 0
 

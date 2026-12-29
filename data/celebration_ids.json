@@ -2,7 +2,7 @@
   "$comment": "Canonical IDs of liturgical celebrations. One entry per celebration; litcal_keys maps the Liturgical Calendar API's current event keys onto it. Rules: LiturgicalCalendarAPI docs/superpowers/specs/2026-12-29-celebration-ids-design.md. Drafts pending review by the Catholic Engineering Task Force.",
   "license_intent": "CC0-1.0 (IDs), pending",
   "id_scheme": "slug or owner:slug; slug = lowercase ASCII words joined by '-'; owner = nation (ISO 3166-1 alpha-2, lowercase), wider region id, or CECDR id without circ:",
-  "entry_count": 1168,
+  "entry_count": 1158,
   "entries": [
     {
       "id": "adalbertus-egmundae",
@@ -27,8 +27,8 @@
     {
       "id": "adalbertus-pragensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -48,8 +48,8 @@
     {
       "id": "agatha-catanae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -67,10 +67,30 @@
       "note": "same day, one shared word"
     },
     {
+      "id": "agathon-papa",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0110-agathon-papa"
+      ],
+      "title_la": null,
+      "source": "diocese:romamo_it",
+      "litcal_keys": [
+        "SantAgatone"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": "same day, one shared word"
+    },
+    {
       "id": "agnes-romae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -130,8 +150,8 @@
     {
       "id": "albertus-magnus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -212,8 +232,8 @@
     {
       "id": "aloysius-gonzaga",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -291,6 +311,26 @@
       "note": null
     },
     {
+      "id": "aloysius-stepinac",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0210-aloysius-stepinac"
+      ],
+      "title_la": null,
+      "source": "nation:HR",
+      "litcal_keys": [
+        "BlessedAlojzijeStepinac"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": "same day, one shared word"
+    },
+    {
       "id": "aloysius-talamoni",
       "rite": [
         "ambrosian"
@@ -313,8 +353,8 @@
     {
       "id": "alphonsus-maria-de-liguori",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -354,8 +394,8 @@
     {
       "id": "ambrosius-mediolanensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -373,28 +413,30 @@
       "note": "same day, one shared word"
     },
     {
-      "id": "anatalonis-et-omnium-episcoporum-mediolanensium",
+      "id": "anatolius-mediolani",
       "rite": [
         "ambrosian"
       ],
       "owner": null,
       "kind": "sanctorale",
       "cathopedia": null,
-      "martyrology": [],
+      "martyrology": [
+        "mr:0924-anatolius-mediolani"
+      ],
       "title_la": "Sancti Anatalonis et omnium sanctorum episcoporum Mediolanensium",
       "source": "propriumdesanctis_2024",
       "litcal_keys": [
         "StAnatalusAllMilaneseBishops"
       ],
-      "status": "provisional",
-      "match": "minted",
+      "status": "draft",
+      "match": "near-day",
       "note": null
     },
     {
       "id": "andreas-apostolus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -475,8 +517,8 @@
     {
       "id": "andreas-dung-lac-et-socii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -497,8 +539,8 @@
     {
       "id": "andreas-kim-tae-gon-et-socii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -519,8 +561,8 @@
     {
       "id": "angela-merici",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -540,8 +582,8 @@
     {
       "id": "angeli-custodes",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -622,8 +664,8 @@
     {
       "id": "annuntiatio-domini",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -641,28 +683,10 @@
       "note": null
     },
     {
-      "id": "anscharii",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": null,
-      "kind": "sanctorale",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": "Sancti Anscharii, episcopi",
-      "source": "propriumdesanctis_2024",
-      "litcal_keys": [
-        "StOscar"
-      ],
-      "status": "provisional",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "anselmus-cantuariensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -702,6 +726,7 @@
     {
       "id": "ansgarius-hamburgensis",
       "rite": [
+        "ambrosian",
         "roman"
       ],
       "owner": null,
@@ -713,7 +738,8 @@
       "title_la": "Sancti Ansgarii, episcopi",
       "source": "propriumdesanctis_1970",
       "litcal_keys": [
-        "StAnsgar"
+        "StAnsgar",
+        "StOscar"
       ],
       "status": "draft",
       "match": "same-day",
@@ -722,8 +748,8 @@
     {
       "id": "antonius-maria-claret",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -891,8 +917,8 @@
     {
       "id": "assumptio-beatae-mariae-virginis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -912,8 +938,8 @@
     {
       "id": "athanasius-alexandriae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -921,20 +947,21 @@
       "martyrology": [
         "mr:0502-athanasius-alexandriae"
       ],
-      "title_la": "Sancti Athanasii, episcopi et Ecclesiæ doctoris",
-      "source": "propriumdesanctis_1970",
+      "title_la": null,
+      "source": "diocese:haaams_nl",
       "litcal_keys": [
+        "HAthanasiusbisschopenkerkleraar",
         "StAthanasius"
       ],
       "status": "draft",
-      "match": "same-day",
-      "note": "same day, one shared word"
+      "match": "near-day",
+      "note": null
     },
     {
       "id": "augustinus-cantuariensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -955,8 +982,8 @@
     {
       "id": "augustinus-hipponensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -997,8 +1024,8 @@
     {
       "id": "augustinus-zhao-rong-et-socii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1076,8 +1103,8 @@
     {
       "id": "barnabas-apostolus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1098,8 +1125,8 @@
     {
       "id": "bartholomaeus-apostolus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1120,8 +1147,8 @@
     {
       "id": "basilius-magnus-et-gregorius-nazianzenus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1221,6 +1248,26 @@
       "note": null
     },
     {
+      "id": "benedictus-et-socii",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1112-benedictus-et-socii"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "FirstMartyrsPoland"
+      ],
+      "status": "draft",
+      "match": "near-day",
+      "note": null
+    },
+    {
       "id": "benedictus-iosephus-labre",
       "rite": [
         "roman"
@@ -1263,8 +1310,8 @@
     {
       "id": "benedictus-nursiae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1306,8 +1353,8 @@
     {
       "id": "bernardus-claravallensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1328,8 +1375,8 @@
     {
       "id": "birgitta-romae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1412,8 +1459,8 @@
     {
       "id": "bonaventura-albanensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1433,8 +1480,8 @@
     {
       "id": "bonifatius-docci",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1451,6 +1498,26 @@
       "status": "draft",
       "match": "same-day",
       "note": "same day, one shared word"
+    },
+    {
+      "id": "bronislava-cracoviae",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0829-bronislava-cracoviae"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlBronislawa"
+      ],
+      "status": "draft",
+      "match": "near-day",
+      "note": null
     },
     {
       "id": "bruno-querfurtensis",
@@ -1475,8 +1542,8 @@
     {
       "id": "bruno-turris",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1494,7 +1561,7 @@
       "note": "same day, one shared word"
     },
     {
-      "id": "ca:blessed-andre-grasset",
+      "id": "ca:andre-grasset",
       "rite": [
         "roman"
       ],
@@ -1506,60 +1573,6 @@
       "source": "nation:CA",
       "litcal_keys": [
         "BlAndreGrasset"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "ca:blessed-emilie-tavernier-gamelin",
-      "rite": [
-        "roman"
-      ],
-      "owner": "ca",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:CA",
-      "litcal_keys": [
-        "BlEmilieTavernierGamelin"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "ca:blessed-marie-anne-blondin",
-      "rite": [
-        "roman"
-      ],
-      "owner": "ca",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:CA",
-      "litcal_keys": [
-        "BlMarieAnneBlondin"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "ca:blessed-nykyta-budka-and-vasyl-velychkowsky",
-      "rite": [
-        "roman"
-      ],
-      "owner": "ca",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:CA",
-      "litcal_keys": [
-        "BlNykytaBudkaVasylVelychkowsky"
       ],
       "status": "draft",
       "match": "minted",
@@ -1584,6 +1597,24 @@
       "note": null
     },
     {
+      "id": "ca:emilie-tavernier-gamelin",
+      "rite": [
+        "roman"
+      ],
+      "owner": "ca",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:CA",
+      "litcal_keys": [
+        "BlEmilieTavernierGamelin"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
       "id": "ca:labour-day",
       "rite": [
         "roman"
@@ -1596,6 +1627,60 @@
       "source": "nation:CA",
       "litcal_keys": [
         "LabourDay"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "ca:marguerite-d-youville",
+      "rite": [
+        "roman"
+      ],
+      "owner": "ca",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:CA",
+      "litcal_keys": [
+        "StMargueritedYouville"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "ca:marie-anne-blondin",
+      "rite": [
+        "roman"
+      ],
+      "owner": "ca",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:CA",
+      "litcal_keys": [
+        "BlMarieAnneBlondin"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "ca:nykyta-budka-and-vasyl-velychkowsky",
+      "rite": [
+        "roman"
+      ],
+      "owner": "ca",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:CA",
+      "litcal_keys": [
+        "BlNykytaBudkaVasylVelychkowsky"
       ],
       "status": "draft",
       "match": "minted",
@@ -1638,28 +1723,10 @@
       "note": null
     },
     {
-      "id": "ca:saint-marguerite-d-youville",
-      "rite": [
-        "roman"
-      ],
-      "owner": "ca",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:CA",
-      "litcal_keys": [
-        "StMargueritedYouville"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "caecilia-romae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1699,8 +1766,8 @@
     {
       "id": "caietanus-thienaeus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1762,8 +1829,8 @@
     {
       "id": "camillus-de-lellis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1781,10 +1848,30 @@
       "note": null
     },
     {
+      "id": "carolina-kozka",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1118-carolina-kozka"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlKarolinaKozka"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": "same day, one shared word"
+    },
+    {
       "id": "carolus-borromeo",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1846,8 +1933,8 @@
     {
       "id": "casimirus-grodnae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1867,8 +1954,8 @@
     {
       "id": "catharina-alexandrina",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1889,7 +1976,7 @@
     {
       "id": "catharina-cathari",
       "rite": [
-        "ambrosian"
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1897,14 +1984,35 @@
       "martyrology": [
         "mr:0427-catharina-cathari"
       ],
+      "title_la": null,
+      "source": "nation:HR",
+      "litcal_keys": [
+        "BlessedOzanaKotorska"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Osanna of Kotor, in the Martyrology as Catharina of Cattaro"
+    },
+    {
+      "id": "catharina-de-pallantia-et-iuliana-de-busto-arsitio",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0406-catharina-de-pallantia",
+        "mr:0815-iuliana-de-busto-arsitio"
+      ],
       "title_la": "Beatarum Catharinae et Iulianae a Sacro Monte Varesiensi, virginum",
       "source": "propriumdesanctis_2024",
       "litcal_keys": [
         "BlsCaterinaGiulianaVarese"
       ],
       "status": "draft",
-      "match": "same-day",
-      "note": "same day, one shared word"
+      "match": "curated",
+      "note": "Ambrosian joint memorial of the Sacro Monte di Varese; the joint form follows crmedr's 'et' slugs"
     },
     {
       "id": "catharina-drexel",
@@ -1969,10 +2077,30 @@
       "note": null
     },
     {
+      "id": "catharina-tekakwitha",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0417-catharina-tekakwitha"
+      ],
+      "title_la": null,
+      "source": "propriumdesanctis_US_2011",
+      "litcal_keys": [
+        "KateriTekakwitha"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": "same day, one shared word"
+    },
+    {
       "id": "cathedra-petri-apostoli",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -1992,8 +2120,8 @@
     {
       "id": "christophorus-magallanes-et-socii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -2034,8 +2162,8 @@
     {
       "id": "clara-assisii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -2095,10 +2223,30 @@
       "note": null
     },
     {
+      "id": "clotildis-turonum",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0603-clotildis-turonum"
+      ],
+      "title_la": null,
+      "source": "nation:FR",
+      "litcal_keys": [
+        "StClotilde"
+      ],
+      "status": "draft",
+      "match": "near-day",
+      "note": null
+    },
+    {
       "id": "columbanus-luxoviensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -2118,8 +2266,8 @@
     {
       "id": "conceptio-immaculata-beatae-mariae-virginis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -2159,8 +2307,8 @@
     {
       "id": "conversio-pauli-apostoli",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -2180,8 +2328,8 @@
     {
       "id": "cornelius-et-cyprianus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -2220,8 +2368,8 @@
     {
       "id": "cosmas-et-damianus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -2241,8 +2389,8 @@
     {
       "id": "cyrillus-alexandriae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -2263,8 +2411,8 @@
     {
       "id": "cyrillus-et-methodius",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -2284,8 +2432,8 @@
     {
       "id": "cyrillus-hierosolymitanus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -2370,8 +2518,8 @@
     {
       "id": "dedicatio-basilicae-lateranensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -2391,8 +2539,8 @@
     {
       "id": "dedicatio-basilicae-sanctae-mariae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -3601,8 +3749,8 @@
     {
       "id": "dionysius-et-socii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -5083,8 +5231,8 @@
     {
       "id": "dominicus-de-guzman",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -5124,8 +5272,8 @@
     {
       "id": "editha-stein",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -5207,8 +5355,8 @@
     {
       "id": "elisabeth-hungaria",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -5251,8 +5399,8 @@
     {
       "id": "ephraem-nisibi",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -5314,8 +5462,8 @@
     {
       "id": "eusebius-vercellensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -5356,8 +5504,8 @@
     {
       "id": "exaltatio-sanctae-crucis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -5378,8 +5526,8 @@
     {
       "id": "fabianus-papa",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13191,61 +13339,7 @@
       "note": "same day, one shared word"
     },
     {
-      "id": "fr:bienheureuse-vierge-marie-de-la-salette",
-      "rite": [
-        "roman"
-      ],
-      "owner": "fr",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:FR",
-      "litcal_keys": [
-        "OurLadyOfLaSalette"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "fr:saint-remi",
-      "rite": [
-        "roman"
-      ],
-      "owner": "fr",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:FR",
-      "litcal_keys": [
-        "StRemi"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "fr:saint-yves",
-      "rite": [
-        "roman"
-      ],
-      "owner": "fr",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:FR",
-      "litcal_keys": [
-        "StYves"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "fr:sainte-bernadette-soubirous",
+      "id": "fr:bernadette-soubirous",
       "rite": [
         "roman"
       ],
@@ -13263,7 +13357,7 @@
       "note": null
     },
     {
-      "id": "fr:sainte-clotilde",
+      "id": "fr:remi",
       "rite": [
         "roman"
       ],
@@ -13274,7 +13368,43 @@
       "title_la": null,
       "source": "nation:FR",
       "litcal_keys": [
-        "StClotilde"
+        "StRemi"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "fr:vierge-marie-de-la-salette",
+      "rite": [
+        "roman"
+      ],
+      "owner": "fr",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:FR",
+      "litcal_keys": [
+        "OurLadyOfLaSalette"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "fr:yves",
+      "rite": [
+        "roman"
+      ],
+      "owner": "fr",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:FR",
+      "litcal_keys": [
+        "StYves"
       ],
       "status": "draft",
       "match": "minted",
@@ -13305,8 +13435,8 @@
     {
       "id": "francisca-xaveria-cabrini",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13327,8 +13457,8 @@
     {
       "id": "franciscus-assisii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13391,8 +13521,8 @@
     {
       "id": "franciscus-de-sales",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13412,8 +13542,8 @@
     {
       "id": "franciscus-xavier",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13531,6 +13661,26 @@
       "note": null
     },
     {
+      "id": "gelasius-i",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1121-gelasius-i"
+      ],
+      "title_la": null,
+      "source": "diocese:romamo_it",
+      "litcal_keys": [
+        "SanGelasioI"
+      ],
+      "status": "draft",
+      "match": "near-day",
+      "note": null
+    },
+    {
       "id": "genovefa-parisiorum",
       "rite": [
         "roman"
@@ -13553,8 +13703,8 @@
     {
       "id": "georgius-diospoli",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13566,6 +13716,26 @@
       "source": "propriumdesanctis_1970",
       "litcal_keys": [
         "StGeorge"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": "same day, one shared word"
+    },
+    {
+      "id": "georgius-matulaitis",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0127-georgius-matulaitis"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlJerzyMatulewicz"
       ],
       "status": "draft",
       "match": "same-day",
@@ -13614,8 +13784,8 @@
     {
       "id": "gertrudis-magna",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13696,8 +13866,8 @@
     {
       "id": "gregorius-magnus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13705,21 +13875,22 @@
       "martyrology": [
         "mr:0903-gregorius-magnus"
       ],
-      "title_la": "Sancti Gregorii Magni, papæ et Ecclesiæ doctoris",
-      "source": "propriumdesanctis_1970",
+      "title_la": null,
+      "source": "diocese:roermo_nl",
       "litcal_keys": [
+        "HGregoriusdeGrotepausenkerkleraar",
         "StGregoryGreat",
         "StGregoryTheGreat"
       ],
       "status": "draft",
-      "match": "same-day",
+      "match": "near-day",
       "note": null
     },
     {
       "id": "gregorius-narecensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13740,8 +13911,8 @@
     {
       "id": "gregorius-vii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13780,10 +13951,30 @@
       "note": null
     },
     {
+      "id": "hadrianus-cantuariae",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0109-hadrianus-cantuariae"
+      ],
+      "title_la": null,
+      "source": "wider_region:southern-africa",
+      "litcal_keys": [
+        "StAdrianOfCanterbury"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": null
+    },
+    {
       "id": "hedwigis-trebnicensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13803,8 +13994,8 @@
     {
       "id": "henricus-imperator",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13844,8 +14035,8 @@
     {
       "id": "hieronymus-dalmatiae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13865,8 +14056,8 @@
     {
       "id": "hieronymus-emiliani",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13908,8 +14099,8 @@
     {
       "id": "hildegardis-bingii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -13968,7 +14159,7 @@
       "note": null
     },
     {
-      "id": "hr:blazena-djevica-marija-bistricka",
+      "id": "hr:djevica-marija-bistricka",
       "rite": [
         "roman"
       ],
@@ -13986,43 +14177,7 @@
       "note": null
     },
     {
-      "id": "hr:blazena-ozana-kotorska",
-      "rite": [
-        "roman"
-      ],
-      "owner": "hr",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:HR",
-      "litcal_keys": [
-        "BlessedOzanaKotorska"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "hr:blazeni-alojzije-stepinac",
-      "rite": [
-        "roman"
-      ],
-      "owner": "hr",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:HR",
-      "litcal_keys": [
-        "BlessedAlojzijeStepinac"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "hr:blazeni-gracija-kotorski",
+      "id": "hr:gracija-kotorski",
       "rite": [
         "roman"
       ],
@@ -14040,25 +14195,7 @@
       "note": null
     },
     {
-      "id": "hr:blazeni-miroslav-bulesic",
-      "rite": [
-        "roman"
-      ],
-      "owner": "hr",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:HR",
-      "litcal_keys": [
-        "BlessedMiroslavBulesic"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "hr:sveti-marko-krizevcanin",
+      "id": "hr:marko-krizevcanin",
       "rite": [
         "roman"
       ],
@@ -14076,7 +14213,7 @@
       "note": null
     },
     {
-      "id": "hr:sveti-nikola-tavelic",
+      "id": "hr:miroslav-bulesic",
       "rite": [
         "roman"
       ],
@@ -14087,7 +14224,7 @@
       "title_la": null,
       "source": "nation:HR",
       "litcal_keys": [
-        "StNikolasTavelic"
+        "BlessedMiroslavBulesic"
       ],
       "status": "draft",
       "match": "minted",
@@ -14096,8 +14233,8 @@
     {
       "id": "iacobus-apostolus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14138,8 +14275,8 @@
     {
       "id": "ianuarius-beneventanus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14178,8 +14315,8 @@
     {
       "id": "ignatius-antiochiae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14200,8 +14337,8 @@
     {
       "id": "ignatius-de-loyola",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14279,8 +14416,8 @@
     {
       "id": "ioachim-et-anna",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14340,8 +14477,8 @@
     {
       "id": "ioanna-francisca-fremiot-de-chantal",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14361,8 +14498,8 @@
     {
       "id": "ioannes-a-cruce",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14379,6 +14516,26 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "ioannes-andreas-houben",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0105-ioannes-andreas-houben"
+      ],
+      "title_la": null,
+      "source": "diocese:roermo_nl",
+      "litcal_keys": [
+        "HKarelvanSintAndriesKarelHoubenpriester"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": "same day, one shared word"
     },
     {
       "id": "ioannes-apostolus-et-evangelista",
@@ -14405,8 +14562,8 @@
     {
       "id": "ioannes-baptista-de-la-salle",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14447,8 +14604,8 @@
     {
       "id": "ioannes-bosco",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14488,8 +14645,8 @@
     {
       "id": "ioannes-chrysostomus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14509,8 +14666,8 @@
     {
       "id": "ioannes-damascenus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14530,8 +14687,8 @@
     {
       "id": "ioannes-de-abula",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14552,8 +14709,8 @@
     {
       "id": "ioannes-de-brebeuf-et-socii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14574,8 +14731,8 @@
     {
       "id": "ioannes-de-capestrano",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14596,8 +14753,8 @@
     {
       "id": "ioannes-de-deo",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14638,8 +14795,8 @@
     {
       "id": "ioannes-de-kety",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14660,8 +14817,8 @@
     {
       "id": "ioannes-didacus-cuauhtlatoatzin",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14702,8 +14859,8 @@
     {
       "id": "ioannes-eudes",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14723,8 +14880,8 @@
     {
       "id": "ioannes-fisher-et-thomas-more",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14744,8 +14901,8 @@
     {
       "id": "ioannes-i",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14765,8 +14922,8 @@
     {
       "id": "ioannes-leonardus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14786,8 +14943,8 @@
     {
       "id": "ioannes-maria-vianney",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14888,8 +15045,8 @@
     {
       "id": "ioannis-pauli-ii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14898,7 +15055,8 @@
       "title_la": "Sancti Ioannis Pauli II, papæ",
       "source": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_%s.html",
       "litcal_keys": [
-        "StJohnPaulII"
+        "StJohnPaulII",
+        "BeatoGiovanniPaoloII"
       ],
       "status": "provisional",
       "match": "minted",
@@ -14907,8 +15065,8 @@
     {
       "id": "iosaphat-kuncewicz",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14950,8 +15108,8 @@
     {
       "id": "ioseph-sponsus-mariae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -14971,8 +15129,8 @@
     {
       "id": "iosephina-bakhita",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -15012,8 +15170,8 @@
     {
       "id": "iosephus-de-calasanz",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -15053,8 +15211,8 @@
     {
       "id": "iosephus-maria-escriva-de-balaguer",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -15063,14 +15221,16 @@
         "mr:0626-iosephus-maria-escriva-de-balaguer"
       ],
       "title_la": null,
-      "source": "diocese:romamo_it",
+      "source": "diocese:haaams_nl",
       "litcal_keys": [
+        "HJozefmariaEscrivapriester",
+        "HJozefmariaEscrivpriester",
         "SanJosemariaEscrivaBalaguer",
         "SanJosemariaEscrivaDeBalaguer"
       ],
       "status": "draft",
       "match": "same-day",
-      "note": null
+      "note": "same day, one shared word"
     },
     {
       "id": "iosephus-maria-tomasi",
@@ -15095,8 +15255,8 @@
     {
       "id": "irenaeus-lugdunensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -15156,8 +15316,8 @@
     {
       "id": "isidorus-hispalensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -15176,7 +15336,7 @@
       "note": "same day, one shared word"
     },
     {
-      "id": "it-agrigento:beato-francesco-spoto",
+      "id": "it-agrigento:francesco-spoto",
       "rite": [
         "roman"
       ],
@@ -15188,6 +15348,24 @@
       "source": "diocese:agrige_it",
       "litcal_keys": [
         "BeatoFrancescoSpoto"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "it-agrigento:giacinto-giordano-ansalone-e-compagni-martiri",
+      "rite": [
+        "roman"
+      ],
+      "owner": "it-agrigento",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:agrige_it",
+      "litcal_keys": [
+        "SanGiacintoGiordanoAnsaloneECompagniMartiri"
       ],
       "status": "draft",
       "match": "minted",
@@ -15230,25 +15408,7 @@
       "note": null
     },
     {
-      "id": "it-agrigento:san-giacinto-giordano-ansalone-e-compagni-martiri",
-      "rite": [
-        "roman"
-      ],
-      "owner": "it-agrigento",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:agrige_it",
-      "litcal_keys": [
-        "SanGiacintoGiordanoAnsaloneECompagniMartiri"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-agrigento:san-pancrazio",
+      "id": "it-agrigento:pancrazio",
       "rite": [
         "roman"
       ],
@@ -15266,7 +15426,7 @@
       "note": null
     },
     {
-      "id": "it-agrigento:san-pellegrino",
+      "id": "it-agrigento:pellegrino",
       "rite": [
         "roman"
       ],
@@ -15278,24 +15438,6 @@
       "source": "diocese:agrige_it",
       "litcal_keys": [
         "SanPellegrino"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-agrigento:santa-venera",
-      "rite": [
-        "roman"
-      ],
-      "owner": "it-agrigento",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:agrige_it",
-      "litcal_keys": [
-        "SantaVenera"
       ],
       "status": "draft",
       "match": "minted",
@@ -15314,6 +15456,24 @@
       "source": "diocese:agrige_it",
       "litcal_keys": [
         "TuttiISantiDelleChieseDiSicilia"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "it-agrigento:venera",
+      "rite": [
+        "roman"
+      ],
+      "owner": "it-agrigento",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:agrige_it",
+      "litcal_keys": [
+        "SantaVenera"
       ],
       "status": "draft",
       "match": "minted",
@@ -15572,7 +15732,7 @@
       "note": null
     },
     {
-      "id": "it-roma:beato-giovanni-paolo-ii",
+      "id": "it-roma:ilaro",
       "rite": [
         "roman"
       ],
@@ -15583,7 +15743,7 @@
       "title_la": null,
       "source": "diocese:romamo_it",
       "litcal_keys": [
-        "BeatoGiovanniPaoloII"
+        "SantoIlaro"
       ],
       "status": "draft",
       "match": "minted",
@@ -15626,78 +15786,6 @@
       "note": null
     },
     {
-      "id": "it-roma:san-gelasio-i",
-      "rite": [
-        "roman"
-      ],
-      "owner": "it-roma",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:romamo_it",
-      "litcal_keys": [
-        "SanGelasioI"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-roma:sant-agatone",
-      "rite": [
-        "roman"
-      ],
-      "owner": "it-roma",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:romamo_it",
-      "litcal_keys": [
-        "SantAgatone"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-roma:santi-vescovi-della-chiesa-romana",
-      "rite": [
-        "roman"
-      ],
-      "owner": "it-roma",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:romamo_it",
-      "litcal_keys": [
-        "SantiVescoviChiesaRomana"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-roma:santo-ilaro",
-      "rite": [
-        "roman"
-      ],
-      "owner": "it-roma",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:romamo_it",
-      "litcal_keys": [
-        "SantoIlaro"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "it-roma:tutti-i-santi-della-chiesa-romana",
       "rite": [
         "roman"
@@ -15734,6 +15822,24 @@
       "note": null
     },
     {
+      "id": "it-roma:vescovi-della-chiesa-romana",
+      "rite": [
+        "roman"
+      ],
+      "owner": "it-roma",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:romamo_it",
+      "litcal_keys": [
+        "SantiVescoviChiesaRomana"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
       "id": "it-sora-cassino-aquino-pontecorvo:dedicazione-della-chiesa-madre-di-cassino-in-cassino",
       "rite": [
         "roman"
@@ -15750,6 +15856,26 @@
       "status": "draft",
       "match": "minted",
       "note": null
+    },
+    {
+      "id": "iulia-ledochowska",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0529-iulia-ledochowska"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StUrszulaLedochowska"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": "same day, one shared word"
     },
     {
       "id": "iuniperus-serra",
@@ -15794,8 +15920,8 @@
     {
       "id": "iustinus-romae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -15895,8 +16021,8 @@
     {
       "id": "laurentius-de-brundusio",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -15939,8 +16065,8 @@
     {
       "id": "laurentius-ruiz-et-socii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -15959,30 +16085,10 @@
       "note": null
     },
     {
-      "id": "lazarus-et-maria",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": null,
-      "kind": "sanctorale",
-      "cathopedia": null,
-      "martyrology": [
-        "mr:0729-lazarus-et-maria"
-      ],
-      "title_la": "Sanctorum Marthae, Mariae et Lazari",
-      "source": "propriumdesanctis_2024",
-      "litcal_keys": [
-        "StsMarthaMaryLazarus"
-      ],
-      "status": "draft",
-      "match": "same-day",
-      "note": null
-    },
-    {
       "id": "leo-i",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16083,8 +16189,8 @@
     {
       "id": "lucas-evangelista",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16166,8 +16272,8 @@
     {
       "id": "ludovicus-maria-grignion-de-montfort",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16188,8 +16294,8 @@
     {
       "id": "ludovicus-nonus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16330,8 +16436,8 @@
     {
       "id": "marcellinus-et-petrus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16351,8 +16457,8 @@
     {
       "id": "marcus-evangelista",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16392,8 +16498,8 @@
     {
       "id": "margarita-maria-alacoque",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16496,8 +16602,8 @@
     {
       "id": "maria-de-fatima",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16517,8 +16623,8 @@
     {
       "id": "maria-de-guadalupe",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16538,8 +16644,8 @@
     {
       "id": "maria-de-lourdes",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16559,8 +16665,8 @@
     {
       "id": "maria-de-monte-carmelo",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16580,8 +16686,8 @@
     {
       "id": "maria-de-rosario",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16621,8 +16727,8 @@
     {
       "id": "maria-faustina-kowalska",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16642,8 +16748,8 @@
     {
       "id": "maria-goretti",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16704,8 +16810,8 @@
     {
       "id": "maria-magdalena",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16747,8 +16853,8 @@
     {
       "id": "maria-perdolens",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16831,8 +16937,8 @@
     {
       "id": "mariae-virginis-de-loreto",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -16850,22 +16956,25 @@
     {
       "id": "martha-bethaniae",
       "rite": [
+        "ambrosian",
         "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
       "cathopedia": null,
       "martyrology": [
-        "mr:0729-martha-bethaniae"
+        "mr:0729-martha-bethaniae",
+        "mr:0729-lazarus-et-maria"
       ],
       "title_la": "Sanctæ Marthæ",
       "source": "propriumdesanctis_1970",
       "litcal_keys": [
-        "StMartha"
+        "StMartha",
+        "StsMarthaMaryLazarus"
       ],
       "status": "draft",
-      "match": "same-day",
-      "note": "same day, one shared word"
+      "match": "curated",
+      "note": "Saints Martha, Mary and Lazarus since the 2021 decree: one celebration, renamed"
     },
     {
       "id": "martinus-de-porres",
@@ -16978,8 +17087,8 @@
     {
       "id": "matthias-apostolus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -17000,8 +17109,8 @@
     {
       "id": "mauritius-et-socii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -17021,8 +17130,8 @@
     {
       "id": "maximilianus-maria-kolbe",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -17038,6 +17147,26 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "melchior-chylinski",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1202-melchior-chylinski"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlRafalChylinski"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": "same day, one shared word"
     },
     {
       "id": "memoria-sanctae-mariae-in-sabbato",
@@ -17132,8 +17261,8 @@
     {
       "id": "michael-gabriel-et-raphael-archangeli",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -17212,8 +17341,8 @@
     {
       "id": "monica-ostiae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -17296,8 +17425,8 @@
     {
       "id": "nativitas-ioannis-baptistae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -17339,8 +17468,8 @@
     {
       "id": "nereus-et-achilleus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -17380,8 +17509,8 @@
     {
       "id": "nicolaus-myrensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -17399,7 +17528,27 @@
       "note": "same day, one shared word"
     },
     {
-      "id": "nl-breda:h-hubertus",
+      "id": "nicolaus-tavelic-et-socii",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1114-nicolaus-tavelic-et-socii"
+      ],
+      "title_la": null,
+      "source": "nation:HR",
+      "litcal_keys": [
+        "StNikolasTavelic"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": "same day, one shared word"
+    },
+    {
+      "id": "nl-breda:hubertus",
       "rite": [
         "roman"
       ],
@@ -17417,7 +17566,7 @@
       "note": null
     },
     {
-      "id": "nl-breda:hh-maria-adolfina-en-gezellinnen",
+      "id": "nl-breda:maria-adolfina-en-gezellinnen-maagden-en-martelaressen",
       "rite": [
         "roman"
       ],
@@ -17428,24 +17577,7 @@
       "title_la": null,
       "source": "diocese:bredad_nl",
       "litcal_keys": [
-        "HHMariaAdolfinaengezellinnenmaagdenenmartelaressen"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-breda:zz-maria-adolfina-en-gezellinnen",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-breda",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:bredad_nl",
-      "litcal_keys": [
+        "HHMariaAdolfinaengezellinnenmaagdenenmartelaressen",
         "ZZMariaAdolfinaengezellinnenmaagdenenmartelaressen"
       ],
       "status": "draft",
@@ -17453,7 +17585,7 @@
       "note": null
     },
     {
-      "id": "nl-groningen-leeuwarden:h-ludger",
+      "id": "nl-groningen-leeuwarden:ludger",
       "rite": [
         "roman"
       ],
@@ -17465,42 +17597,6 @@
       "source": "diocese:grolee_nl",
       "litcal_keys": [
         "HLudgerbisschop"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-haarlem-amsterdam:h-athanasius",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-haarlem-amsterdam",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:haaams_nl",
-      "litcal_keys": [
-        "HAthanasiusbisschopenkerkleraar"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-haarlem-amsterdam:h-jozefmaria-escriva",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-haarlem-amsterdam",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:haaams_nl",
-      "litcal_keys": [
-        "HJozefmariaEscrivapriester"
       ],
       "status": "draft",
       "match": "minted",
@@ -17561,61 +17657,7 @@
       "note": null
     },
     {
-      "id": "nl-roermond:h-gregorius-de-grote",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-roermond",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:roermo_nl",
-      "litcal_keys": [
-        "HGregoriusdeGrotepausenkerkleraar"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-roermond:h-karel-van-sint-andries-karel-houben",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-roermond",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:roermo_nl",
-      "litcal_keys": [
-        "HKarelvanSintAndriesKarelHoubenpriester"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-roermond:heilige-maagd-maria",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-roermond",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:roermo_nl",
-      "litcal_keys": [
-        "HeiligeMaagdMariaSterrederZee"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-roermond:z-clara-van-het-arme-kind-jezuz-clara-fey",
+      "id": "nl-roermond:clara-van-het-arme-kind-jezuz-clara-fey",
       "rite": [
         "roman"
       ],
@@ -17633,7 +17675,7 @@
       "note": null
     },
     {
-      "id": "nl-roermond:z-josefa-stenmanns",
+      "id": "nl-roermond:josefa-stenmanns",
       "rite": [
         "roman"
       ],
@@ -17651,7 +17693,25 @@
       "note": null
     },
     {
-      "id": "nl-roermond:z-maria-teresa-van-de-h-jozef-anna-maria-tauscher",
+      "id": "nl-roermond:maagd-maria-sterre-der-zee",
+      "rite": [
+        "roman"
+      ],
+      "owner": "nl-roermond",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:roermo_nl",
+      "litcal_keys": [
+        "HeiligeMaagdMariaSterrederZee"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "nl-roermond:maria-teresa-van-de-h-jozef-anna-maria-tauscher",
       "rite": [
         "roman"
       ],
@@ -17669,7 +17729,7 @@
       "note": null
     },
     {
-      "id": "nl-rotterdam:h-jeroen",
+      "id": "nl-rotterdam:jeroen",
       "rite": [
         "roman"
       ],
@@ -17681,24 +17741,6 @@
       "source": "diocese:rotter_nl",
       "litcal_keys": [
         "HJeroenpriesterenmartelaar"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-rotterdam:h-swietbert",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-rotterdam",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:rotter_nl",
-      "litcal_keys": [
-        "HSwietbertbisschop"
       ],
       "status": "draft",
       "match": "minted",
@@ -17723,7 +17765,25 @@
       "note": null
     },
     {
-      "id": "nl-s-hertogenbosch:h-oda",
+      "id": "nl-rotterdam:swietbert",
+      "rite": [
+        "roman"
+      ],
+      "owner": "nl-rotterdam",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:rotter_nl",
+      "litcal_keys": [
+        "HSwietbertbisschop"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "nl-s-hertogenbosch:eustachius-van-lieshout",
       "rite": [
         "roman"
       ],
@@ -17734,32 +17794,14 @@
       "title_la": null,
       "source": "diocese:sherto_nl",
       "litcal_keys": [
-        "HOdamaagd"
+        "ZEustachiusvanLieshoutpriester"
       ],
       "status": "draft",
       "match": "minted",
       "note": null
     },
     {
-      "id": "nl-s-hertogenbosch:h-odulfus",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-s-hertogenbosch",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:sherto_nl",
-      "litcal_keys": [
-        "HOdulfuspriester"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-s-hertogenbosch:heilige-maagd-maria",
+      "id": "nl-s-hertogenbosch:maagd-maria-zoete-moeder-van-den-bosch",
       "rite": [
         "roman"
       ],
@@ -17777,7 +17819,7 @@
       "note": null
     },
     {
-      "id": "nl-s-hertogenbosch:z-eustachius-van-lieshout",
+      "id": "nl-s-hertogenbosch:oda",
       "rite": [
         "roman"
       ],
@@ -17788,7 +17830,25 @@
       "title_la": null,
       "source": "diocese:sherto_nl",
       "litcal_keys": [
-        "ZEustachiusvanLieshoutpriester"
+        "HOdamaagd"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "nl-s-hertogenbosch:odulfus",
+      "rite": [
+        "roman"
+      ],
+      "owner": "nl-s-hertogenbosch",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:sherto_nl",
+      "litcal_keys": [
+        "HOdulfuspriester"
       ],
       "status": "draft",
       "match": "minted",
@@ -17813,24 +17873,6 @@
       "note": null
     },
     {
-      "id": "nl-utrecht:h-jozefmaria-escriva",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-utrecht",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:utrech_nl",
-      "litcal_keys": [
-        "HJozefmariaEscrivpriester"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "nl:alle-hh-verkondigers-van-het-geloof-in-onze-streken",
       "rite": [
         "roman"
@@ -17849,7 +17891,7 @@
       "note": null
     },
     {
-      "id": "nl:h-lidwina",
+      "id": "nl:lidwina",
       "rite": [
         "roman"
       ],
@@ -17867,7 +17909,7 @@
       "note": null
     },
     {
-      "id": "nl:hh-martelaren-van-gorcum",
+      "id": "nl:martelaren-van-gorcum",
       "rite": [
         "roman"
       ],
@@ -17929,8 +17971,8 @@
     {
       "id": "norbertus-magdeburgi",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -17950,8 +17992,8 @@
     {
       "id": "omnes-sancti",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -17971,8 +18013,8 @@
     {
       "id": "omnium-fidelium-defunctorum",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18032,8 +18074,8 @@
     {
       "id": "pancratius-romae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18092,8 +18134,8 @@
     {
       "id": "passio-ioannis-baptistae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18153,8 +18195,8 @@
     {
       "id": "pauli-vi",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18173,8 +18215,8 @@
     {
       "id": "paulinus-nolae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18195,8 +18237,8 @@
     {
       "id": "paulus-a-cruce",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18258,8 +18300,8 @@
     {
       "id": "perpetua-et-felicitas",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18279,8 +18321,8 @@
     {
       "id": "petrus-canisius",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18300,8 +18342,8 @@
     {
       "id": "petrus-chanel",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18321,8 +18363,8 @@
     {
       "id": "petrus-chrysologus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18342,8 +18384,8 @@
     {
       "id": "petrus-claver",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18363,8 +18405,8 @@
     {
       "id": "petrus-damianus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18404,8 +18446,8 @@
     {
       "id": "petrus-et-paulus-apostoli",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18426,8 +18468,8 @@
     {
       "id": "petrus-iulianus-eymard",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18487,8 +18529,8 @@
     {
       "id": "philippus-et-iacobus-apostoli",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18508,8 +18550,8 @@
     {
       "id": "philippus-neri",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18551,8 +18593,8 @@
     {
       "id": "pius-v",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18572,8 +18614,8 @@
     {
       "id": "pius-x",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -18591,7 +18633,7 @@
       "note": null
     },
     {
-      "id": "pl:blogoslawieni-antoni-julian-nowowiejski",
+      "id": "pl:andrzej-swierad-i-benedykt",
       "rite": [
         "roman"
       ],
@@ -18602,32 +18644,14 @@
       "title_la": null,
       "source": "nation:PL",
       "litcal_keys": [
-        "BlAntoniNowowiejskiCompanions"
+        "StsAndrewZoerardBenedict"
       ],
       "status": "draft",
       "match": "minted",
       "note": null
     },
     {
-      "id": "pl:blogoslawieni-wincenty-lewoniuk-i-towarzysze",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlWincentyLewoniukCompanions"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:blogoslawiona-aniela-salawa",
+      "id": "pl:aniela-salawa",
       "rite": [
         "roman"
       ],
@@ -18645,7 +18669,7 @@
       "note": null
     },
     {
-      "id": "pl:blogoslawiona-bronislawa",
+      "id": "pl:antoni-julian-nowowiejski",
       "rite": [
         "roman"
       ],
@@ -18656,104 +18680,14 @@
       "title_la": null,
       "source": "nation:PL",
       "litcal_keys": [
-        "BlBronislawa"
+        "BlAntoniNowowiejskiCompanions"
       ],
       "status": "draft",
       "match": "minted",
       "note": null
     },
     {
-      "id": "pl:blogoslawiona-jolanta",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlJolanta"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:blogoslawiona-karolina-kozkowna",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlKarolinaKozka"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:blogoslawiona-maria-od-pana-jezusa-dobrego-pasterza",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlMariaSiedliska"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:blogoslawiona-salomea",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlSalomea"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:blogoslawione-maria-stella-i-towarzyszki",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlMariaStellaCompanions"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:blogoslawiony-czeslaw",
+      "id": "pl:czeslaw",
       "rite": [
         "roman"
       ],
@@ -18771,7 +18705,7 @@
       "note": null
     },
     {
-      "id": "pl:blogoslawiony-honorat-kozminski",
+      "id": "pl:honorat-kozminski",
       "rite": [
         "roman"
       ],
@@ -18789,7 +18723,43 @@
       "note": null
     },
     {
-      "id": "pl:blogoslawiony-jakub-strzemie",
+      "id": "pl:jacek",
+      "rite": [
+        "roman"
+      ],
+      "owner": "pl",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StHyacinthPoland"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "pl:jadwiga-krolowa",
+      "rite": [
+        "roman"
+      ],
+      "owner": "pl",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StJadwigaQueen"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "pl:jakub-strzemie",
       "rite": [
         "roman"
       ],
@@ -18807,7 +18777,7 @@
       "note": null
     },
     {
-      "id": "pl:blogoslawiony-jan-beyzym",
+      "id": "pl:jan-beyzym",
       "rite": [
         "roman"
       ],
@@ -18825,7 +18795,7 @@
       "note": null
     },
     {
-      "id": "pl:blogoslawiony-jerzy-matulewicz",
+      "id": "pl:jolanta",
       "rite": [
         "roman"
       ],
@@ -18836,14 +18806,14 @@
       "title_la": null,
       "source": "nation:PL",
       "litcal_keys": [
-        "BlJerzyMatulewicz"
+        "BlJolanta"
       ],
       "status": "draft",
       "match": "minted",
       "note": null
     },
     {
-      "id": "pl:blogoslawiony-rafal-chylinski",
+      "id": "pl:jozef-bilczewski",
       "rite": [
         "roman"
       ],
@@ -18854,14 +18824,14 @@
       "title_la": null,
       "source": "nation:PL",
       "litcal_keys": [
-        "BlRafalChylinski"
+        "StJozefBilczewski"
       ],
       "status": "draft",
       "match": "minted",
       "note": null
     },
     {
-      "id": "pl:blogoslawiony-stefan-wyszynski",
+      "id": "pl:jozef-sebastian-pelczar",
       "rite": [
         "roman"
       ],
@@ -18872,14 +18842,14 @@
       "title_la": null,
       "source": "nation:PL",
       "litcal_keys": [
-        "BlStefanWyszynski"
+        "StJozefSebastianPelczar"
       ],
       "status": "draft",
       "match": "minted",
       "note": null
     },
     {
-      "id": "pl:blogoslawiony-wincenty-kadlubek",
+      "id": "pl:maria-od-pana-jezusa-dobrego-pasterza",
       "rite": [
         "roman"
       ],
@@ -18890,7 +18860,43 @@
       "title_la": null,
       "source": "nation:PL",
       "litcal_keys": [
-        "BlWincentyKadlubek"
+        "BlMariaSiedliska"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "pl:maria-stella-i-towarzyszki",
+      "rite": [
+        "roman"
+      ],
+      "owner": "pl",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlMariaStellaCompanions"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "pl:melchior-grodziecki",
+      "rite": [
+        "roman"
+      ],
+      "owner": "pl",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StMelchiorGrodziecki"
       ],
       "status": "draft",
       "match": "minted",
@@ -18951,169 +18957,7 @@
       "note": null
     },
     {
-      "id": "pl:swieci-andrzej-swierad-i-benedykt",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StsAndrewZoerardBenedict"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:swieci-benedykt",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "FirstMartyrsPoland"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:swieta-jadwiga-krolowa",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StJadwigaQueen"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:swieta-urszula-ledochowska",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StUrszulaLedochowska"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:swieta-zdzislawa",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StZdislava"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:swiety-jacek",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StHyacinthPoland"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:swiety-jozef-bilczewski",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StJozefBilczewski"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:swiety-jozef-sebastian-pelczar",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StJozefSebastianPelczar"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:swiety-melchior-grodziecki",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StMelchiorGrodziecki"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:swiety-rafal-kalinowski",
+      "id": "pl:rafal-kalinowski",
       "rite": [
         "roman"
       ],
@@ -19131,7 +18975,7 @@
       "note": null
     },
     {
-      "id": "pl:swiety-szymon-z-lipnicy",
+      "id": "pl:stefan-wyszynski",
       "rite": [
         "roman"
       ],
@@ -19142,14 +18986,68 @@
       "title_la": null,
       "source": "nation:PL",
       "litcal_keys": [
-        "StSzymonLipnica"
+        "BlStefanWyszynski"
       ],
       "status": "draft",
       "match": "minted",
       "note": null
     },
     {
-      "id": "pl:swiety-zygmunt-gorazdowski",
+      "id": "pl:wincenty-kadlubek",
+      "rite": [
+        "roman"
+      ],
+      "owner": "pl",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlWincentyKadlubek"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "pl:wincenty-lewoniuk-i-towarzysze",
+      "rite": [
+        "roman"
+      ],
+      "owner": "pl",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlWincentyLewoniukCompanions"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "pl:zdzislawa",
+      "rite": [
+        "roman"
+      ],
+      "owner": "pl",
+      "kind": "particular",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StZdislava"
+      ],
+      "status": "draft",
+      "match": "minted",
+      "note": null
+    },
+    {
+      "id": "pl:zygmunt-gorazdowski",
       "rite": [
         "roman"
       ],
@@ -19169,8 +19067,8 @@
     {
       "id": "polycarpus-smyrnae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -19190,8 +19088,8 @@
     {
       "id": "pontianus-et-hippolytus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -19253,8 +19151,8 @@
     {
       "id": "praesentatio-domini",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -19273,26 +19171,9 @@
       "note": null
     },
     {
-      "id": "primorum-martyrum-romanae-ecclesiae",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": null,
-      "kind": "sanctorale",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": "Sanctorum Primorum Martyrum Sanctae Romanae Ecclesiae",
-      "source": "propriumdesanctis_2024",
-      "litcal_keys": [
-        "FirstMartyrsRomanChurch"
-      ],
-      "status": "provisional",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "protomartyres-sanctae-romanae-ecclesiae",
       "rite": [
+        "ambrosian",
         "roman"
       ],
       "owner": null,
@@ -19301,20 +19182,21 @@
       "martyrology": [
         "mr:0630-protomartyres-sanctae-romanae-ecclesiae"
       ],
-      "title_la": "Sanctorum Protomartyrum sanctæ Romanæ Ecclesiæ",
-      "source": "propriumdesanctis_1970",
+      "title_la": "Sanctorum Primorum Martyrum Sanctae Romanae Ecclesiae",
+      "source": "propriumdesanctis_2024",
       "litcal_keys": [
+        "FirstMartyrsRomanChurch",
         "FirstMartyrsRome"
       ],
       "status": "draft",
       "match": "same-day",
-      "note": null
+      "note": "same day, one shared word"
     },
     {
       "id": "raymundus-de-penyafort",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -19333,7 +19215,7 @@
       "note": null
     },
     {
-      "id": "restitutus-romae",
+      "id": "restituta",
       "rite": [
         "roman"
       ],
@@ -19341,7 +19223,7 @@
       "kind": "sanctorale",
       "cathopedia": null,
       "martyrology": [
-        "mr:0527-restitutus-romae"
+        "mr:0527-restituta"
       ],
       "title_la": null,
       "source": "diocese:socaap_it",
@@ -19349,14 +19231,14 @@
         "SantaRestituta"
       ],
       "status": "draft",
-      "match": "same-day",
-      "note": "same day, one shared word"
+      "match": "curated",
+      "note": "crmedr's eulogy is deprecated: check its successor"
     },
     {
       "id": "rita-cassiae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -19377,8 +19259,8 @@
     {
       "id": "robertus-bellarmino",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -19398,8 +19280,8 @@
     {
       "id": "rochus-langobardiae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -19418,26 +19300,9 @@
       "note": "same day, one shared word"
     },
     {
-      "id": "romualdi",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": null,
-      "kind": "sanctorale",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": "Sancti Romualdi, abbatis",
-      "source": "propriumdesanctis_2024",
-      "litcal_keys": [
-        "StRomualdAbbot"
-      ],
-      "status": "provisional",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "romualdus-ravennae",
       "rite": [
+        "ambrosian",
         "roman"
       ],
       "owner": null,
@@ -19449,7 +19314,8 @@
       "title_la": "Sancti Romualdi, abbatis",
       "source": "propriumdesanctis_1970",
       "litcal_keys": [
-        "StRomuald"
+        "StRomuald",
+        "StRomualdAbbot"
       ],
       "status": "draft",
       "match": "same-day",
@@ -19458,8 +19324,8 @@
     {
       "id": "rosa-limae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21059,6 +20925,26 @@
       "note": null
     },
     {
+      "id": "salomea-haliciensis",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1117-salomea-haliciensis"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlSalomea"
+      ],
+      "status": "draft",
+      "match": "near-day",
+      "note": null
+    },
+    {
       "id": "sancta-familia",
       "rite": [
         "roman"
@@ -21097,8 +20983,8 @@
     {
       "id": "sancti-innocentes",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21179,8 +21065,8 @@
     {
       "id": "scholastica-montis-casini",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21200,8 +21086,8 @@
     {
       "id": "sebastianus-romae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21221,8 +21107,8 @@
     {
       "id": "septem-fundatores-servorum-mariae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21303,10 +21189,30 @@
       "note": "same day, one shared word"
     },
     {
+      "id": "simon-de-lipnica",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0718-simon-de-lipnica"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StSzymonLipnica"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": "same day, one shared word"
+    },
+    {
       "id": "simon-et-iudas-apostoli",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21423,7 +21329,7 @@
       "note": null
     },
     {
-      "id": "southern-africa:blessed-benedict-daswa",
+      "id": "southern-africa:benedict-daswa",
       "rite": [
         "roman"
       ],
@@ -21441,7 +21347,7 @@
       "note": null
     },
     {
-      "id": "southern-africa:blessed-daudi-okelo-and-blessed-jildo-irwa",
+      "id": "southern-africa:daudi-okelo-and-blessed-jildo-irwa",
       "rite": [
         "roman"
       ],
@@ -21459,7 +21365,7 @@
       "note": null
     },
     {
-      "id": "southern-africa:our-lady",
+      "id": "southern-africa:our-lady-mother-of-africa",
       "rite": [
         "roman"
       ],
@@ -21477,7 +21383,7 @@
       "note": null
     },
     {
-      "id": "southern-africa:our-lord-jesus-christ",
+      "id": "southern-africa:our-lord-jesus-christ-the-eternal-high-priest",
       "rite": [
         "roman"
       ],
@@ -21489,24 +21395,6 @@
       "source": "wider_region:southern-africa",
       "litcal_keys": [
         "JesusChristEternalHighPriest"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "southern-africa:saint-adrian-of-canterbury",
-      "rite": [
-        "roman"
-      ],
-      "owner": "southern-africa",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "wider_region:southern-africa",
-      "litcal_keys": [
-        "StAdrianOfCanterbury"
       ],
       "status": "draft",
       "match": "minted",
@@ -21533,8 +21421,8 @@
     {
       "id": "stanislaus-cracoviensis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21592,7 +21480,7 @@
       "note": null
     },
     {
-      "id": "stephani",
+      "id": "stephanus-albae-regalis",
       "rite": [
         "ambrosian",
         "roman"
@@ -21600,36 +21488,40 @@
       "owner": null,
       "kind": "sanctorale",
       "cathopedia": null,
-      "martyrology": [],
-      "title_la": "Sancti Stephani, protomartyris",
-      "source": "propriumdesanctis_2024",
-      "litcal_keys": [
-        "StStephenFirstMartyr",
-        "StStephenProtomartyr"
+      "martyrology": [
+        "mr:0816-stephanus-albae-regalis"
       ],
-      "status": "provisional",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "stephani-hungariae",
-      "rite": [
-        "roman",
-        "ambrosian"
-      ],
-      "owner": null,
-      "kind": "sanctorale",
-      "cathopedia": null,
-      "martyrology": [],
       "title_la": "Sancti Stephani Hungariæ",
       "source": "propriumdesanctis_1970",
       "litcal_keys": [
         "StStephenHungary",
         "StStephenOfHungary"
       ],
-      "status": "provisional",
-      "match": "minted",
-      "note": null
+      "status": "draft",
+      "match": "same-day",
+      "note": "same day, one shared word"
+    },
+    {
+      "id": "stephanus-hierosolymorum",
+      "rite": [
+        "ambrosian",
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1226-stephanus-hierosolymorum"
+      ],
+      "title_la": "Sancti Stephani, protomartyris",
+      "source": "propriumdesanctis_2024",
+      "litcal_keys": [
+        "StStephenFirstMartyr",
+        "StStephenProtomartyr"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": "same day, one shared word"
     },
     {
       "id": "syrus-papiae",
@@ -21654,8 +21546,8 @@
     {
       "id": "teresia-a-iesu",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21676,8 +21568,8 @@
     {
       "id": "teresia-a-iesu-infante",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21720,8 +21612,8 @@
     {
       "id": "thomas-apostolus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21742,8 +21634,8 @@
     {
       "id": "thomas-becket",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21763,8 +21655,8 @@
     {
       "id": "thomas-de-aquino",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21784,8 +21676,8 @@
     {
       "id": "timotheus-et-titus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21825,8 +21717,8 @@
     {
       "id": "transfiguratio-domini",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21846,8 +21738,8 @@
     {
       "id": "turibius-de-mogrovejo",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -21883,24 +21775,6 @@
       ],
       "status": "draft",
       "match": "other-day",
-      "note": null
-    },
-    {
-      "id": "us:blessed-kateri-tekakwitha",
-      "rite": [
-        "roman"
-      ],
-      "owner": "us",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "propriumdesanctis_US_2011",
-      "litcal_keys": [
-        "KateriTekakwitha"
-      ],
-      "status": "draft",
-      "match": "minted",
       "note": null
     },
     {
@@ -21960,8 +21834,8 @@
     {
       "id": "venceslaus-boleslaviae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -22060,8 +21934,8 @@
     {
       "id": "vincentius-caesaraugustanus",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -22081,8 +21955,8 @@
     {
       "id": "vincentius-de-paul",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -22102,8 +21976,8 @@
     {
       "id": "vincentius-ferrer",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -22144,8 +22018,8 @@
     {
       "id": "visitatio-beatae-mariae-virginis",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -22224,7 +22098,7 @@
       "note": "same day, one shared word"
     },
     {
-      "id": "wiro-ruraemundae",
+      "id": "wiro-plechelmus-et-otgerus",
       "rite": [
         "roman"
       ],
@@ -22232,7 +22106,8 @@
       "kind": "sanctorale",
       "cathopedia": null,
       "martyrology": [
-        "mr:0508-wiro-ruraemundae"
+        "mr:0508-wiro-ruraemundae",
+        "mr:0715-plechelmus-ruraemundae"
       ],
       "title_la": null,
       "source": "diocese:roermo_nl",
@@ -22240,14 +22115,14 @@
         "HHWiroPlechelmusenOtger"
       ],
       "status": "draft",
-      "match": "same-day",
-      "note": "same day, one shared word"
+      "match": "curated",
+      "note": "Otger has no eulogy in crmedr"
     },
     {
       "id": "xystus-ii-et-socii",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",
@@ -22288,8 +22163,8 @@
     {
       "id": "zeno-veronae",
       "rite": [
-        "roman",
-        "ambrosian"
+        "ambrosian",
+        "roman"
       ],
       "owner": null,
       "kind": "sanctorale",

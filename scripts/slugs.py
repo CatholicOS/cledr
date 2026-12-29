@@ -29,9 +29,13 @@ other others altri altre alii his her their suoi sue
 """.split())
 
 
+# Typographic apostrophes, which an ASCII fold would delete and so fuse two words (crmedr's Sant’Adriano).
+APOSTROPHES = {"\u2019": "'", "\u2018": "'", "\u02bc": "'"}
+
+
 def fold(text):
-    """ASCII, lowercase: ligatures and stroke letters spelled out, accents dropped."""
-    text = "".join(LIGATURES.get(ch, ch) for ch in text)
+    """ASCII, lowercase: ligatures and stroke letters spelled out, accents dropped, apostrophes kept."""
+    text = "".join(APOSTROPHES.get(ch, LIGATURES.get(ch, ch)) for ch in text)
     text = unicodedata.normalize("NFKD", text)
     return "".join(ch for ch in text if not unicodedata.combining(ch)).encode("ascii", "ignore").decode().lower()
 
@@ -52,7 +56,7 @@ def tokens(text):
 COMMON_NAMES = set("""
 ioann giova john juan jean joao jan janos ivan maria mary marie mari maryj petru pietr peter pierr pedro piotr pavel
 paulu paolo paul pablo pawel iosep giuse josep jose josef jozef franc anton antoni iacob giaco james jacqu jakub
-thoma tomma tomas andre andrz micha miche carol carlo charl karol ludov luigi louis luis stefa steph
+thoma tomma tomas andre andrz micha miche carol carlo charl karol ludov luigi louis luis
 """.split())
 
 
@@ -66,13 +70,38 @@ def stems(toks):
     return {t[:5] if len(t) > 5 else t for t in toks}
 
 
-def propose_slug(title, parts=1):
-    """A draft slug from a title: folded, honorifics dropped, cut at the first comma.
+# Rank words that open a title in the API's languages: dropped from a slug, so that a canonization keeps the ID.
+RANKS = HONORIFICS | set("""
+saint saints sainte saintes blessed bl bls san santo santa santi sante sant santos santas beato beata beati beate
+beatos beatas sao bienheureux bienheureuse bienheureuses heilige heiliger heiligen selige seliger seligen zalige
+zaligen h hh z zz sw swiety swieta swieci swietych blogoslawiony blogoslawiona blogoslawieni blogoslawione szent
+boldog svaty svata svati blahoslaveny blahoslavena sveti sveta sveci blazeni blazena thanh chan phuoc
+""".split())
 
-    `parts` comma-separated parts are kept (one by default), to tell two titles with one opening apart.
-    A placeholder for review: crmedr names subjects in the nominative, and a genitive title (Sancti Stanislai)
-    cannot be turned into one mechanically.
+# A rank opening a title says nothing about who is celebrated either.
+STOP |= RANKS
+
+# Openings of Marian and Christological titles, which name a celebration only with the part after them.
+OPENERS = {"our-lady", "our-lord-jesus-christ", "maagd-maria", "onze-lieve-vrouw", "najswietsza-maryja-panna",
+           "maryja-panna", "vergine-maria", "virgin-mary", "virgin-mary-mother-of-god", "maria", "mary",
+           "notre-dame", "madonna", "domina-nostra", "dominus-noster-iesus-christus", "gospa"}
+
+
+def _slug_of(text):
+    ws = words(text)
+    while ws and ws[0] in RANKS:
+        ws.pop(0)
+    return "-".join(ws) or "-".join(words(text))
+
+
+def propose_slug(title, parts=1):
+    """A draft slug from a title: folded, its opening rank words dropped, cut at the first comma.
+
+    `parts` comma-separated parts are kept (one by default), to tell two titles with one opening apart; a Marian or
+    Christological opening (Our Lady, …) always keeps the part after it. A placeholder for review: crmedr names
+    subjects in the nominative, and a genitive title (Sancti Stanislai) cannot be turned into one mechanically.
     """
-    head = " ".join(title.split(",")[:parts])
-    kept = [w for w in words(head) if w not in HONORIFICS]
-    return "-".join(kept) or "-".join(words(head))
+    pieces = title.split(",")
+    if _slug_of(pieces[0]) in OPENERS:
+        parts = max(parts, 2)
+    return _slug_of(" ".join(pieces[:parts]))
