@@ -207,19 +207,24 @@ def _entry(id_, info, kind, owner, martyrology, match_tier, status, source, note
             "litcal_keys": [], "status": status, "match": match_tier, "note": note}
 
 
-def _place(registry, by_id, key, new, frozen=()):
+def _place(registry, by_id, key, new, frozen=(), refused=None):
     """Put key in the entry with new's ID, or add new; return 1 when an entry was added.
 
-    An entry reviewed before this run (its ID in `frozen`) takes no new key."""
+    An entry reviewed before this run (its ID in `frozen`) takes no new key: (key, ID) goes to `refused`."""
     old = by_id.get(new["id"])
     if old is None:
         new["litcal_keys"] = [key]
         registry["entries"].append(new)
         by_id[new["id"]] = new
         return 1
-    if (old["status"] != "reviewed" or old["id"] not in frozen) and key not in old["litcal_keys"]:
-        old["litcal_keys"].append(key)
-        old["rite"] = sorted(set(old["rite"]) | set(new["rite"]))
+    if key in old["litcal_keys"]:
+        return 0
+    if old["status"] == "reviewed" and old["id"] in frozen:
+        if refused is not None:
+            refused.append((key, old["id"]))
+        return 0
+    old["litcal_keys"].append(key)
+    old["rite"] = sorted(set(old["rite"]) | set(new["rite"]))
     return 0
 
 
@@ -229,7 +234,9 @@ def _namesets(info):
     return {x for x in sets if len(x) >= 2 or (x and not x <= COMMON_NAMES)}
 
 
-def add_sanctorale(registry, inventory, crmedr, cecdr, curated=None):
+def add_sanctorale(registry, inventory, crmedr, cecdr, curated=None, refused=None):
+    """Add entries for the keys no entry holds; return how many. A key whose entry was reviewed before this run is
+    not added to it: (key, ID) goes to `refused`, for the report."""
     curated = _read(CURATED) if curated is None else curated
     keys = inventory["keys"]
     held = {k for e in registry["entries"] for k in e["litcal_keys"]}
@@ -339,7 +346,7 @@ def add_sanctorale(registry, inventory, crmedr, cecdr, curated=None):
     frozen = {i for i, e in by_id.items() if e["status"] == "reviewed"}
     # a curated decision makes its entry, so that an automatic key of the same new ID only joins it
     for key, new in sorted(decided, key=lambda kn: kn[1]["match"] != "curated"):
-        added += _place(registry, by_id, key, dict(new, rite=sorted(set(new["rite"]) | set(keys[key]["rite"]))), frozen)
+        added += _place(registry, by_id, key, dict(new, rite=sorted(set(new["rite"]) | set(keys[key]["rite"]))), frozen, refused)
     return added
 
 
@@ -433,7 +440,7 @@ def _key_sections(entries, inventory, crmedr):
     return out
 
 
-def write_report(registry, inventory, path=REPORT, findings=(), crmedr=None):
+def write_report(registry, inventory, path=REPORT, findings=(), crmedr=None, refused=()):
     entries = [e for e in registry["entries"] if e["kind"] != "temporale"]
     counts = Counter(e["match"] for e in entries)
 
@@ -477,6 +484,10 @@ def write_report(registry, inventory, path=REPORT, findings=(), crmedr=None):
               "duplicate to fix before the swap; where they are two celebrations of one subject, give each an event",
               f"lemma in `data/sanctorale_curated.json`. ({len(collisions)})", ""]
     lines += _table([(f"`{f.id}`", f.message) for f in collisions], ["ID", "Collision"])
+    lines += ["", "## Refused by a reviewed entry", "",
+              "A key matched an entry already reviewed, which takes no key unreviewed: add it there by hand, or curate",
+              f"it in `data/sanctorale_curated.json`. Until then it belongs to no entry. ({len(refused)})", ""]
+    lines += _table([(f"`{i}`", k) for k, i in sorted(refused, key=lambda r: (r[1], r[0]))], ["ID", "LitCal key"])
     Path(path).parent.mkdir(exist_ok=True)
     Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
     return dict(counts)
@@ -488,10 +499,11 @@ def main(argv):
         return 2
     registry = load_registry(REGISTRY)
     inventory = _read(INVENTORY)
-    added = add_sanctorale(registry, inventory, Crmedr(argv[1]), Cecdr(argv[2]))
+    refused = []
+    added = add_sanctorale(registry, inventory, Crmedr(argv[1]), Cecdr(argv[2]), refused=refused)
     save_registry(REGISTRY, registry)
     crmedr = Crmedr(argv[1])
-    counts = write_report(registry, inventory, REPORT, lint(registry, inventory, argv[1], argv[2]), crmedr)
+    counts = write_report(registry, inventory, REPORT, lint(registry, inventory, argv[1], argv[2]), crmedr, refused)
     print(f"{added} entries added; {counts}")
     return 0
 

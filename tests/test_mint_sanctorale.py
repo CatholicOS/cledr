@@ -247,6 +247,17 @@ class AddSanctoraleTest(unittest.TestCase):
         e = by_id["gregorius-magnus"]
         self.assertEqual((e["status"], set(e["litcal_keys"]) >= {"AGregory", "ZGregory"}), ("reviewed", True))
 
+    def test_a_key_a_reviewed_entry_refuses_is_reported(self):
+        registry, _ = self.run_add()
+        registry["entries"][[e["id"] for e in registry["entries"]].index("gregorius-magnus")]["status"] = "reviewed"
+        self.add_key("AGregory", {"it": "San Gregorio Magno, papa"}, 9, 3)
+        refused = []
+        add_sanctorale(registry, self.inventory, self.crmedr, self.cecdr, curated=self.curated, refused=refused)
+        self.assertEqual(refused, [("AGregory", "gregorius-magnus")])
+        write_report(registry, self.inventory, self.tmp / "report.md", crmedr=self.crmedr, refused=refused)
+        text = (self.tmp / "report.md").read_text(encoding="utf-8")
+        self.assertIn("| `gregorius-magnus` | AGregory", self.section(text, "Refused by a reviewed entry"))
+
     def test_a_particular_beatus_and_saint_of_one_owner_are_one_minted_entry(self):
         # Breda: ZZ. Maria Adolfina (beatae) until 2000, HH. Maria Adolfina (saints) after
         self.add_key("ZTestina", {"nl": "ZZ. Testina en gezellinnen, maagden"}, 7, 9, "nation:XX", since=1979, until=2000)

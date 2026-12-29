@@ -548,3 +548,11 @@ lemma in `data/sanctorale_curated.json`. (2)
 |--------------------------|-------------------------------------------------------------------------------------|
 | `athanasius-alexandriae` | diocese:haaams_nl would define HAthanasiusbisschopenkerkleraar and StAthanasius     |
 | `gregorius-magnus`       | diocese:roermo_nl would define HGregoriusdeGrotepausenkerkleraar and StGregoryGreat |
+
+## Refused by a reviewed entry
+
+A key matched an entry already reviewed, which takes no key unreviewed: add it there by hand, or curate
+it in `data/sanctorale_curated.json`. Until then it belongs to no entry. (0)
+
+| ID | LitCal key |
+|----|------------|
