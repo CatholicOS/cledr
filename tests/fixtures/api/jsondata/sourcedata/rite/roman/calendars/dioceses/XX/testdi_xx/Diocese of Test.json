@@ -1,0 +1,20 @@
+{
+  "litcal": [
+    {
+      "liturgical_event": {
+        "event_key": "SanTestino",
+        "grade": 3,
+        "month": 6,
+        "day": 7
+      },
+      "metadata": {
+        "since_year": 1970
+      }
+    }
+  ],
+  "metadata": {
+    "nation": "XX",
+    "diocese_id": "testdi_xx",
+    "diocese_name": "Diocese of Test"
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "decree_id": "StPaulVI_Create",
+    "liturgical_event": {
+      "event_key": "StPaulVI",
+      "grade": 2,
+      "month": 5,
+      "day": 29
+    },
+    "metadata": {
+      "action": "createNew",
+      "since_year": 2019,
+      "url": "https://example.va/decree"
+    }
+  }
+]

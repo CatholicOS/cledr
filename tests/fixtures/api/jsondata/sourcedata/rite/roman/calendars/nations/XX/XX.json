@@ -1,0 +1,39 @@
+{
+  "litcal": [
+    {
+      "liturgical_event": {
+        "event_key": "OurLadyTestland",
+        "grade": 6,
+        "month": 5,
+        "day": 3
+      },
+      "metadata": {
+        "action": "createNew",
+        "since_year": 1970,
+        "url": "https://example.org/decree-xx"
+      }
+    },
+    {
+      "liturgical_event": {
+        "event_key": "StGregoryGreat",
+        "grade": 4,
+        "name_key": "StGregoryGreat_XX"
+      },
+      "metadata": {
+        "action": "makePatron",
+        "since_year": 1970,
+        "reason": "x"
+      }
+    }
+  ],
+  "settings": {},
+  "metadata": {
+    "nation": "XX",
+    "wider_regions": [
+      "testregion"
+    ],
+    "locales": [
+      "en_XX"
+    ]
+  }
+}
