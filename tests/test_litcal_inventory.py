@@ -44,6 +44,19 @@ class InventoryTest(unittest.TestCase):
         self.assertEqual(self.keys["Advent1"]["rite"], ["ambrosian"])
         self.assertEqual(self.keys["Easter"]["rite"], ["roman"])
 
+    def test_every_layer_records_its_rite(self):
+        self.assertEqual(self.keys["StAmbrose"]["layers"][0]["rite"], "ambrosian")
+        self.assertEqual(self.keys["SanTestino"]["layers"][0]["rite"], "roman")
+
+    def test_layers_record_their_years(self):
+        layer = self.keys["StPaulVI"]["layers"][0]
+        self.assertEqual((layer["since_year"], layer["until_year"]), (2019, None))
+
+    def test_a_missal_row_applies_from_its_editions_year(self):
+        years = {l["layer"]: l["since_year"] for l in self.keys["StPeterClaver"]["layers"]}
+        self.assertEqual(years, {"missal:propriumdesanctis_2002": 2002, "missal:propriumdesanctis_US_2011": 2011})
+        self.assertIsNone(self.keys["Easter"]["layers"][0]["since_year"])
+
     def test_decree_row_is_a_layer_with_its_url(self):
         layer = self.keys["StPaulVI"]["layers"][0]
         self.assertEqual(layer["layer"], "decree:StPaulVI_Create")

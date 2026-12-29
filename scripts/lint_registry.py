@@ -16,7 +16,7 @@ Reads data/celebration_ids.json and data/litcal_keys.json. Errors fail (exit 1),
 - martyrology-known   a martyrology reference is a crmedr eulogy ID (current or deprecated), or a person ID under one;
 - qid-form            a Cathopedia reference is a QID (Q123), not a URL;
 - provisional-has-no-eulogy  a provisional ID is for a celebration with no eulogy yet;
-- merge-collision     two keys merged into one ID are not both created on one calendar's chain;
+- merge-collision     two keys merged into one ID are not both created on one calendar's chain in one year;
 - ambiguous-slug      (warning) the ID adopts a crmedr slug that names several subjects without its day.
 """
 import json
@@ -73,7 +73,9 @@ def ambiguous_slugs():
 
 
 def chains(inventory):
-    """{chain name: set of layers whose createNew rows that calendar (or the general calendar) keeps}."""
+    """{chain name: {(rite, layer)}}: the layers whose rows that calendar (or the general calendar) keeps.
+
+    A layer name (missal:propriumdetempore) can exist in both rites, so layers are told apart by rite."""
     general = {}
     national = {}
     for info in inventory["keys"].values():
@@ -83,16 +85,36 @@ def chains(inventory):
             if m:
                 national.setdefault(m.group(1), set()).add(name)
             elif name.startswith(("missal:", "decree:")):
-                for rite in info["rite"]:
-                    general.setdefault(rite, set()).add(name)
-    out = {f"general:{rite}": set(layers) for rite, layers in general.items()}
+                general.setdefault(layer["rite"], set()).add(name)
+    out = {f"general:{rite}": {(rite, l) for l in layers} for rite, layers in general.items()}
     for cal, info in inventory["calendars"].items():
-        layers = {cal, *info["parents"], *general.get(info["rite"], set())}
+        rite = info["rite"]
+        layers = {cal, *info["parents"], *general.get(rite, set())}
         nation = next((p for p in [cal, *info["parents"]] if p.startswith("nation:")), None)
         if nation:
             layers |= national.get(nation.removeprefix("nation:"), set())
-        out[cal] = layers
+        out[cal] = {(rite, l) for l in layers}
     return out
+
+
+def _overlap(a, b):
+    """Whether two rows' liturgical years overlap (until_year exclusive, None unbounded)."""
+    lo = max(a.get("since_year") or 0, b.get("since_year") or 0)
+    hi = min(a.get("until_year") or 10**6, b.get("until_year") or 10**6)
+    return lo < hi
+
+
+def _collision(merged, created, all_chains):
+    """(calendar, key, key) for two merged keys that one calendar would define in the same year, else None."""
+    for cal, layers in sorted(all_chains.items()):
+        for i, a in enumerate(merged):
+            for b in merged[i + 1:]:
+                for la in created[a]:
+                    if (la["rite"], la["layer"]) not in layers:
+                        continue
+                    if any((lb["rite"], lb["layer"]) in layers and _overlap(la, lb) for lb in created[b]):
+                        return cal, a, b
+    return None
 
 
 def _check_entry(e, known_owners, mr_ids, ambiguous, out):
@@ -159,12 +181,10 @@ def lint(registry, inventory, crmedr_root, cecdr_root, generated=None):
         merged = [k for k in e.get("litcal_keys") or [] if k in keys]
         if len(merged) < 2:
             continue
-        created = {k: {l["layer"] for l in keys[k]["layers"] if l["action"] == "createNew"} for k in merged}
-        for cal, layers in sorted(all_chains.items()):
-            both = sorted(k for k in merged if created[k] & layers)
-            if len(both) > 1:
-                out.append(Finding("error", "merge-collision", e["id"], f"{cal} would define {', '.join(both)}"))
-                break
+        created = {k: [l for l in keys[k]["layers"] if l["action"] == "createNew"] for k in merged}
+        hit = _collision(merged, created, all_chains)
+        if hit:
+            out.append(Finding("error", "merge-collision", e["id"], f"{hit[0]} would define {hit[1]} and {hit[2]}"))
     return out
 
 

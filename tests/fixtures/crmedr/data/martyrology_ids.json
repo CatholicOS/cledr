@@ -35,6 +35,11 @@
       "month": 1,
       "day": 1,
       "deprecated": true
+    },
+    {
+      "id": "mr:0723-birgitta-romae",
+      "month": 7,
+      "day": 23
     }
   ]
 }

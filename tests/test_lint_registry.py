@@ -127,6 +127,34 @@ class LintTest(unittest.TestCase):
         del reg["entries"][4]
         self.assertNotIn("merge-collision", self.codes(reg))
 
+    def test_a_layer_belongs_to_its_own_rite_only(self):
+        def layer(name, rite):
+            return {"layer": name, "rite": rite, "action": "createNew", "month": 1, "day": 1}
+        inv = {"calendars": {"nation:XX": {"type": "nation", "rite": "roman", "parents": []}}, "keys": {
+            "Both": {"rite": ["roman", "ambrosian"], "kind_hint": "sanctorale", "names": {}, "name_keys": [],
+                     "layers": [layer("missal:propriumdesanctis_1970", "roman"), layer("missal:propriumdesanctis_2024", "ambrosian")]},
+            "AmbrosianOnly": {"rite": ["ambrosian"], "kind_hint": "sanctorale", "names": {}, "name_keys": [],
+                              "layers": [layer("missal:propriumdesanctis_2024", "ambrosian")]},
+            "RomanNational": {"rite": ["roman"], "kind_hint": "sanctorale", "names": {}, "name_keys": [],
+                              "layers": [layer("nation:XX", "roman")]}}}
+        reg = {"entries": [entry("both", ["Both"], rite=("roman", "ambrosian")),
+                           entry("merged", ["AmbrosianOnly", "RomanNational"], rite=("roman", "ambrosian"))]}
+        findings = lint(reg, inv, CRMEDR, CECDR, generated={})
+        self.assertEqual([f for f in findings if f.code == "merge-collision"], [])
+
+    def test_keys_of_successive_years_do_not_collide(self):
+        def layer(name, since, until):
+            return {"layer": name, "rite": "roman", "action": "createNew", "month": 1, "day": 15,
+                    "since_year": since, "until_year": until}
+        inv = {"calendars": {"nation:XX": {"type": "nation", "rite": "roman", "parents": []}}, "keys": {
+            "BlX": {"rite": ["roman"], "kind_hint": "sanctorale", "names": {}, "name_keys": [], "layers": [layer("nation:XX", 1979, 2004)]},
+            "StX": {"rite": ["roman"], "kind_hint": "sanctorale", "names": {}, "name_keys": [], "layers": [layer("nation:XX", 2004, None)]},
+            "StY": {"rite": ["roman"], "kind_hint": "sanctorale", "names": {}, "name_keys": [], "layers": [layer("nation:XX", 2003, None)]}}}
+        ok = {"entries": [entry("x", ["BlX", "StX"]), entry("y", ["StY"])]}
+        self.assertEqual([f for f in lint(ok, inv, CRMEDR, CECDR, generated={}) if f.code == "merge-collision"], [])
+        bad = {"entries": [entry("x", ["BlX", "StY"]), entry("y", ["StX"])]}
+        self.assertEqual([f.code for f in lint(bad, inv, CRMEDR, CECDR, generated={}) if f.level == "error"], ["merge-collision"])
+
     def test_ambiguous_crmedr_slug_is_a_warning(self):
         reg = self.mutate(3, id="ioannes-bonus", martyrology=["mr:0102-ioannes-bonus"])
         findings = [f for f in self.run_lint(reg) if f.code == "ambiguous-slug"]

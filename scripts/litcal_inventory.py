@@ -9,6 +9,7 @@ and, for each calendar, the calendars it inherits from. Keys the engine generate
 the source data: data/weekday_patterns.json covers them.
 """
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -43,13 +44,14 @@ class _Collector:
         self.keys = {}
         self.calendars = {}
 
-    def add(self, key, rite, layer, action, month, day, names, url=None, name_key=None, temporale=False):
+    def add(self, key, rite, layer, action, month, day, names, url=None, name_key=None, temporale=False, years=(None, None)):
         info = self.keys.setdefault(key, {"rite": [], "kind_hint": "sanctorale", "layers": [], "names": {}, "name_keys": []})
         if rite not in info["rite"]:
             info["rite"].append(rite)
         if temporale:
             info["kind_hint"] = "temporale"
-        entry = {"layer": layer, "action": action, "month": month, "day": day}
+        entry = {"layer": layer, "rite": rite, "action": action, "month": month, "day": day,
+                 "since_year": years[0], "until_year": years[1]}
         if url:
             entry["url"] = url
         info["layers"].append(entry)
@@ -69,7 +71,8 @@ class _Collector:
             if not key:
                 continue
             self.add(key, rite, layer, meta.get("action", "createNew"), ev.get("month"), ev.get("day"), names,
-                     url=meta.get("url"), name_key=ev.get("name_key"))
+                     url=meta.get("url"), name_key=ev.get("name_key"),
+                     years=(meta.get("since_year"), meta.get("until_year")))
 
 
 def build_inventory(api_root):
@@ -82,9 +85,12 @@ def build_inventory(api_root):
             if not structure.is_file():
                 continue
             names = _names(folder)
+            edition = re.search(r"_(\d{4})$", folder.name)
             for row in _read(structure):
+                # a Missal's row applies from the year of its edition (the temporale's from no year)
+                since = row.get("since_year") or (int(edition.group(1)) if edition else None)
                 c.add(row["event_key"], rite, f"missal:{folder.name}", "createNew", row.get("month"), row.get("day"),
-                      names, temporale=folder.name == TEMPORALE)
+                      names, temporale=folder.name == TEMPORALE, years=(since, row.get("until_year")))
         decrees = base / rite / "decrees" / "decrees.json"
         if decrees.is_file():
             names = _names(decrees.parent)
@@ -92,7 +98,8 @@ def build_inventory(api_root):
                 ev, meta = row.get("liturgical_event", {}), row.get("metadata", {})
                 if ev.get("event_key"):
                     c.add(ev["event_key"], rite, f"decree:{row['decree_id']}", meta.get("action", "createNew"),
-                          ev.get("month"), ev.get("day"), names, url=meta.get("url"), name_key=ev.get("name_key"))
+                          ev.get("month"), ev.get("day"), names, url=meta.get("url"), name_key=ev.get("name_key"),
+                          years=(meta.get("since_year"), meta.get("until_year")))
         cal = base / rite / "calendars"
         for folder in sorted(p for p in (cal / "wider_regions").glob("*") if p.is_dir()):
             data = _read(folder / f"{folder.name}.json")

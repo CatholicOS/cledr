@@ -1,0 +1,84 @@
+{
+  "AnniversarioDedicazionePropriaChiesa": {
+    "id": "dedicatio-ecclesiae-propriae",
+    "kind": "generic",
+    "note": "Generic (spec rule 6): the dedication of one's own church."
+  },
+  "BeheadingJohnBaptist": {
+    "id": "passio-ioannis-baptistae",
+    "martyrology": [
+      "mr:0624-ioannes-baptista",
+      "mr:0829-ioannes-baptista"
+    ],
+    "note": "One subject, two celebrations (spec rule 2): an event lemma."
+  },
+  "BeheadingStJohnBaptist": {
+    "id": "passio-ioannis-baptistae",
+    "martyrology": [
+      "mr:0624-ioannes-baptista",
+      "mr:0829-ioannes-baptista"
+    ],
+    "note": "One subject, two celebrations (spec rule 2): an event lemma."
+  },
+  "DedicationUnknown": {
+    "id": "dedicatio-ecclesiae-cuius-dies-ignoratur",
+    "kind": "generic",
+    "note": "Generic (spec rule 6): the dedication of churches whose date of dedication is unknown."
+  },
+  "DedicationoftheCathedral": {
+    "id": "dedicatio-ecclesiae-cathedralis",
+    "kind": "generic",
+    "note": "Generic (spec rule 6): the dedication of the cathedral, kept by each diocese for its own."
+  },
+  "DedicationoftheCathedraloftheHolyCross": {
+    "id": "dedicatio-ecclesiae-cathedralis",
+    "kind": "generic",
+    "note": "Generic (spec rule 6): the dedication of the cathedral, kept by each diocese for its own."
+  },
+  "DedicazioneDellaCattedrale": {
+    "id": "dedicatio-ecclesiae-cathedralis",
+    "kind": "generic",
+    "note": "Generic (spec rule 6): the dedication of the cathedral, kept by each diocese for its own."
+  },
+  "DedicazioneDellaPropriaChiesa": {
+    "id": "dedicatio-ecclesiae-propriae",
+    "kind": "generic",
+    "note": "Generic (spec rule 6): the dedication of one's own church."
+  },
+  "NativityJohnBaptist": {
+    "id": "nativitas-ioannis-baptistae",
+    "martyrology": [
+      "mr:0624-ioannes-baptista",
+      "mr:0829-ioannes-baptista"
+    ],
+    "note": "One subject, two celebrations (spec rule 2): an event lemma."
+  },
+  "NativityStJohnBaptist": {
+    "id": "nativitas-ioannis-baptistae",
+    "martyrology": [
+      "mr:0624-ioannes-baptista",
+      "mr:0829-ioannes-baptista"
+    ],
+    "note": "One subject, two celebrations (spec rule 2): an event lemma."
+  },
+  "VerjaardagWijdingKerken": {
+    "id": "dedicatio-ecclesiae-cuius-dies-ignoratur",
+    "kind": "generic",
+    "note": "Generic (spec rule 6): the dedication of churches whose date of dedication is unknown."
+  },
+  "VerjaardagvandeWijdingvandebisschopskerk": {
+    "id": "dedicatio-ecclesiae-cathedralis",
+    "kind": "generic",
+    "note": "Generic (spec rule 6): the dedication of the cathedral, kept by each diocese for its own."
+  },
+  "VerjaardagvandeWijdingvandebisschopskerk_2": {
+    "id": "dedicatio-ecclesiae-cathedralis",
+    "kind": "generic",
+    "note": "Generic (spec rule 6): the dedication of the cathedral, kept by each diocese for its own."
+  },
+  "VerjaardagvandeWijdingvandekathedraal": {
+    "id": "dedicatio-ecclesiae-cathedralis",
+    "kind": "generic",
+    "note": "Generic (spec rule 6): the dedication of the cathedral, kept by each diocese for its own."
+  }
+}
