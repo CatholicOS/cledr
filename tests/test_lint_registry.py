@@ -1,0 +1,142 @@
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from litcal_inventory import build_inventory  # noqa: E402
+from lint_registry import lint, load_registry, save_registry  # noqa: E402
+
+FIX = ROOT / "tests" / "fixtures"
+CRMEDR = FIX / "crmedr"
+CECDR = FIX / "cecdr"
+
+
+def entry(id_, keys, kind="sanctorale", owner=None, rite=("roman",), martyrology=(), status="draft", cathopedia=None):
+    return {"id": id_, "rite": list(rite), "owner": owner, "kind": kind, "cathopedia": cathopedia,
+            "martyrology": list(martyrology), "title_la": None, "source": None, "litcal_keys": list(keys),
+            "status": status, "match": "curated", "note": None}
+
+
+def valid_registry():
+    return {"entries": [
+        entry("pascha", ["Easter"], kind="temporale"),
+        entry("dominica-i-adventus", ["Advent1"], kind="temporale", rite=("ambrosian",)),
+        entry("gregorius-magnus", ["StGregoryGreat"], martyrology=["mr:0903-gregorius-magnus"], cathopedia="Q970"),
+        entry("petrus-claver", ["StPeterClaver"], martyrology=["mr:0909-petrus-claver"]),
+        entry("ambrosius", ["StAmbrose"], rite=("ambrosian",), martyrology=["mr:1207-ambrosius"]),
+        entry("paulus-vi", ["StPaulVI"], status="provisional"),
+        entry("testregion:sanctus-regionis", ["TestRegionSaint"], kind="particular", owner="testregion"),
+        entry("xx:domina-nostra-testlandiae", ["OurLadyTestland"], kind="particular", owner="xx"),
+        entry("xx-testdi:testinus", ["SanTestino"], kind="particular", owner="xx-testdi"),
+    ]}
+
+
+class LintTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.inv = build_inventory(FIX / "api")
+
+    def run_lint(self, registry):
+        return lint(registry, self.inv, CRMEDR, CECDR)
+
+    def codes(self, registry, level="error"):
+        return sorted({f.code for f in self.run_lint(registry) if f.level == level})
+
+    def mutate(self, index, **changes):
+        reg = valid_registry()
+        reg["entries"][index].update(changes)
+        return reg
+
+    def test_valid_registry_has_no_errors(self):
+        self.assertEqual(self.codes(valid_registry()), [])
+
+    def test_grammar(self):
+        self.assertIn("grammar", self.codes(self.mutate(0, id="Pascha")))
+        # A namespace prefix parses as an owner segment, and an entry without that owner rejects it.
+        self.assertIn("owner-prefix", self.codes(self.mutate(0, id="mr:pascha")))
+
+    def test_unique_id(self):
+        reg = valid_registry()
+        reg["entries"].append(entry("pascha", [], kind="temporale"))
+        self.assertIn("unique-id", self.codes(reg))
+
+    def test_key_once(self):
+        reg = valid_registry()
+        reg["entries"][3]["litcal_keys"].append("Easter")
+        self.assertIn("key-once", self.codes(reg))
+
+    def test_key_coverage_both_ways(self):
+        reg = valid_registry()
+        del reg["entries"][0]
+        self.assertIn("key-coverage", self.codes(reg))
+        self.assertIn("key-coverage", self.codes(self.mutate(0, litcal_keys=["Easter", "NoSuchKey"])))
+
+    def test_owner_kind(self):
+        self.assertIn("owner-kind", self.codes(self.mutate(2, owner="xx")))
+        self.assertIn("owner-kind", self.codes(self.mutate(7, owner=None, id="domina-nostra-testlandiae")))
+
+    def test_owner_known(self):
+        self.assertIn("owner-known", self.codes(self.mutate(7, owner="qq", id="qq:domina")))
+        self.assertIn("owner-known", self.codes(self.mutate(6, owner="nowhere", id="nowhere:sanctus")))
+        self.assertIn("owner-known", self.codes(self.mutate(8, owner="zz-unknown", id="zz-unknown:testinus")))
+
+    def test_owner_matches_id_prefix(self):
+        self.assertIn("owner-prefix", self.codes(self.mutate(7, id="yy:domina-nostra-testlandiae")))
+
+    def test_martyrology_known(self):
+        self.assertIn("martyrology-known", self.codes(self.mutate(2, martyrology=["mr:0904-gregorius-magnus"])))
+        self.assertNotIn("martyrology-known", self.codes(self.mutate(2, martyrology=["mr:0101-circumcisio-domini"])))
+        self.assertNotIn("martyrology-known",
+                         self.codes(self.mutate(2, martyrology=["mr:0903-gregorius-magnus/gregorius"])))
+
+    def test_qid_form(self):
+        self.assertIn("qid-form", self.codes(self.mutate(2, cathopedia="https://data.cathopedia.org/wiki/Item:Q970")))
+
+    def test_enums(self):
+        self.assertIn("enum", self.codes(self.mutate(0, status="final")))
+        self.assertIn("enum", self.codes(self.mutate(0, kind="feast")))
+        self.assertIn("enum", self.codes(self.mutate(0, rite=["byzantine"])))
+
+    def test_provisional_has_no_eulogy(self):
+        self.assertIn("provisional-has-no-eulogy",
+                      self.codes(self.mutate(3, status="provisional")))
+
+    def test_merge_collision_on_one_chain(self):
+        reg = valid_registry()
+        reg["entries"][2]["litcal_keys"].append("OurLadyTestland")
+        del reg["entries"][7]
+        self.assertIn("merge-collision", self.codes(reg))
+
+    def test_no_merge_collision_across_rites(self):
+        reg = valid_registry()
+        reg["entries"][2]["litcal_keys"].append("StAmbrose")
+        reg["entries"][2]["rite"] = ["roman", "ambrosian"]
+        del reg["entries"][4]
+        self.assertNotIn("merge-collision", self.codes(reg))
+
+    def test_ambiguous_crmedr_slug_is_a_warning(self):
+        reg = self.mutate(3, id="ioannes-bonus", martyrology=["mr:0102-ioannes-bonus"])
+        findings = [f for f in self.run_lint(reg) if f.code == "ambiguous-slug"]
+        self.assertEqual([f.level for f in findings], ["warning"])
+        self.assertIn("crmedr#324", findings[0].message)
+
+    def test_save_registry_is_stable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "r.json"
+            reg = {"$comment": "x", "entry_count": 0, "entries": list(reversed(valid_registry()["entries"]))}
+            save_registry(path, copy.deepcopy(reg))
+            first = path.read_bytes()
+            save_registry(path, load_registry(path))
+            self.assertEqual(path.read_bytes(), first)
+            saved = json.loads(first)
+            self.assertEqual(saved["entry_count"], 9)
+            self.assertEqual([e["id"] for e in saved["entries"]], sorted(e["id"] for e in saved["entries"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

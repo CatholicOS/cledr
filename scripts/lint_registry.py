@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Lint the celebration ID registry against the ID rules and the API's key inventory.
+
+    python3 scripts/lint_registry.py /path/to/crmedr /path/to/cecdr
+
+Reads data/celebration_ids.json and data/litcal_keys.json. Errors fail (exit 1), warnings inform:
+
+- grammar             an ID is `slug` or `owner:slug`, lowercase ASCII words joined by hyphens;
+- unique-id           no ID is used twice;
+- enum                rite, kind and status take their allowed values;
+- key-once            a LitCal key belongs to one entry;
+- key-coverage        every inventory key belongs to an entry, and every entry key is in the inventory;
+- owner-kind          only a particular celebration has an owner, and it always has one;
+- owner-prefix        an ID has a prefix exactly when it has an owner, and the prefix is that owner;
+- owner-known         an owner is a nation, a wider region or a CECDR circumscription;
+- martyrology-known   a martyrology reference is a crmedr eulogy ID (current or deprecated), or a person ID under one;
+- qid-form            a Cathopedia reference is a QID (Q123), not a URL;
+- provisional-has-no-eulogy  a provisional ID is for a celebration with no eulogy yet;
+- merge-collision     two keys merged into one ID are not both created on one calendar's chain;
+- ambiguous-slug      (warning) the ID adopts a crmedr slug that names several subjects without its day.
+"""
+import json
+import re
+import sys
+from collections import namedtuple
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+REGISTRY = ROOT / "data" / "celebration_ids.json"
+INVENTORY = ROOT / "data" / "litcal_keys.json"
+AMBIGUOUS = ROOT / "data" / "crmedr_ambiguous_slugs.json"
+
+Finding = namedtuple("Finding", "level code id message")
+
+SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
+ID = re.compile(rf"(?:({SLUG}):)?({SLUG})")
+QID = re.compile(r"Q[0-9]+")
+NATIONAL_MISSAL = re.compile(r"missal:propriumdesanctis_([A-Z]{2})_\d{4}")
+RITES = {"roman", "ambrosian"}
+KINDS = {"temporale", "sanctorale", "generic", "particular"}
+STATUSES = {"draft", "reviewed", "provisional"}
+
+
+def load_registry(path=REGISTRY):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def save_registry(path, registry):
+    registry["entries"] = sorted(registry["entries"], key=lambda e: e["id"])
+    registry["entry_count"] = len(registry["entries"])
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(registry, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+
+def _read(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def crmedr_ids(crmedr_root):
+    return {e["id"] for e in _read(Path(crmedr_root) / "data" / "martyrology_ids.json")["entries"]}
+
+
+def cecdr_owners(cecdr_root):
+    data = _read(Path(cecdr_root) / "data" / "circumscriptions.json")
+    return {e["id"].removeprefix("circ:") for e in data["entries"]}
+
+
+def ambiguous_slugs():
+    return {s["slug"]: s for s in _read(AMBIGUOUS)["slugs"]}
+
+
+def chains(inventory):
+    """{chain name: set of layers whose createNew rows that calendar (or the general calendar) keeps}."""
+    general = {}
+    national = {}
+    for info in inventory["keys"].values():
+        for layer in info["layers"]:
+            name = layer["layer"]
+            m = NATIONAL_MISSAL.fullmatch(name)
+            if m:
+                national.setdefault(m.group(1), set()).add(name)
+            elif name.startswith(("missal:", "decree:")):
+                for rite in info["rite"]:
+                    general.setdefault(rite, set()).add(name)
+    out = {f"general:{rite}": set(layers) for rite, layers in general.items()}
+    for cal, info in inventory["calendars"].items():
+        layers = {cal, *info["parents"], *general.get(info["rite"], set())}
+        nation = next((p for p in [cal, *info["parents"]] if p.startswith("nation:")), None)
+        if nation:
+            layers |= national.get(nation.removeprefix("nation:"), set())
+        out[cal] = layers
+    return out
+
+
+def _check_entry(e, known_owners, mr_ids, ambiguous, out):
+    eid = e.get("id", "")
+    m = ID.fullmatch(eid) if isinstance(eid, str) else None
+    if not m:
+        out.append(Finding("error", "grammar", eid, "not `slug` or `owner:slug` in lowercase ASCII"))
+    for field, allowed, value in (("rite", RITES, e.get("rite") or []), ("kind", KINDS, [e.get("kind")]),
+                                  ("status", STATUSES, [e.get("status")])):
+        bad = [v for v in value if v not in allowed]
+        if bad or not value:
+            out.append(Finding("error", "enum", eid, f"{field} {bad or value} not in {sorted(allowed)}"))
+    owner = e.get("owner")
+    if (e.get("kind") == "particular") != (owner is not None):
+        out.append(Finding("error", "owner-kind", eid, "only a particular celebration has an owner, and it must"))
+    if m and m.group(1) != owner:
+        out.append(Finding("error", "owner-prefix", eid, f"the ID's prefix {m.group(1)!r} is not its owner {owner!r}"))
+    if owner is not None and owner not in known_owners:
+        out.append(Finding("error", "owner-known", eid, f"owner {owner!r} is no nation, wider region or circumscription"))
+    for ref in e.get("martyrology") or []:
+        if ref.split("/", 1)[0] not in mr_ids:
+            out.append(Finding("error", "martyrology-known", eid, f"{ref} is not a crmedr eulogy"))
+    qid = e.get("cathopedia")
+    if qid is not None and not QID.fullmatch(qid):
+        out.append(Finding("error", "qid-form", eid, f"{qid!r} is not a data.cathopedia.org QID"))
+    if e.get("status") == "provisional" and e.get("martyrology"):
+        out.append(Finding("error", "provisional-has-no-eulogy", eid, "a provisional ID has no eulogy yet"))
+    if m and m.group(2) in ambiguous:
+        out.append(Finding("warning", "ambiguous-slug", eid,
+                           f"crmedr slug {m.group(2)!r} names more than one subject without its day "
+                           f"({ambiguous[m.group(2)]['status']}; {ambiguous[m.group(2)]['issue'].replace('CatholicOS/', '')})"))
+
+
+def lint(registry, inventory, crmedr_root, cecdr_root):
+    out = []
+    keys = inventory["keys"]
+    known_owners = ({c.removeprefix("nation:").lower() for c in inventory["calendars"] if c.startswith("nation:")}
+                    | {c.removeprefix("wider_region:") for c in inventory["calendars"] if c.startswith("wider_region:")}
+                    | cecdr_owners(cecdr_root))
+    mr_ids = crmedr_ids(crmedr_root)
+    ambiguous = ambiguous_slugs()
+    seen_ids, owner_of_key = set(), {}
+    for e in registry["entries"]:
+        eid = e.get("id")
+        if eid in seen_ids:
+            out.append(Finding("error", "unique-id", eid, "ID used twice"))
+        seen_ids.add(eid)
+        _check_entry(e, known_owners, mr_ids, ambiguous, out)
+        for k in e.get("litcal_keys") or []:
+            if k in owner_of_key:
+                out.append(Finding("error", "key-once", eid, f"{k} already belongs to {owner_of_key[k]}"))
+            owner_of_key.setdefault(k, eid)
+            if k not in keys:
+                out.append(Finding("error", "key-coverage", eid, f"{k} is not an API key"))
+    for k in keys:
+        if k not in owner_of_key:
+            out.append(Finding("error", "key-coverage", None, f"{k} belongs to no entry"))
+    all_chains = chains(inventory)
+    for e in registry["entries"]:
+        merged = [k for k in e.get("litcal_keys") or [] if k in keys]
+        if len(merged) < 2:
+            continue
+        created = {k: {l["layer"] for l in keys[k]["layers"] if l["action"] == "createNew"} for k in merged}
+        for cal, layers in sorted(all_chains.items()):
+            both = sorted(k for k in merged if created[k] & layers)
+            if len(both) > 1:
+                out.append(Finding("error", "merge-collision", e["id"], f"{cal} would define {', '.join(both)}"))
+                break
+    return out
+
+
+def main(argv):
+    if len(argv) != 3:
+        print("usage: lint_registry.py /path/to/crmedr /path/to/cecdr", file=sys.stderr)
+        return 2
+    findings = lint(load_registry(), _read(INVENTORY), argv[1], argv[2])
+    for f in findings:
+        print(f"{f.level}: {f.code}: {f.id or '-'}: {f.message}")
+    errors = sum(f.level == "error" for f in findings)
+    print(f"{errors} errors, {len(findings) - errors} warnings")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

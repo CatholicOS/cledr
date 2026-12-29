@@ -1,0 +1,7 @@
+{
+  "$comment": "Canonical IDs of liturgical celebrations. One entry per celebration; litcal_keys maps the Liturgical Calendar API's current event keys onto it. Rules: LiturgicalCalendarAPI docs/superpowers/specs/2026-12-29-celebration-ids-design.md. Drafts pending review by the Catholic Engineering Task Force.",
+  "license_intent": "CC0-1.0 (IDs), pending",
+  "id_scheme": "slug or owner:slug; slug = lowercase ASCII words joined by '-'; owner = nation (ISO 3166-1 alpha-2, lowercase), wider region id, or CECDR id without circ:",
+  "entry_count": 0,
+  "entries": []
+}

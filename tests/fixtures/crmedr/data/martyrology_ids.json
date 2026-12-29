@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "id": "mr:0312-gregorius-magnus",
+      "month": 3,
+      "day": 12
+    },
+    {
+      "id": "mr:0903-gregorius-magnus",
+      "month": 9,
+      "day": 3
+    },
+    {
+      "id": "mr:0909-petrus-claver",
+      "month": 9,
+      "day": 9
+    },
+    {
+      "id": "mr:1207-ambrosius",
+      "month": 12,
+      "day": 7
+    },
+    {
+      "id": "mr:0102-ioannes-bonus",
+      "month": 1,
+      "day": 2
+    },
+    {
+      "id": "mr:1023-ioannes-bonus",
+      "month": 10,
+      "day": 23
+    },
+    {
+      "id": "mr:0101-circumcisio-domini",
+      "month": 1,
+      "day": 1,
+      "deprecated": true
+    }
+  ]
+}

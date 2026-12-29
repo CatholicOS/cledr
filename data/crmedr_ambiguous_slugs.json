@@ -1,0 +1,105 @@
+{
+  "$comment": "crmedr slugs that name more than one subject once the MMDD- day is dropped. CLEDR does not adopt one silently: the linter warns, and the slug is settled in crmedr (CatholicOS/crmedr#324).",
+  "slugs": [
+    {
+      "slug": "andreas-et-socii",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "beatrix-estensis",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "claudius-et-socii",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "elias-et-socii",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "eusebius-et-socii",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "faustus-et-socii",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "felix-nolae",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "gerardus-claravallensis",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "ioannes-bonus",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "iosephus-tuan",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "maria-a-iesu",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "petrus-de-alcantara",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "petrus-et-socii",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "quirinus-romae",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "straton-et-socii",
+      "status": "different subjects",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "macedonius-et-socii",
+      "status": "to confirm",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "martyres-alexandriae",
+      "status": "to confirm",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "plurimi-martyres-alexandriae",
+      "status": "to confirm",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "serapion-alexandriae",
+      "status": "to confirm",
+      "issue": "CatholicOS/crmedr#324"
+    },
+    {
+      "slug": "marcus-antonius-durando",
+      "status": "to confirm",
+      "issue": "CatholicOS/crmedr#324"
+    }
+  ]
+}
