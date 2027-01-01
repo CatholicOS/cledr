@@ -157,11 +157,32 @@ class LintTest(unittest.TestCase):
 
     def test_an_allowed_collision_is_a_warning_and_others_stay_errors(self):
         from lint_registry import Finding, allow
-        found = [Finding("error", "merge-collision", "x", "m"), Finding("error", "merge-collision", "y", "m"),
+        known = ("diocese:aa", "KeyA", "KeyB")
+        found = [Finding("error", "merge-collision", "x", "m", known),
+                 Finding("error", "merge-collision", "x", "m", ("diocese:bb", "KeyA", "KeyC")),
+                 Finding("error", "merge-collision", "y", "m", known),
                  Finding("error", "grammar", "x", "m")]
-        out = allow(found, {"merge-collision": ["x"]})
+        out = allow(found, {"merge-collision": [{"id": "x", "calendar": "diocese:aa", "keys": ["KeyB", "KeyA"]}]})
         self.assertEqual([(f.level, f.code, f.id) for f in out],
-                         [("warning", "merge-collision", "x"), ("error", "merge-collision", "y"), ("error", "grammar", "x")])
+                         [("warning", "merge-collision", "x"), ("error", "merge-collision", "x"),
+                          ("error", "merge-collision", "y"), ("error", "grammar", "x")])
+
+    def test_every_collision_of_an_id_is_reported(self):
+        def layer(name):
+            return {"layer": name, "rite": "roman", "action": "createNew", "month": 1, "day": 15}
+        inv = {"calendars": {"nation:XX": {"type": "nation", "rite": "roman", "parents": []},
+                             "nation:YY": {"type": "nation", "rite": "roman", "parents": []}}, "keys": {
+            k: {"rite": ["roman"], "kind_hint": "sanctorale", "names": {}, "name_keys": [], "layers": [layer(l)]}
+            for k, l in (("StX", "missal:propriumdesanctis_1970"), ("XxX", "nation:XX"), ("YyX", "nation:YY"))}}
+        reg = {"entries": [entry("x", ["StX", "XxX", "YyX"])]}
+        hits = sorted(f.detail for f in lint(reg, inv, CRMEDR, CECDR, generated={}) if f.code == "merge-collision")
+        self.assertEqual(hits, [("nation:XX", "StX", "XxX"), ("nation:YY", "StX", "YyX")])
+
+    def test_the_allowlist_names_each_known_collision(self):
+        data = json.loads((ROOT / "data" / "lint_allow.json").read_text(encoding="utf-8"))
+        for item in data["merge-collision"]:
+            self.assertEqual(sorted(item), ["calendar", "id", "keys"])
+            self.assertEqual(len(item["keys"]), 2)
 
     def test_the_allowed_collisions_name_their_api_issue(self):
         data = json.loads((Path(__file__).resolve().parent.parent / "data" / "lint_allow.json").read_text(encoding="utf-8"))

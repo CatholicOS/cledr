@@ -32,7 +32,7 @@ REGISTRY = ROOT / "data" / "celebration_ids.json"
 INVENTORY = ROOT / "data" / "litcal_keys.json"
 AMBIGUOUS = ROOT / "data" / "crmedr_ambiguous_slugs.json"
 
-Finding = namedtuple("Finding", "level code id message")
+Finding = namedtuple("Finding", "level code id message detail", defaults=(None,))
 
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 ID = re.compile(rf"(?:({SLUG}):)?({SLUG})")
@@ -118,6 +118,11 @@ def _overlap(a, b):
 
 def _collision(merged, created, all_chains):
     """(calendar, key, key) for two merged keys that one calendar would define in the same year, else None."""
+    return next(_collisions(merged, created, all_chains), None)
+
+
+def _collisions(merged, created, all_chains):
+    """Every (calendar, key, key) of two merged keys that one calendar would define in the same year."""
     for cal, layers in sorted(all_chains.items()):
         for i, a in enumerate(merged):
             for b in merged[i + 1:]:
@@ -125,8 +130,8 @@ def _collision(merged, created, all_chains):
                     if (la["rite"], la["layer"]) not in layers:
                         continue
                     if any((lb["rite"], lb["layer"]) in layers and _overlap(la, lb) for lb in created[b]):
-                        return cal, a, b
-    return None
+                        yield cal, a, b
+                        break
 
 
 def _check_entry(e, known_owners, mr_ids, ambiguous, out):
@@ -200,19 +205,26 @@ def lint(registry, inventory, crmedr_root, cecdr_root, generated=None, ambiguous
         if len(merged) < 2:
             continue
         created = {k: [l for l in keys[k]["layers"] if l["action"] == "createNew"] for k in merged}
-        hit = _collision(merged, created, all_chains)
-        if hit:
-            out.append(Finding("error", "merge-collision", e["id"], f"{hit[0]} would define {hit[1]} and {hit[2]}"))
+        for hit in dict.fromkeys(_collisions(merged, created, all_chains)):
+            out.append(Finding("error", "merge-collision", e["id"], f"{hit[0]} would define {hit[1]} and {hit[2]}", hit))
     return out
 
 
 ALLOW = ROOT / "data" / "lint_allow.json"
 
 
+def _allowed(f, item):
+    """An allowlist item names an ID, or for a merge collision an ID, its calendar and its two keys."""
+    if isinstance(item, str):
+        return f.id == item
+    return (f.id == item["id"] and f.detail is not None and f.detail[0] == item["calendar"]
+            and sorted(f.detail[1:]) == sorted(item["keys"]))
+
+
 def allow(findings, allowed):
-    """Findings with the errors `allowed` names ({code: [id, …]}) made warnings: known data to fix elsewhere."""
-    return [f._replace(level="warning") if f.level == "error" and f.id in allowed.get(f.code, ()) else f
-            for f in findings]
+    """Findings with the errors `allowed` names ({code: [item, …]}) made warnings: known data to fix elsewhere."""
+    return [f._replace(level="warning") if f.level == "error" and any(_allowed(f, i) for i in allowed.get(f.code, ()))
+            else f for f in findings]
 
 
 def main(argv):
