@@ -198,8 +198,11 @@ class AddSanctoraleTest(unittest.TestCase):
         # a particular calendar's blessed is made provisional by curation, so the report must not say "general"
         registry, _ = self.run_add()
         text = self.report(registry)
-        self.assertIn("a provisional entry stays `provisional`", text.split("\n## ", 1)[0])
-        self.assertNotIn("general calendar", self.section(text, "Provisional"))
+        intro = " ".join(text.split("\n## ", 1)[0].split())
+        self.assertIn("a provisional entry stays `provisional` until crmedr has its eulogy", intro)
+        section = self.section(text, "Provisional")
+        self.assertIn("in any calendar", section)
+        self.assertNotIn("general calendar", section)
 
     def test_report_lists_a_key_naming_more_subjects_than_its_eulogies(self):
         self.add_key("StsRomualdTestinus", {"it": "Santi Romualdo e Testino, abati"}, 6, 19)
