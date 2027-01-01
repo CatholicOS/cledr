@@ -173,6 +173,14 @@ class LintTest(unittest.TestCase):
         self.assertEqual([f.level for f in findings], ["warning"])
         self.assertIn("crmedr#324", findings[0].message)
 
+    def test_a_listed_slug_crmedr_no_longer_repeats_is_a_warning(self):
+        listed = {s: {"slug": s, "status": "different subjects", "issue": "CatholicOS/crmedr#324"}
+                  for s in ("ioannes-bonus", "petrus-claver", "circumcisio-domini")}
+        findings = lint(valid_registry(), self.inv, CRMEDR, CECDR, generated={}, ambiguous=listed)
+        stale = sorted((f.level, f.message.split("'")[1]) for f in findings if f.code == "ambiguous-stale")
+        # ioannes-bonus still names two current eulogies; petrus-claver one; circumcisio-domini only a deprecated one.
+        self.assertEqual(stale, [("warning", "circumcisio-domini"), ("warning", "petrus-claver")])
+
     def test_save_registry_is_stable(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "r.json"

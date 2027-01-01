@@ -17,12 +17,14 @@ Reads data/celebration_ids.json and data/litcal_keys.json. Errors fail (exit 1),
 - qid-form            a Cathopedia reference is a QID (Q123), not a URL;
 - provisional-has-no-eulogy  a provisional ID is for a celebration with no eulogy yet;
 - merge-collision     two keys merged into one ID are not both created on one calendar's chain in one year;
-- ambiguous-slug      (warning) the ID adopts a crmedr slug that names several subjects without its day.
+- ambiguous-slug      (warning) the ID adopts a crmedr slug that names several subjects without its day;
+- ambiguous-stale     (warning) data/crmedr_ambiguous_slugs.json lists a slug that fewer than two current crmedr
+                      eulogies carry any more: crmedr settled it, so the entry goes.
 """
 import json
 import re
 import sys
-from collections import namedtuple
+from collections import Counter, namedtuple
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,8 +61,18 @@ def _read(path):
         return json.load(fh)
 
 
+def crmedr_entries(crmedr_root):
+    return _read(Path(crmedr_root) / "data" / "martyrology_ids.json")["entries"]
+
+
 def crmedr_ids(crmedr_root):
-    return {e["id"] for e in _read(Path(crmedr_root) / "data" / "martyrology_ids.json")["entries"]}
+    return {e["id"] for e in crmedr_entries(crmedr_root)}
+
+
+def stale_ambiguous(ambiguous, entries):
+    """The listed slugs that fewer than two current (not deprecated) eulogies carry."""
+    current = Counter(re.sub(r"^mr:\d{4}-", "", e["id"]) for e in entries if not e.get("deprecated"))
+    return sorted(s for s in ambiguous if current[s] < 2)
 
 
 def cecdr_owners(cecdr_root):
@@ -148,8 +160,9 @@ def _check_entry(e, known_owners, mr_ids, ambiguous, out):
                            f"({ambiguous[m.group(2)]['status']}; {ambiguous[m.group(2)]['issue'].replace('CatholicOS/', '')})"))
 
 
-def lint(registry, inventory, crmedr_root, cecdr_root, generated=None):
-    """generated: {key: (id, rites)} of the engine's generated keys; by default data/weekday_patterns.json's."""
+def lint(registry, inventory, crmedr_root, cecdr_root, generated=None, ambiguous=None):
+    """generated: {key: (id, rites)} of the engine's generated keys; by default data/weekday_patterns.json's.
+    ambiguous: {slug: entry} of the ambiguous crmedr slugs; by default data/crmedr_ambiguous_slugs.json's."""
     if generated is None:
         from mint_temporale import generated_keys
         generated = generated_keys()
@@ -158,8 +171,13 @@ def lint(registry, inventory, crmedr_root, cecdr_root, generated=None):
     known_owners = ({c.removeprefix("nation:").lower() for c in inventory["calendars"] if c.startswith("nation:")}
                     | {c.removeprefix("wider_region:") for c in inventory["calendars"] if c.startswith("wider_region:")}
                     | cecdr_owners(cecdr_root))
-    mr_ids = crmedr_ids(crmedr_root)
-    ambiguous = ambiguous_slugs()
+    entries = crmedr_entries(crmedr_root)
+    mr_ids = {e["id"] for e in entries}
+    if ambiguous is None:
+        ambiguous = ambiguous_slugs()
+    for slug in stale_ambiguous(ambiguous, entries):
+        out.append(Finding("warning", "ambiguous-stale", None,
+                           f"{slug!r} is listed as ambiguous, but fewer than two current crmedr eulogies carry it"))
     seen_ids, owner_of_key = set(), {}
     for e in registry["entries"]:
         eid = e.get("id")
