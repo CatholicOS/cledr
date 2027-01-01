@@ -16540,26 +16540,6 @@
       "note": null
     },
     {
-      "id": "maria-a-iesu-crucifixo",
-      "rite": [
-        "roman"
-      ],
-      "owner": null,
-      "kind": "sanctorale",
-      "cathopedia": null,
-      "martyrology": [
-        "mr:0709-maria-a-iesu-crucifixo"
-      ],
-      "title_la": null,
-      "source": "nation:HR",
-      "litcal_keys": [
-        "BlessedMariaPetkovic"
-      ],
-      "status": "draft",
-      "match": "same-day",
-      "note": null
-    },
-    {
       "id": "maria-ab-incarnatione",
       "rite": [
         "roman"
@@ -16866,6 +16846,26 @@
       "source": "propriumdesanctis_1970",
       "litcal_keys": [
         "OurLadyOfSorrows"
+      ],
+      "status": "draft",
+      "match": "same-day",
+      "note": null
+    },
+    {
+      "id": "maria-petkovic",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0709-maria-petkovic"
+      ],
+      "title_la": null,
+      "source": "nation:HR",
+      "litcal_keys": [
+        "BlessedMariaPetkovic"
       ],
       "status": "draft",
       "match": "same-day",

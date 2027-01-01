@@ -190,7 +190,9 @@ class LintTest(unittest.TestCase):
 
     def test_ambiguous_crmedr_slug_is_a_warning(self):
         reg = self.mutate(3, id="ioannes-bonus", martyrology=["mr:0102-ioannes-bonus"])
-        findings = [f for f in self.run_lint(reg) if f.code == "ambiguous-slug"]
+        listed = {"ioannes-bonus": {"slug": "ioannes-bonus", "status": "different subjects", "issue": "CatholicOS/crmedr#324"}}
+        findings = [f for f in lint(reg, self.inv, CRMEDR, CECDR, generated={}, ambiguous=listed)
+                    if f.code == "ambiguous-slug"]
         self.assertEqual([f.level for f in findings], ["warning"])
         self.assertIn("crmedr#324", findings[0].message)
 
