@@ -1,0 +1,19 @@
+{
+  "$comment": "fixture",
+  "id_scheme": "circ:",
+  "entry_count": 2,
+  "entries": [
+    {
+      "id": "circ:xx-testdi",
+      "litcal_id": "testdi_xx",
+      "name": "Diocese of Test",
+      "nation": "XX"
+    },
+    {
+      "id": "circ:us-boston",
+      "litcal_id": "boston_us",
+      "name": "Boston",
+      "nation": "US"
+    }
+  ]
+}

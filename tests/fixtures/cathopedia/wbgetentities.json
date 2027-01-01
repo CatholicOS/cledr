@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Q970": {
+      "type": "item",
+      "id": "Q970",
+      "labels": {
+        "it": {
+          "language": "it",
+          "value": "Gregorio Magno"
+        }
+      },
+      "descriptions": {
+        "it": {
+          "language": "it",
+          "value": "prefetto di Roma, poi monaco e abate di Sant’Andrea al Celio; papa dal 590 († 604), guidò la Chiesa tra le invasioni, aprì la missione agli Angli e curò la liturgia e i poveri"
+        }
+      }
+    },
+    "Q999999": {
+      "id": "Q999999",
+      "missing": ""
+    },
+    "Q5000": {
+      "type": "item",
+      "id": "Q5000",
+      "redirects": {
+        "from": "Q4999",
+        "to": "Q5000"
+      },
+      "labels": {
+        "it": {
+          "language": "it",
+          "value": "Elemento unito"
+        }
+      },
+      "descriptions": {}
+    }
+  },
+  "success": 1
+}

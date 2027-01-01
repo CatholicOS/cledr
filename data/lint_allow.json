@@ -1,0 +1,21 @@
+{
+  "$comment": "Linter errors that are known data to fix elsewhere, reported as warnings meanwhile. merge-collision: Haarlem-Amsterdam and Roermond re-create Athanasius and Gregory the Great instead of transferring them (Liturgical-Calendar/LiturgicalCalendarAPI#1336); each item names the ID, the calendar and the two keys, so a new collision for the same ID stays an error; remove each item once the API data is fixed.",
+  "merge-collision": [
+    {
+      "id": "athanasius-alexandriae",
+      "calendar": "diocese:haaams_nl",
+      "keys": [
+        "HAthanasiusbisschopenkerkleraar",
+        "StAthanasius"
+      ]
+    },
+    {
+      "id": "gregorius-magnus",
+      "calendar": "diocese:roermo_nl",
+      "keys": [
+        "HGregoriusdeGrotepausenkerkleraar",
+        "StGregoryGreat"
+      ]
+    }
+  ]
+}

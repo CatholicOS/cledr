@@ -1,0 +1,632 @@
+{
+  "Advent1": {
+    "id": "dominica-i-adventus",
+    "title_la": "Dominica I Adventus",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Advent2": {
+    "id": "dominica-ii-adventus",
+    "title_la": "Dominica II Adventus",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Advent3": {
+    "id": "dominica-iii-adventus",
+    "title_la": "Dominica III Adventus",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Advent4": {
+    "id": "dominica-iv-adventus",
+    "title_la": "Dominica IV Adventus",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Advent5": {
+    "id": "dominica-v-adventus",
+    "title_la": "Dominica V in Adventu Domini",
+    "rite": [
+      "ambrosian"
+    ]
+  },
+  "Advent6": {
+    "id": "dominica-vi-adventus",
+    "title_la": "Dominica VI in Adventu Domini (de Incarnatione)",
+    "rite": [
+      "ambrosian"
+    ]
+  },
+  "Ascension": {
+    "id": "ascensio-domini",
+    "title_la": "In Ascensione Domini",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "AshWednesday": {
+    "id": "feria-iv-cinerum",
+    "title_la": "Feria IV Cinerum",
+    "rite": [
+      "roman"
+    ]
+  },
+  "AshesMonday": {
+    "id": "feria-ii-cinerum",
+    "title_la": "Feria II post Dominicam I in Quadragesima (impositio Cinerum)",
+    "rite": [
+      "ambrosian"
+    ]
+  },
+  "BaptismLord": {
+    "id": "baptisma-domini",
+    "title_la": "In Baptismate Domini",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "ChristKing": {
+    "id": "iesus-christus-universorum-rex",
+    "title_la": "Domini nostri Iesu Christi universorum Regis",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Christmas": {
+    "id": "nativitas-domini",
+    "title_la": "In Nativitate Domini",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ],
+    "martyrology": [
+      "mr:1225-nativitas-domini"
+    ]
+  },
+  "Christmas2": {
+    "id": "dominica-ii-post-nativitatem",
+    "title_la": "Dominica II post Nativitatem",
+    "rite": [
+      "roman"
+    ]
+  },
+  "Circoncisione": {
+    "id": "circumcisio-domini",
+    "title_la": "In Circumcisione Domini",
+    "rite": [
+      "ambrosian"
+    ],
+    "martyrology": [
+      "mr:0101-circumcisio-domini"
+    ]
+  },
+  "CorpusChristi": {
+    "id": "corpus-et-sanguis-christi",
+    "title_la": "Ss.mi Corporis et Sanguinis Christi",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "DedicationDuomo": {
+    "id": "dedicatio-ecclesiae-cathedralis-mediolanensis",
+    "title_la": "In Dedicatione Ecclesiae Cathedralis Mediolanensis",
+    "rite": [
+      "ambrosian"
+    ]
+  },
+  "Easter": {
+    "id": "pascha",
+    "title_la": "Dominica Paschæ in Resurrectione Domini",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Easter2": {
+    "id": "dominica-ii-paschae",
+    "title_la": "Dominica II Paschæ",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Easter3": {
+    "id": "dominica-iii-paschae",
+    "title_la": "Dominica III Paschæ",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Easter4": {
+    "id": "dominica-iv-paschae",
+    "title_la": "Dominica IV Paschæ",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Easter5": {
+    "id": "dominica-v-paschae",
+    "title_la": "Dominica V Paschæ",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Easter6": {
+    "id": "dominica-vi-paschae",
+    "title_la": "Dominica VI Paschæ",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Easter7": {
+    "id": "dominica-vii-paschae",
+    "title_la": "Dominica VII Paschæ",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "EasterVigil": {
+    "id": "vigilia-paschalis",
+    "title_la": "Vigilia paschalis in nocte sancta",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Epiphany": {
+    "id": "epiphania-domini",
+    "title_la": "In Epiphania Domini",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ],
+    "martyrology": [
+      "mr:0106-epiphania-domini"
+    ]
+  },
+  "FriOctaveEaster": {
+    "id": "feria-vi-infra-octavam-paschae",
+    "title_la": "Feria VI infra Octavam Paschæ",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "GoodFri": {
+    "id": "feria-vi-in-passione-domini",
+    "title_la": "Feria VI in Passione Domini",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "HolyFamily": {
+    "id": "sancta-familia",
+    "title_la": "Sanctæ Familiæ Iesu, Mariæ et Ioseph",
+    "rite": [
+      "roman"
+    ]
+  },
+  "HolyThurs": {
+    "id": "feria-v-in-cena-domini",
+    "title_la": "Feria V in Cena Domini",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "HolyThursChrism": {
+    "id": "missa-chrismatis",
+    "title_la": "Missa Chrismatis",
+    "rite": [
+      "roman"
+    ]
+  },
+  "ImmaculateHeart": {
+    "id": "immaculatum-cor-beatae-mariae-virginis",
+    "title_la": "Immaculati Cordis beatæ Mariæ Virginis",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Lent1": {
+    "id": "dominica-i-quadragesimae",
+    "title_la": "Dominica I in Quadragesima",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Lent2": {
+    "id": "dominica-ii-quadragesimae",
+    "title_la": "Dominica II in Quadragesima",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Lent3": {
+    "id": "dominica-iii-quadragesimae",
+    "title_la": "Dominica III in Quadragesima",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Lent4": {
+    "id": "dominica-iv-quadragesimae",
+    "title_la": "Dominica IV in Quadragesima",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Lent5": {
+    "id": "dominica-v-quadragesimae",
+    "title_la": "Dominica V in Quadragesima",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "MaryMotherChurch": {
+    "id": "beata-maria-virgo-ecclesiae-mater",
+    "title_la": "Beatæ Mariæ Virginis, Ecclesiæ Matris",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "MaryMotherOfGod": {
+    "id": "maria-dei-genetrix",
+    "title_la": "Sollemnitas Sanctæ Dei Genetricis Mariæ",
+    "rite": [
+      "roman"
+    ],
+    "martyrology": [
+      "mr:0101-maria-dei-genetrix"
+    ]
+  },
+  "MonHolyWeek": {
+    "id": "feria-ii-hebdomadae-sanctae",
+    "title_la": "Feria II Hebdomadæ Sanctæ",
+    "rite": [
+      "roman"
+    ]
+  },
+  "MonOctaveEaster": {
+    "id": "feria-ii-infra-octavam-paschae",
+    "title_la": "Feria II infra Octavam Paschæ",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "OrdSunday10": {
+    "id": "dominica-x-per-annum",
+    "title_la": "Dominica X “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday11": {
+    "id": "dominica-xi-per-annum",
+    "title_la": "Dominica XI “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday12": {
+    "id": "dominica-xii-per-annum",
+    "title_la": "Dominica XII “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday13": {
+    "id": "dominica-xiii-per-annum",
+    "title_la": "Dominica XIII “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday14": {
+    "id": "dominica-xiv-per-annum",
+    "title_la": "Dominica XIV “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday15": {
+    "id": "dominica-xv-per-annum",
+    "title_la": "Dominica XV “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday16": {
+    "id": "dominica-xvi-per-annum",
+    "title_la": "Dominica XVI “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday17": {
+    "id": "dominica-xvii-per-annum",
+    "title_la": "Dominica XVII “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday18": {
+    "id": "dominica-xviii-per-annum",
+    "title_la": "Dominica XVIII “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday19": {
+    "id": "dominica-xix-per-annum",
+    "title_la": "Dominica XIX “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday2": {
+    "id": "dominica-ii-per-annum",
+    "title_la": "Dominica II “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday20": {
+    "id": "dominica-xx-per-annum",
+    "title_la": "Dominica XX “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday21": {
+    "id": "dominica-xxi-per-annum",
+    "title_la": "Dominica XXI “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday22": {
+    "id": "dominica-xxii-per-annum",
+    "title_la": "Dominica XXII “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday23": {
+    "id": "dominica-xxiii-per-annum",
+    "title_la": "Dominica XXIII “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday24": {
+    "id": "dominica-xxiv-per-annum",
+    "title_la": "Dominica XXIV “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday25": {
+    "id": "dominica-xxv-per-annum",
+    "title_la": "Dominica XXV “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday26": {
+    "id": "dominica-xxvi-per-annum",
+    "title_la": "Dominica XXVI “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday27": {
+    "id": "dominica-xxvii-per-annum",
+    "title_la": "Dominica XXVII “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday28": {
+    "id": "dominica-xxviii-per-annum",
+    "title_la": "Dominica XXVIII “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday29": {
+    "id": "dominica-xxix-per-annum",
+    "title_la": "Dominica XXIX “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday3": {
+    "id": "dominica-iii-per-annum",
+    "title_la": "Dominica III “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday30": {
+    "id": "dominica-xxx-per-annum",
+    "title_la": "Dominica XXX “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday31": {
+    "id": "dominica-xxxi-per-annum",
+    "title_la": "Dominica XXXI “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday32": {
+    "id": "dominica-xxxii-per-annum",
+    "title_la": "Dominica XXXII “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday33": {
+    "id": "dominica-xxxiii-per-annum",
+    "title_la": "Dominica XXXIII “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday4": {
+    "id": "dominica-iv-per-annum",
+    "title_la": "Dominica IV “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday5": {
+    "id": "dominica-v-per-annum",
+    "title_la": "Dominica V “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday6": {
+    "id": "dominica-vi-per-annum",
+    "title_la": "Dominica VI “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday7": {
+    "id": "dominica-vii-per-annum",
+    "title_la": "Dominica VII “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday8": {
+    "id": "dominica-viii-per-annum",
+    "title_la": "Dominica VIII “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "OrdSunday9": {
+    "id": "dominica-ix-per-annum",
+    "title_la": "Dominica IX “per annum”",
+    "rite": [
+      "roman"
+    ]
+  },
+  "PalmSun": {
+    "id": "dominica-in-palmis",
+    "title_la": "Dominica in Palmis de Passione Domini",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Pentecost": {
+    "id": "pentecostes",
+    "title_la": "Dominica Pentecostes",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "SabatoTradSymb": {
+    "id": "sabbatum-in-traditione-symboli",
+    "title_la": "Sabbato in traditione Symboli",
+    "rite": [
+      "ambrosian"
+    ]
+  },
+  "SacredHeart": {
+    "id": "sacratissimum-cor-iesu",
+    "title_la": "Sacratissimi Cordis Iesu",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "SatOctaveEaster": {
+    "id": "sabbatum-infra-octavam-paschae",
+    "title_la": "Sabbato infra Octavam Paschæ",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "ThuOctaveEaster": {
+    "id": "feria-v-infra-octavam-paschae",
+    "title_la": "Feria V infra Octavam Paschæ",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "Trinity": {
+    "id": "sanctissima-trinitas",
+    "title_la": "Sanctissimæ Trinitatis",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "TueHolyWeek": {
+    "id": "feria-iii-hebdomadae-sanctae",
+    "title_la": "Feria III Hebdomadæ Sanctæ",
+    "rite": [
+      "roman"
+    ]
+  },
+  "TueOctaveEaster": {
+    "id": "feria-iii-infra-octavam-paschae",
+    "title_la": "Feria III infra Octavam Paschæ",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  },
+  "WedHolyWeek": {
+    "id": "feria-iv-hebdomadae-sanctae",
+    "title_la": "Feria IV Hebdomadæ Sanctæ",
+    "rite": [
+      "roman"
+    ]
+  },
+  "WedOctaveEaster": {
+    "id": "feria-iv-infra-octavam-paschae",
+    "title_la": "Feria IV infra Octavam Paschæ",
+    "rite": [
+      "roman",
+      "ambrosian"
+    ]
+  }
+}
