@@ -25,5 +25,34 @@ class CuratedSeedsTest(unittest.TestCase):
         self.assertIn("mr:0715-plechelmus-ruraemundae", CURATED["HHWiroPlechelmusenOtger"]["martyrology"])
 
 
+class ParticularSaintsTest(unittest.TestCase):
+    """Saints of particular calendars take crmedr's slug where they have a eulogy (spec rule 2), a provisional bare
+    ID where they were beatified after the 2004 Martyrology (rule 7)."""
+
+    def test_a_saint_named_in_the_vernacular_takes_the_latin_eulogy(self):
+        self.assertEqual(CURATED["StJozefBilczewski"], {"id": "iosephus-bilczewski", "martyrology": ["mr:0320-iosephus-bilczewski"],
+                                                        "note": CURATED["StJozefBilczewski"]["note"]})
+        self.assertEqual(CURATED["StRafalKalinowski"]["id"], "iosephus-kalinowski")
+
+    def test_a_saint_celebrated_alone_from_a_group_eulogy_takes_the_person_id(self):
+        for key, person in (("StMelchiorGrodziecki", "melchior-grodziecki"), ("StMarkofKrizevci", "marcus-crisini"),
+                            ("BlAndreGrasset", "andreas-grasset-de-saint-sauveur")):
+            c = CURATED[key]
+            self.assertEqual(c["id"], person)
+            self.assertEqual([m.split("/", 1)[1] for m in c["martyrology"]], [person])
+
+    def test_a_pair_with_two_eulogies_takes_the_pair_rule(self):
+        c = CURATED["BeatiLuigieMariaBeltrameQuattrocchi"]
+        self.assertEqual(c["id"], "aloysius-beltrame-quattrocchi-et-maria-beltrame-quattrocchi")
+        self.assertEqual(len(c["martyrology"]), 2)
+
+    def test_blesseds_after_2004_are_provisional_and_ownerless(self):
+        for key in ("BlStefanWyszynski", "BlBenedictDaswa", "BlessedMiroslavBulesic", "BeatoCarloAcutis"):
+            c = CURATED[key]
+            self.assertEqual(c["status"], "provisional")
+            self.assertNotIn(":", c["id"])
+            self.assertFalse(c.get("martyrology"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -126,5 +126,412 @@
       "mr:0715-plechelmus-ruraemundae"
     ],
     "note": "Otger has no eulogy in crmedr"
+  },
+  "BlAndreGrasset": {
+    "id": "andreas-grasset-de-saint-sauveur",
+    "martyrology": [
+      "mr:0902-ioannes-maria-du-lau-et-socii/andreas-grasset-de-saint-sauveur"
+    ],
+    "note": "Celebrated alone; the eulogy is the September Martyrs' (spec rule 2: the person ID under it)."
+  },
+  "BlEmilieTavernierGamelin": {
+    "id": "maria-aemilia-tavernier",
+    "martyrology": [
+      "mr:0923-maria-aemilia-tavernier"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "StMargueritedYouville": {
+    "id": "maria-margarita",
+    "martyrology": [
+      "mr:1223-maria-margarita"
+    ],
+    "note": "crmedr prints her as «Maria Margarita» (d'Youville, 23 Dec 1771); check the slug in crmedr."
+  },
+  "BlMarieAnneBlondin": {
+    "id": "maria-stella-soureau-blondin",
+    "martyrology": [
+      "mr:0102-maria-stella-soureau-blondin"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "BlNykytaBudkaVasylVelychkowsky": {
+    "id": "nicetas-budka-et-basilius-velyckovskyj",
+    "martyrology": [
+      "mr:0928-nicetas-budka",
+      "mr:0630-basilius-velyckovskyj"
+    ],
+    "note": "Two eulogies, no joint one: crmedr's pair rule."
+  },
+  "StBernadetteSoubirous": {
+    "id": "maria-bernarda-soubirous",
+    "martyrology": [
+      "mr:0416-maria-bernarda-soubirous"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "StRemi": {
+    "id": "remigius-remorum",
+    "martyrology": [
+      "mr:0113-remigius-remorum"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "StYves": {
+    "id": "ivo-trecorii",
+    "martyrology": [
+      "mr:0519-ivo-trecorii"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
+  },
+  "BlessedGracijaKotorski": {
+    "id": "gratia-de-catharo",
+    "martyrology": [
+      "mr:1109-gratia-de-catharo"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "StMarkofKrizevci": {
+    "id": "marcus-crisini",
+    "martyrology": [
+      "mr:0907-marcus-crisini-et-socii/marcus-crisini"
+    ],
+    "note": "Celebrated alone; the eulogy is the three martyrs of Košice (spec rule 2: the person ID under it)."
+  },
+  "StMelchiorGrodziecki": {
+    "id": "melchior-grodziecki",
+    "martyrology": [
+      "mr:0907-marcus-crisini-et-socii/melchior-grodziecki"
+    ],
+    "note": "Celebrated alone; the eulogy is the three martyrs of Košice (spec rule 2: the person ID under it)."
+  },
+  "SanGiacintoGiordanoAnsaloneECompagniMartiri": {
+    "id": "iordanus-ansalone-et-thomas-hioji-rokuzayemon-nishi",
+    "martyrology": [
+      "mr:1117-iordanus-ansalone-et-thomas-hioji-rokuzayemon-nishi"
+    ],
+    "note": "Agrigento's «e compagni» taken as the eulogy's pair; check whether it means the 16 martyrs of Japan."
+  },
+  "SanPancrazio": {
+    "id": "pancratius-tauromenii",
+    "martyrology": [
+      "mr:0403-pancratius-tauromenii"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
+  },
+  "SantaTecla": {
+    "id": "thecla",
+    "martyrology": [
+      "mr:0923-thecla"
+    ],
+    "note": "Thecla of Iconium, titular of Milan's old cathedral."
+  },
+  "BeatoGiovanniMazzucconi": {
+    "id": "ioannes-baptista-mazzucconi",
+    "martyrology": [
+      "mr:0907-ioannes-baptista-mazzucconi"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "BeatoSamueleMarzorati": {
+    "id": "samuel-marzoratus",
+    "martyrology": [
+      "mr:0303-liberatus-weiss-et-socii/samuel-marzoratus"
+    ],
+    "note": "Celebrated alone; the eulogy is Liberatus Weiss and companions (spec rule 2: the person ID under it)."
+  },
+  "SantoIlaro": {
+    "id": "hilarus-papa",
+    "martyrology": [
+      "mr:0228-hilarus-papa"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
+  },
+  "BeatiLuigieMariaBeltrameQuattrocchi": {
+    "id": "aloysius-beltrame-quattrocchi-et-maria-beltrame-quattrocchi",
+    "martyrology": [
+      "mr:1109-aloysius-beltrame-quattrocchi",
+      "mr:0826-maria-beltrame-quattrocchi"
+    ],
+    "note": "Two eulogies, no joint one: crmedr's pair rule."
+  },
+  "HHubertusbisschop": {
+    "id": "hubertus-tungrensis",
+    "martyrology": [
+      "mr:0530-hubertus-tungrensis"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "HHMariaAdolfinaengezellinnenmaagdenenmartelaressen": {
+    "id": "anna-catharina-dierk-et-socii",
+    "martyrology": [
+      "mr:0709-gregorius-grassus-et-socii/anna-catharina-dierk"
+    ],
+    "note": "The FMM sisters among Gregorius Grassus and companions; Maria Adolfina is «Anna Catharina Dierk» in crmedr. Group rule on her person ID."
+  },
+  "ZZMariaAdolfinaengezellinnenmaagdenenmartelaressen": {
+    "id": "anna-catharina-dierk-et-socii",
+    "martyrology": [
+      "mr:0709-gregorius-grassus-et-socii/anna-catharina-dierk"
+    ],
+    "note": "The FMM sisters among Gregorius Grassus and companions; Maria Adolfina is «Anna Catharina Dierk» in crmedr. Group rule on her person ID."
+  },
+  "HLudgerbisschop": {
+    "id": "liudgerus-monasteriensis",
+    "martyrology": [
+      "mr:0326-liudgerus-monasteriensis"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
+  },
+  "HSwietbertbisschop": {
+    "id": "suitbertus-werdae",
+    "martyrology": [
+      "mr:0301-suitbertus-werdae"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
+  },
+  "HOdulfuspriester": {
+    "id": "odulphus-ultraiecti",
+    "martyrology": [
+      "mr:0612-odulphus-ultraiecti"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
+  },
+  "HLidwina": {
+    "id": "liduina-schiedami",
+    "martyrology": [
+      "mr:0414-liduina-schiedami"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "StsAndrewZoerardBenedict": {
+    "id": "zoerardus-et-benedictus",
+    "martyrology": [
+      "mr:0717-zoerardus-et-benedictus"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "BlAnielaSalawa": {
+    "id": "angela-salawa",
+    "martyrology": [
+      "mr:0312-angela-salawa"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "BlAntoniNowowiejskiCompanions": {
+    "id": "antonius-iulianus-nowowiejski-et-socii",
+    "martyrology": [
+      "mr:0528-antonius-iulianus-nowowiejski"
+    ],
+    "note": "The 108 Polish martyrs; no eulogy names them together: group rule on the first-named's eulogy."
+  },
+  "BlCzeslaw": {
+    "id": "ceslaus-breslaviae",
+    "martyrology": [
+      "mr:0715-ceslaus-breslaviae"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "BlHonoratKozminski": {
+    "id": "florentius-kazminsky",
+    "martyrology": [
+      "mr:1216-florentius-kazminsky"
+    ],
+    "note": "Honorat is his religious name; crmedr prints «Florentius Kazminsky»."
+  },
+  "StHyacinthPoland": {
+    "id": "hyacinthus-cracoviae",
+    "martyrology": [
+      "mr:0815-hyacinthus-cracoviae"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "StJadwigaQueen": {
+    "id": "hedwigis-cracoviae",
+    "martyrology": [
+      "mr:0717-hedwigis-cracoviae"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
+  },
+  "BlJakubStrzemie": {
+    "id": "iacobus-strepa",
+    "martyrology": [
+      "mr:1020-iacobus-strepa"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "BlJanBeyzym": {
+    "id": "ioannes-beyzym",
+    "martyrology": [
+      "mr:1002-ioannes-beyzym"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "BlJolanta": {
+    "id": "iolenta-gnesnae",
+    "martyrology": [
+      "mr:0611-iolenta-gnesnae"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "StJozefBilczewski": {
+    "id": "iosephus-bilczewski",
+    "martyrology": [
+      "mr:0320-iosephus-bilczewski"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "StJozefSebastianPelczar": {
+    "id": "iosephus-sebastianus-pelczar",
+    "martyrology": [
+      "mr:0328-iosephus-sebastianus-pelczar"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "BlMariaSiedliska": {
+    "id": "francisca-de-siedliska",
+    "martyrology": [
+      "mr:1121-francisca-de-siedliska"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "BlMariaStellaCompanions": {
+    "id": "adelheidis-mardosewicz-et-socii",
+    "martyrology": [
+      "mr:0801-adelheidis-mardosewicz-et-socii"
+    ],
+    "note": "Maria Stella is Adelheidis Mardosewicz's religious name; the eulogy names the martyrs of Nowogródek together."
+  },
+  "StRafalKalinowski": {
+    "id": "iosephus-kalinowski",
+    "martyrology": [
+      "mr:1115-iosephus-kalinowski"
+    ],
+    "note": "Rafał is his religious name; crmedr prints «Iosephus Kalinowski»."
+  },
+  "BlWincentyKadlubek": {
+    "id": "vincentius-kadlubek",
+    "martyrology": [
+      "mr:0308-vincentius-kadlubek"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "BlWincentyLewoniukCompanions": {
+    "id": "vincentius-lewoniuk-et-socii",
+    "martyrology": [
+      "mr:0124-vincentius-lewoniuk-et-socii"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "StZdislava": {
+    "id": "zdislava-gablonae",
+    "martyrology": [
+      "mr:0101-zdislava-gablonae"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "StZygmuntGorazdowski": {
+    "id": "sigismundus-gorazdowski",
+    "martyrology": [
+      "mr:0101-sigismundus-gorazdowski"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "BlsDaudiOkeloJildoIrwa": {
+    "id": "david-okelo-et-gildus-irwa",
+    "martyrology": [
+      "mr:0918-david-okelo-et-gildus-irwa"
+    ],
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+  },
+  "BlStefanWyszynski": {
+    "id": "stephanus-wyszynski",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BlBenedictDaswa": {
+    "id": "benedictus-daswa",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BlessedMiroslavBulesic": {
+    "id": "miroslaus-bulesic",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "ZClaravanhetArmeKindJezuzClaraFeymaagd": {
+    "id": "clara-fey",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "ZJosefaStenmannsmaagd": {
+    "id": "iosepha-stenmanns",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "ZMariaTeresavandeHJozefAnnaMariaTauschermaagd": {
+    "id": "maria-teresia-a-sancto-ioseph-tauscher",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "ZEustachiusvanLieshoutpriester": {
+    "id": "eustachius-van-lieshout",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BeatoFrancescoSpoto": {
+    "id": "franciscus-spoto",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BeataArmidaBarelli": {
+    "id": "armida-barelli",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BeatoArsenioDaTrigolo": {
+    "id": "arsenius-de-trigolo",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BeatoCarloAcutis": {
+    "id": "carolus-acutis",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BeatoCarloGnocchi": {
+    "id": "carolus-gnocchi",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BeatoClementeVismara": {
+    "id": "clemens-vismara",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BeataEnrichettaAlfieri": {
+    "id": "henrica-alfieri",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BeatoLuigiBiraghi": {
+    "id": "aloysius-biraghi",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BeatoLuigiMonza": {
+    "id": "aloysius-monza",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BeatoMarioCiceri": {
+    "id": "marius-ciceri",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+  },
+  "BeatoSerafinoMorazzone": {
+    "id": "seraphinus-morazzone",
+    "status": "provisional",
+    "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
   }
 }
