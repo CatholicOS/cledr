@@ -72,7 +72,8 @@ def crmedr_ids(crmedr_root):
 
 def stale_ambiguous(ambiguous, entries):
     """The listed slugs that fewer than two current (not deprecated) eulogies carry. Entries crmedr links by
-    `same_eulogy` (one eulogy printed on different days in different editions) count as one."""
+    `same_eulogy` (one eulogy printed on different days in different editions) count as one eulogy, which carries
+    every slug of its entries."""
     current = [e for e in entries if not e.get("deprecated")]
     parent = {e["id"]: e["id"] for e in current}
 
@@ -84,7 +85,10 @@ def stale_ambiguous(ambiguous, entries):
         for other in e.get("same_eulogy") or ():
             if other in parent:
                 parent[root(other)] = root(e["id"])
-    eulogies = Counter(re.sub(r"^mr:\d{4}-", "", r) for r in {root(i) for i in parent})
+    slugs_of = {}
+    for i in parent:
+        slugs_of.setdefault(root(i), set()).add(re.sub(r"^mr:\d{4}-", "", i))
+    eulogies = Counter(s for slugs in slugs_of.values() for s in slugs)
     return sorted(s for s in ambiguous if eulogies[s] < 2)
 
 

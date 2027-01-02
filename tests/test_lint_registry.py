@@ -214,6 +214,15 @@ class LintTest(unittest.TestCase):
         self.assertEqual(stale_ambiguous(["marcus-antonius-durando", "testinus"], entries),
                          ["marcus-antonius-durando"])
 
+    def test_a_linked_eulogy_counts_for_every_slug_it_carries_in_any_order(self):
+        entries = [
+            {"id": "mr:0101-testinus", "same_eulogy": ["mr:0202-alias"]},
+            {"id": "mr:0202-alias", "same_eulogy": ["mr:0101-testinus"]},
+            {"id": "mr:0303-testinus"},
+        ]
+        self.assertEqual(stale_ambiguous(["testinus"], entries), [])
+        self.assertEqual(stale_ambiguous(["testinus"], list(reversed(entries))), [])
+
     def test_save_registry_is_stable(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "r.json"
