@@ -142,11 +142,11 @@
     "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
   },
   "StMargueritedYouville": {
-    "id": "maria-margarita",
+    "id": "maria-margarita-d-youville",
     "martyrology": [
-      "mr:1223-maria-margarita"
+      "mr:1223-maria-margarita-d-youville"
     ],
-    "note": "crmedr prints her as «Maria Margarita» (d'Youville, 23 Dec 1771); check the slug in crmedr."
+    "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
   },
   "BlMarieAnneBlondin": {
     "id": "maria-stella-soureau-blondin",

@@ -17125,7 +17125,7 @@
       "note": null
     },
     {
-      "id": "maria-margarita",
+      "id": "maria-margarita-d-youville",
       "rite": [
         "roman"
       ],
@@ -17133,7 +17133,7 @@
       "kind": "sanctorale",
       "cathopedia": null,
       "martyrology": [
-        "mr:1223-maria-margarita"
+        "mr:1223-maria-margarita-d-youville"
       ],
       "title_la": null,
       "source": "nation:CA",
@@ -17142,7 +17142,7 @@
       ],
       "status": "draft",
       "match": "curated",
-      "note": "crmedr prints her as «Maria Margarita» (d'Youville, 23 Dec 1771); check the slug in crmedr."
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
     },
     {
       "id": "maria-perdolens",
