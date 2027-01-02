@@ -19,7 +19,8 @@ Reads data/celebration_ids.json and data/litcal_keys.json. Errors fail (exit 1),
 - merge-collision     two keys merged into one ID are not both created on one calendar's chain in one year;
 - ambiguous-slug      (warning) the ID adopts a crmedr slug that names several subjects without its day;
 - ambiguous-stale     (warning) data/crmedr_ambiguous_slugs.json lists a slug that fewer than two current crmedr
-                      eulogies carry any more: crmedr settled it, so the entry goes.
+                      eulogies carry any more (entries linked by same_eulogy count as one): crmedr settled it,
+                      so the entry goes.
 """
 import json
 import re
@@ -70,9 +71,25 @@ def crmedr_ids(crmedr_root):
 
 
 def stale_ambiguous(ambiguous, entries):
-    """The listed slugs that fewer than two current (not deprecated) eulogies carry."""
-    current = Counter(re.sub(r"^mr:\d{4}-", "", e["id"]) for e in entries if not e.get("deprecated"))
-    return sorted(s for s in ambiguous if current[s] < 2)
+    """The listed slugs that fewer than two current (not deprecated) eulogies carry. Entries crmedr links by
+    `same_eulogy` (one eulogy printed on different days in different editions) count as one eulogy, which carries
+    every slug of its entries."""
+    current = [e for e in entries if not e.get("deprecated")]
+    parent = {e["id"]: e["id"] for e in current}
+
+    def root(i):
+        while parent[i] != i:
+            i = parent[i]
+        return i
+    for e in current:
+        for other in e.get("same_eulogy") or ():
+            if other in parent:
+                parent[root(other)] = root(e["id"])
+    slugs_of = {}
+    for i in parent:
+        slugs_of.setdefault(root(i), set()).add(re.sub(r"^mr:\d{4}-", "", i))
+    eulogies = Counter(s for slugs in slugs_of.values() for s in slugs)
+    return sorted(s for s in ambiguous if eulogies[s] < 2)
 
 
 def cecdr_owners(cecdr_root):

@@ -194,6 +194,16 @@ class AddSanctoraleTest(unittest.TestCase):
         self.assertEqual(by_id["restitutus-romae"]["litcal_keys"], ["SantaRestituta"])
         self.assertIn("SantaRestituta", self.section(self.report(registry), "Different name"))
 
+    def test_the_report_keeps_a_provisional_entry_provisional_in_every_calendar(self):
+        # a particular calendar's blessed is made provisional by curation, so the report must not say "general"
+        registry, _ = self.run_add()
+        text = self.report(registry)
+        intro = " ".join(text.split("\n## ", 1)[0].split())
+        self.assertIn("a provisional entry stays `provisional` until crmedr has its eulogy", intro)
+        section = self.section(text, "Provisional")
+        self.assertIn("in any calendar", section)
+        self.assertNotIn("general calendar", section)
+
     def test_report_lists_a_key_naming_more_subjects_than_its_eulogies(self):
         self.add_key("StsRomualdTestinus", {"it": "Santi Romualdo e Testino, abati"}, 6, 19)
         registry, _ = self.run_add()

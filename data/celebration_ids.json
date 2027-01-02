@@ -46,6 +46,26 @@
       "note": "same day, one shared word"
     },
     {
+      "id": "adelheidis-mardosewicz-et-socii",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0801-adelheidis-mardosewicz-et-socii"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlMariaStellaCompanions"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Maria Stella is Adelheidis Mardosewicz's religious name; the eulogy names the martyrs of Nowogródek together."
+    },
+    {
       "id": "agatha-catanae",
       "rite": [
         "ambrosian",
@@ -230,6 +250,45 @@
       "note": null
     },
     {
+      "id": "aloysius-beltrame-quattrocchi-et-maria-beltrame-quattrocchi",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1109-aloysius-beltrame-quattrocchi",
+        "mr:0826-maria-beltrame-quattrocchi"
+      ],
+      "title_la": null,
+      "source": "diocese:romamo_it",
+      "litcal_keys": [
+        "BeatiLuigieMariaBeltrameQuattrocchi"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Two eulogies, no joint one: crmedr's pair rule."
+    },
+    {
+      "id": "aloysius-biraghi",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "BeatoLuigiBiraghi"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+    },
+    {
       "id": "aloysius-gonzaga",
       "rite": [
         "ambrosian",
@@ -289,6 +348,24 @@
       "status": "draft",
       "match": "other-day",
       "note": null
+    },
+    {
+      "id": "aloysius-monza",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "BeatoLuigiMonza"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
     },
     {
       "id": "aloysius-orione",
@@ -537,6 +614,26 @@
       "note": null
     },
     {
+      "id": "andreas-grasset-de-saint-sauveur",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0902-ioannes-maria-du-lau-et-socii/andreas-grasset-de-saint-sauveur"
+      ],
+      "title_la": null,
+      "source": "nation:CA",
+      "litcal_keys": [
+        "BlAndreGrasset"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Celebrated alone; the eulogy is the September Martyrs' (spec rule 2: the person ID under it)."
+    },
+    {
       "id": "andreas-kim-tae-gon-et-socii",
       "rite": [
         "ambrosian",
@@ -578,6 +675,26 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "angela-salawa",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0312-angela-salawa"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlAnielaSalawa"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
     },
     {
       "id": "angeli-custodes",
@@ -640,6 +757,27 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "anna-catharina-dierk-et-socii",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0709-gregorius-grassus-et-socii/anna-catharina-dierk"
+      ],
+      "title_la": null,
+      "source": "diocese:bredad_nl",
+      "litcal_keys": [
+        "HHMariaAdolfinaengezellinnenmaagdenenmartelaressen",
+        "ZZMariaAdolfinaengezellinnenmaagdenenmartelaressen"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "The FMM sisters among Gregorius Grassus and companions; Maria Adolfina is «Anna Catharina Dierk» in crmedr. Group rule on her person ID."
     },
     {
       "id": "anna-maria-taigi",
@@ -744,6 +882,26 @@
       "status": "draft",
       "match": "same-day",
       "note": "same day, one shared word"
+    },
+    {
+      "id": "antonius-iulianus-nowowiejski-et-socii",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0528-antonius-iulianus-nowowiejski"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlAntoniNowowiejskiCompanions"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "The 108 Polish martyrs; no eulogy names them together: group rule on the first-named's eulogy."
     },
     {
       "id": "antonius-maria-claret",
@@ -875,6 +1033,24 @@
       "note": "same day, one shared word"
     },
     {
+      "id": "armida-barelli",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "BeataArmidaBarelli"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+    },
+    {
       "id": "arnoldus-janssen",
       "rite": [
         "roman"
@@ -894,6 +1070,24 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "arsenius-de-trigolo",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "BeatoArsenioDaTrigolo"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
     },
     {
       "id": "ascensio-domini",
@@ -1248,6 +1442,24 @@
       "note": null
     },
     {
+      "id": "benedictus-daswa",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "wider_region:southern-africa",
+      "litcal_keys": [
+        "BlBenedictDaswa"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+    },
+    {
       "id": "benedictus-et-socii",
       "rite": [
         "roman"
@@ -1561,24 +1773,6 @@
       "note": "same day, one shared word"
     },
     {
-      "id": "ca:andre-grasset",
-      "rite": [
-        "roman"
-      ],
-      "owner": "ca",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:CA",
-      "litcal_keys": [
-        "BlAndreGrasset"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "ca:canada-day",
       "rite": [
         "roman"
@@ -1597,24 +1791,6 @@
       "note": null
     },
     {
-      "id": "ca:emilie-tavernier-gamelin",
-      "rite": [
-        "roman"
-      ],
-      "owner": "ca",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:CA",
-      "litcal_keys": [
-        "BlEmilieTavernierGamelin"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "ca:labour-day",
       "rite": [
         "roman"
@@ -1627,60 +1803,6 @@
       "source": "nation:CA",
       "litcal_keys": [
         "LabourDay"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "ca:marguerite-d-youville",
-      "rite": [
-        "roman"
-      ],
-      "owner": "ca",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:CA",
-      "litcal_keys": [
-        "StMargueritedYouville"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "ca:marie-anne-blondin",
-      "rite": [
-        "roman"
-      ],
-      "owner": "ca",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:CA",
-      "litcal_keys": [
-        "BlMarieAnneBlondin"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "ca:nykyta-budka-and-vasyl-velychkowsky",
-      "rite": [
-        "roman"
-      ],
-      "owner": "ca",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:CA",
-      "litcal_keys": [
-        "BlNykytaBudkaVasylVelychkowsky"
       ],
       "status": "draft",
       "match": "minted",
@@ -1868,6 +1990,24 @@
       "note": "same day, one shared word"
     },
     {
+      "id": "carolus-acutis",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "BeatoCarloAcutis"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+    },
+    {
       "id": "carolus-borromeo",
       "rite": [
         "ambrosian",
@@ -1907,6 +2047,24 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "carolus-gnocchi",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "BeatoCarloGnocchi"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
     },
     {
       "id": "carolus-lwanga-et-socii",
@@ -2118,6 +2276,26 @@
       "note": null
     },
     {
+      "id": "ceslaus-breslaviae",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0715-ceslaus-breslaviae"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlCzeslaw"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+    },
+    {
       "id": "christophorus-magallanes-et-socii",
       "rite": [
         "ambrosian",
@@ -2181,6 +2359,24 @@
       "note": "same day, one shared word"
     },
     {
+      "id": "clara-fey",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:roermo_nl",
+      "litcal_keys": [
+        "ZClaravanhetArmeKindJezuzClaraFeymaagd"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+    },
+    {
       "id": "clemens-i",
       "rite": [
         "ambrosian",
@@ -2201,6 +2397,24 @@
       "status": "draft",
       "match": "same-day",
       "note": "same day, one shared word"
+    },
+    {
+      "id": "clemens-vismara",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "BeatoClementeVismara"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
     },
     {
       "id": "clementina-nengapeta-anuarite",
@@ -2514,6 +2728,26 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "david-okelo-et-gildus-irwa",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0918-david-okelo-et-gildus-irwa"
+      ],
+      "title_la": null,
+      "source": "wider_region:southern-africa",
+      "litcal_keys": [
+        "BlsDaudiOkeloJildoIrwa"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
     },
     {
       "id": "dedicatio-basilicae-lateranensis",
@@ -5480,6 +5714,24 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "eustachius-van-lieshout",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:sherto_nl",
+      "litcal_keys": [
+        "ZEustachiusvanLieshoutpriester"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
     },
     {
       "id": "eustorgius-mediolani",
@@ -13319,6 +13571,26 @@
       "note": null
     },
     {
+      "id": "florentius-kazminsky",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1216-florentius-kazminsky"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlHonoratKozminski"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Honorat is his religious name; crmedr prints «Florentius Kazminsky»."
+    },
+    {
       "id": "florianus-lauriaci",
       "rite": [
         "roman"
@@ -13339,42 +13611,6 @@
       "note": "same day, one shared word"
     },
     {
-      "id": "fr:bernadette-soubirous",
-      "rite": [
-        "roman"
-      ],
-      "owner": "fr",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:FR",
-      "litcal_keys": [
-        "StBernadetteSoubirous"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "fr:remi",
-      "rite": [
-        "roman"
-      ],
-      "owner": "fr",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:FR",
-      "litcal_keys": [
-        "StRemi"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "fr:vierge-marie-de-la-salette",
       "rite": [
         "roman"
@@ -13393,22 +13629,24 @@
       "note": null
     },
     {
-      "id": "fr:yves",
+      "id": "francisca-de-siedliska",
       "rite": [
         "roman"
       ],
-      "owner": "fr",
-      "kind": "particular",
+      "owner": null,
+      "kind": "sanctorale",
       "cathopedia": null,
-      "martyrology": [],
+      "martyrology": [
+        "mr:1121-francisca-de-siedliska"
+      ],
       "title_la": null,
-      "source": "nation:FR",
+      "source": "nation:PL",
       "litcal_keys": [
-        "StYves"
+        "BlMariaSiedliska"
       ],
       "status": "draft",
-      "match": "minted",
-      "note": null
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
     },
     {
       "id": "francisca-romae",
@@ -13538,6 +13776,24 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "franciscus-spoto",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:agrige_it",
+      "litcal_keys": [
+        "BeatoFrancescoSpoto"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
     },
     {
       "id": "franciscus-xavier",
@@ -13844,6 +14100,26 @@
       "note": null
     },
     {
+      "id": "gratia-de-catharo",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1109-gratia-de-catharo"
+      ],
+      "title_la": null,
+      "source": "nation:HR",
+      "litcal_keys": [
+        "BlessedGracijaKotorski"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+    },
+    {
       "id": "gregorius-agrigenti",
       "rite": [
         "roman"
@@ -13971,6 +14247,26 @@
       "note": null
     },
     {
+      "id": "hedwigis-cracoviae",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0717-hedwigis-cracoviae"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StJadwigaQueen"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
+    },
+    {
       "id": "hedwigis-trebnicensis",
       "rite": [
         "ambrosian",
@@ -13990,6 +14286,24 @@
       "status": "draft",
       "match": "same-day",
       "note": "same day, one shared word"
+    },
+    {
+      "id": "henrica-alfieri",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "BeataEnrichettaAlfieri"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
     },
     {
       "id": "henricus-imperator",
@@ -14097,6 +14411,26 @@
       "note": "same day, one shared word"
     },
     {
+      "id": "hilarus-papa",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0228-hilarus-papa"
+      ],
+      "title_la": null,
+      "source": "diocese:romamo_it",
+      "litcal_keys": [
+        "SantoIlaro"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
+    },
+    {
       "id": "hildegardis-bingii",
       "rite": [
         "ambrosian",
@@ -14177,58 +14511,44 @@
       "note": null
     },
     {
-      "id": "hr:gracija-kotorski",
+      "id": "hubertus-tungrensis",
       "rite": [
         "roman"
       ],
-      "owner": "hr",
-      "kind": "particular",
+      "owner": null,
+      "kind": "sanctorale",
       "cathopedia": null,
-      "martyrology": [],
+      "martyrology": [
+        "mr:0530-hubertus-tungrensis"
+      ],
       "title_la": null,
-      "source": "nation:HR",
+      "source": "diocese:bredad_nl",
       "litcal_keys": [
-        "BlessedGracijaKotorski"
+        "HHubertusbisschop"
       ],
       "status": "draft",
-      "match": "minted",
-      "note": null
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
     },
     {
-      "id": "hr:marko-krizevcanin",
+      "id": "hyacinthus-cracoviae",
       "rite": [
         "roman"
       ],
-      "owner": "hr",
-      "kind": "particular",
+      "owner": null,
+      "kind": "sanctorale",
       "cathopedia": null,
-      "martyrology": [],
+      "martyrology": [
+        "mr:0815-hyacinthus-cracoviae"
+      ],
       "title_la": null,
-      "source": "nation:HR",
+      "source": "nation:PL",
       "litcal_keys": [
-        "StMarkofKrizevci"
+        "StHyacinthPoland"
       ],
       "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "hr:miroslav-bulesic",
-      "rite": [
-        "roman"
-      ],
-      "owner": "hr",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:HR",
-      "litcal_keys": [
-        "BlessedMiroslavBulesic"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
     },
     {
       "id": "iacobus-apostolus",
@@ -14271,6 +14591,26 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "iacobus-strepa",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1020-iacobus-strepa"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlJakubStrzemie"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
     },
     {
       "id": "ianuarius-beneventanus",
@@ -14600,6 +14940,46 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "ioannes-baptista-mazzucconi",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0907-ioannes-baptista-mazzucconi"
+      ],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "BeatoGiovanniMazzucconi"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+    },
+    {
+      "id": "ioannes-beyzym",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1002-ioannes-beyzym"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlJanBeyzym"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
     },
     {
       "id": "ioannes-bosco",
@@ -15063,6 +15443,46 @@
       "note": null
     },
     {
+      "id": "iolenta-gnesnae",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0611-iolenta-gnesnae"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlJolanta"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+    },
+    {
+      "id": "iordanus-ansalone-et-thomas-hioji-rokuzayemon-nishi",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1117-iordanus-ansalone-et-thomas-hioji-rokuzayemon-nishi"
+      ],
+      "title_la": null,
+      "source": "diocese:agrige_it",
+      "litcal_keys": [
+        "SanGiacintoGiordanoAnsaloneECompagniMartiri"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Agrigento's «e compagni» taken as the eulogy's pair; check whether it means the 16 martyrs of Japan."
+    },
+    {
       "id": "iosaphat-kuncewicz",
       "rite": [
         "ambrosian",
@@ -15127,6 +15547,24 @@
       "note": null
     },
     {
+      "id": "iosepha-stenmanns",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:roermo_nl",
+      "litcal_keys": [
+        "ZJosefaStenmannsmaagd"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+    },
+    {
       "id": "iosephina-bakhita",
       "rite": [
         "ambrosian",
@@ -15168,6 +15606,26 @@
       "note": null
     },
     {
+      "id": "iosephus-bilczewski",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0320-iosephus-bilczewski"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StJozefBilczewski"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+    },
+    {
       "id": "iosephus-de-calasanz",
       "rite": [
         "ambrosian",
@@ -15207,6 +15665,26 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "iosephus-kalinowski",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1115-iosephus-kalinowski"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StRafalKalinowski"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Rafał is his religious name; crmedr prints «Iosephus Kalinowski»."
     },
     {
       "id": "iosephus-maria-escriva-de-balaguer",
@@ -15251,6 +15729,26 @@
       "status": "draft",
       "match": "other-day",
       "note": null
+    },
+    {
+      "id": "iosephus-sebastianus-pelczar",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0328-iosephus-sebastianus-pelczar"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StJozefSebastianPelczar"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
     },
     {
       "id": "irenaeus-lugdunensis",
@@ -15336,42 +15834,6 @@
       "note": "same day, one shared word"
     },
     {
-      "id": "it-agrigento:francesco-spoto",
-      "rite": [
-        "roman"
-      ],
-      "owner": "it-agrigento",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:agrige_it",
-      "litcal_keys": [
-        "BeatoFrancescoSpoto"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-agrigento:giacinto-giordano-ansalone-e-compagni-martiri",
-      "rite": [
-        "roman"
-      ],
-      "owner": "it-agrigento",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:agrige_it",
-      "litcal_keys": [
-        "SanGiacintoGiordanoAnsaloneECompagniMartiri"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "it-agrigento:m-v-della-mercede",
       "rite": [
         "roman"
@@ -15402,24 +15864,6 @@
       "source": "diocese:agrige_it",
       "litcal_keys": [
         "MariaMadreDellaChiesa"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-agrigento:pancrazio",
-      "rite": [
-        "roman"
-      ],
-      "owner": "it-agrigento",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:agrige_it",
-      "litcal_keys": [
-        "SanPancrazio"
       ],
       "status": "draft",
       "match": "minted",
@@ -15480,114 +15924,6 @@
       "note": null
     },
     {
-      "id": "it-milano:armida-barelli",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "BeataArmidaBarelli"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-milano:arsenio-da-trigolo",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "BeatoArsenioDaTrigolo"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-milano:carlo-acutis",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "BeatoCarloAcutis"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-milano:carlo-gnocchi",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "BeatoCarloGnocchi"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-milano:clemente-vismara",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "BeatoClementeVismara"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-milano:enrichetta-alfieri",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "BeataEnrichettaAlfieri"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "it-milano:gerardo-da-monza",
       "rite": [
         "ambrosian"
@@ -15600,168 +15936,6 @@
       "source": "diocese:milano_it",
       "litcal_keys": [
         "SanGerardoDaMonza"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-milano:giovanni-mazzucconi",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "BeatoGiovanniMazzucconi"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-milano:luigi-biraghi",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "BeatoLuigiBiraghi"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-milano:luigi-monza",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "BeatoLuigiMonza"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-milano:mario-ciceri",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "BeatoMarioCiceri"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-milano:samuele-marzorati",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "BeatoSamueleMarzorati"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-milano:serafino-morazzone",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "BeatoSerafinoMorazzone"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-milano:tecla",
-      "rite": [
-        "ambrosian"
-      ],
-      "owner": "it-milano",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:milano_it",
-      "litcal_keys": [
-        "SantaTecla"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-roma:ilaro",
-      "rite": [
-        "roman"
-      ],
-      "owner": "it-roma",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:romamo_it",
-      "litcal_keys": [
-        "SantoIlaro"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "it-roma:luigi-e-maria-beltrame-quattrocchi",
-      "rite": [
-        "roman"
-      ],
-      "owner": "it-roma",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:romamo_it",
-      "litcal_keys": [
-        "BeatiLuigieMariaBeltrameQuattrocchi"
       ],
       "status": "draft",
       "match": "minted",
@@ -15957,6 +16131,26 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "ivo-trecorii",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0519-ivo-trecorii"
+      ],
+      "title_la": null,
+      "source": "nation:FR",
+      "litcal_keys": [
+        "StYves"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
     },
     {
       "id": "kinga-sandeciae",
@@ -16185,6 +16379,46 @@
       "status": "draft",
       "match": "same-day",
       "note": "same day, one shared word"
+    },
+    {
+      "id": "liduina-schiedami",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0414-liduina-schiedami"
+      ],
+      "title_la": null,
+      "source": "nation:NL",
+      "litcal_keys": [
+        "HLidwina"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+    },
+    {
+      "id": "liudgerus-monasteriensis",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0326-liudgerus-monasteriensis"
+      ],
+      "title_la": null,
+      "source": "diocese:grolee_nl",
+      "litcal_keys": [
+        "HLudgerbisschop"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
     },
     {
       "id": "lucas-evangelista",
@@ -16455,6 +16689,26 @@
       "note": null
     },
     {
+      "id": "marcus-crisini",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0907-marcus-crisini-et-socii/marcus-crisini"
+      ],
+      "title_la": null,
+      "source": "nation:HR",
+      "litcal_keys": [
+        "StMarkofKrizevci"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Celebrated alone; the eulogy is the three martyrs of Košice (spec rule 2: the person ID under it)."
+    },
+    {
       "id": "marcus-evangelista",
       "rite": [
         "ambrosian",
@@ -16560,6 +16814,26 @@
       "note": null
     },
     {
+      "id": "maria-aemilia-tavernier",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0923-maria-aemilia-tavernier"
+      ],
+      "title_la": null,
+      "source": "nation:CA",
+      "litcal_keys": [
+        "BlEmilieTavernierGamelin"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+    },
+    {
       "id": "maria-anna-sala",
       "rite": [
         "ambrosian"
@@ -16578,6 +16852,26 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "maria-bernarda-soubirous",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0416-maria-bernarda-soubirous"
+      ],
+      "title_la": null,
+      "source": "nation:FR",
+      "litcal_keys": [
+        "StBernadetteSoubirous"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
     },
     {
       "id": "maria-de-fatima",
@@ -16831,6 +17125,26 @@
       "note": null
     },
     {
+      "id": "maria-margarita-d-youville",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:1223-maria-margarita-d-youville"
+      ],
+      "title_la": null,
+      "source": "nation:CA",
+      "litcal_keys": [
+        "StMargueritedYouville"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
+    },
+    {
       "id": "maria-perdolens",
       "rite": [
         "ambrosian",
@@ -16915,6 +17229,44 @@
       "note": null
     },
     {
+      "id": "maria-stella-soureau-blondin",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0102-maria-stella-soureau-blondin"
+      ],
+      "title_la": null,
+      "source": "nation:CA",
+      "litcal_keys": [
+        "BlMarieAnneBlondin"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+    },
+    {
+      "id": "maria-teresia-a-sancto-ioseph-tauscher",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:roermo_nl",
+      "litcal_keys": [
+        "ZMariaTeresavandeHJozefAnnaMariaTauschermaagd"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+    },
+    {
       "id": "maria-teresia-ledochowska",
       "rite": [
         "roman"
@@ -16952,6 +17304,24 @@
       "status": "provisional",
       "match": "minted",
       "note": null
+    },
+    {
+      "id": "marius-ciceri",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "BeatoMarioCiceri"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
     },
     {
       "id": "martha-bethaniae",
@@ -17169,6 +17539,26 @@
       "note": "same day, one shared word"
     },
     {
+      "id": "melchior-grodziecki",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0907-marcus-crisini-et-socii/melchior-grodziecki"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StMelchiorGrodziecki"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Celebrated alone; the eulogy is the three martyrs of Košice (spec rule 2: the person ID under it)."
+    },
+    {
       "id": "memoria-sanctae-mariae-in-sabbato",
       "rite": [
         "roman"
@@ -17319,6 +17709,24 @@
       "status": "draft",
       "match": "other-day",
       "note": null
+    },
+    {
+      "id": "miroslaus-bulesic",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:HR",
+      "litcal_keys": [
+        "BlessedMiroslavBulesic"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
     },
     {
       "id": "missa-chrismatis",
@@ -17487,6 +17895,27 @@
       "note": null
     },
     {
+      "id": "nicetas-budka-et-basilius-velyckovskyj",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0928-nicetas-budka",
+        "mr:0630-basilius-velyckovskyj"
+      ],
+      "title_la": null,
+      "source": "nation:CA",
+      "litcal_keys": [
+        "BlNykytaBudkaVasylVelychkowsky"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Two eulogies, no joint one: crmedr's pair rule."
+    },
+    {
       "id": "nicolaus-i",
       "rite": [
         "roman"
@@ -17548,61 +17977,6 @@
       "note": "same day, one shared word"
     },
     {
-      "id": "nl-breda:hubertus",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-breda",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:bredad_nl",
-      "litcal_keys": [
-        "HHubertusbisschop"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-breda:maria-adolfina-en-gezellinnen",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-breda",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:bredad_nl",
-      "litcal_keys": [
-        "HHMariaAdolfinaengezellinnenmaagdenenmartelaressen",
-        "ZZMariaAdolfinaengezellinnenmaagdenenmartelaressen"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-groningen-leeuwarden:ludger",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-groningen-leeuwarden",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:grolee_nl",
-      "litcal_keys": [
-        "HLudgerbisschop"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "nl-haarlem-amsterdam:mirakel-van-het-h-sacrament-te-amsterdam",
       "rite": [
         "roman"
@@ -17657,42 +18031,6 @@
       "note": null
     },
     {
-      "id": "nl-roermond:clara-van-het-arme-kind-jezuz-clara-fey",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-roermond",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:roermo_nl",
-      "litcal_keys": [
-        "ZClaravanhetArmeKindJezuzClaraFeymaagd"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-roermond:josefa-stenmanns",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-roermond",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:roermo_nl",
-      "litcal_keys": [
-        "ZJosefaStenmannsmaagd"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "nl-roermond:maagd-maria-sterre-der-zee",
       "rite": [
         "roman"
@@ -17705,24 +18043,6 @@
       "source": "diocese:roermo_nl",
       "litcal_keys": [
         "HeiligeMaagdMariaSterrederZee"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-roermond:maria-teresa-van-de-h-jozef-anna-maria-tauscher",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-roermond",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:roermo_nl",
-      "litcal_keys": [
-        "ZMariaTeresavandeHJozefAnnaMariaTauschermaagd"
       ],
       "status": "draft",
       "match": "minted",
@@ -17765,42 +18085,6 @@
       "note": null
     },
     {
-      "id": "nl-rotterdam:swietbert",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-rotterdam",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:rotter_nl",
-      "litcal_keys": [
-        "HSwietbertbisschop"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl-s-hertogenbosch:eustachius-van-lieshout",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-s-hertogenbosch",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:sherto_nl",
-      "litcal_keys": [
-        "ZEustachiusvanLieshoutpriester"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "nl-s-hertogenbosch:maagd-maria-zoete-moeder-van-den-bosch",
       "rite": [
         "roman"
@@ -17837,24 +18121,6 @@
       "note": null
     },
     {
-      "id": "nl-s-hertogenbosch:odulfus",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl-s-hertogenbosch",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "diocese:sherto_nl",
-      "litcal_keys": [
-        "HOdulfuspriester"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "nl-utrecht:alle-hh-bisschoppen-van-utrecht",
       "rite": [
         "roman"
@@ -17885,24 +18151,6 @@
       "source": "nation:NL",
       "litcal_keys": [
         "Verkondigers"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "nl:lidwina",
-      "rite": [
-        "roman"
-      ],
-      "owner": "nl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:NL",
-      "litcal_keys": [
-        "HLidwina"
       ],
       "status": "draft",
       "match": "minted",
@@ -17988,6 +18236,26 @@
       "status": "draft",
       "match": "same-day",
       "note": "same day, one shared word"
+    },
+    {
+      "id": "odulphus-ultraiecti",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0612-odulphus-ultraiecti"
+      ],
+      "title_la": null,
+      "source": "diocese:sherto_nl",
+      "litcal_keys": [
+        "HOdulfuspriester"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
     },
     {
       "id": "omnes-sancti",
@@ -18091,6 +18359,26 @@
       "status": "draft",
       "match": "same-day",
       "note": "same day, one shared word"
+    },
+    {
+      "id": "pancratius-tauromenii",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0403-pancratius-tauromenii"
+      ],
+      "title_la": null,
+      "source": "diocese:agrige_it",
+      "litcal_keys": [
+        "SanPancrazio"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
     },
     {
       "id": "pantaleon-nicomediae",
@@ -18633,276 +18921,6 @@
       "note": null
     },
     {
-      "id": "pl:andrzej-swierad-i-benedykt",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StsAndrewZoerardBenedict"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:aniela-salawa",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlAnielaSalawa"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:antoni-julian-nowowiejski",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlAntoniNowowiejskiCompanions"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:czeslaw",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlCzeslaw"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:honorat-kozminski",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlHonoratKozminski"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:jacek",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StHyacinthPoland"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:jadwiga-krolowa",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StJadwigaQueen"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:jakub-strzemie",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlJakubStrzemie"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:jan-beyzym",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlJanBeyzym"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:jolanta",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlJolanta"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:jozef-bilczewski",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StJozefBilczewski"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:jozef-sebastian-pelczar",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StJozefSebastianPelczar"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:maria-od-pana-jezusa-dobrego-pasterza",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlMariaSiedliska"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:maria-stella-i-towarzyszki",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlMariaStellaCompanions"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:melchior-grodziecki",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StMelchiorGrodziecki"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
       "id": "pl:najswietsza-maryja-panna-czestochowska",
       "rite": [
         "roman"
@@ -18951,114 +18969,6 @@
       "source": "nation:PL",
       "litcal_keys": [
         "OurLadyHelpOfChristians"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:rafal-kalinowski",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StRafalKalinowski"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:stefan-wyszynski",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlStefanWyszynski"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:wincenty-kadlubek",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlWincentyKadlubek"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:wincenty-lewoniuk-i-towarzysze",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "BlWincentyLewoniukCompanions"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:zdzislawa",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StZdislava"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "pl:zygmunt-gorazdowski",
-      "rite": [
-        "roman"
-      ],
-      "owner": "pl",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "nation:PL",
-      "litcal_keys": [
-        "StZygmuntGorazdowski"
       ],
       "status": "draft",
       "match": "minted",
@@ -19213,6 +19123,26 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "remigius-remorum",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0113-remigius-remorum"
+      ],
+      "title_la": null,
+      "source": "nation:FR",
+      "litcal_keys": [
+        "StRemi"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
     },
     {
       "id": "restituta",
@@ -20945,6 +20875,26 @@
       "note": null
     },
     {
+      "id": "samuel-marzoratus",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0303-liberatus-weiss-et-socii/samuel-marzoratus"
+      ],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "BeatoSamueleMarzorati"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Celebrated alone; the eulogy is Liberatus Weiss and companions (spec rule 2: the person ID under it)."
+    },
+    {
       "id": "sancta-familia",
       "rite": [
         "roman"
@@ -21127,6 +21077,24 @@
       "note": null
     },
     {
+      "id": "seraphinus-morazzone",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "BeatoSerafinoMorazzone"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+    },
+    {
       "id": "servatius-tungrensis",
       "rite": [
         "roman"
@@ -21165,6 +21133,26 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "sigismundus-gorazdowski",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0101-sigismundus-gorazdowski"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StZygmuntGorazdowski"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
     },
     {
       "id": "silvester-i",
@@ -21323,42 +21311,6 @@
       "source": "wider_region:southern-africa",
       "litcal_keys": [
         "AllSaintsOfAfrica"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "southern-africa:benedict-daswa",
-      "rite": [
-        "roman"
-      ],
-      "owner": "southern-africa",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "wider_region:southern-africa",
-      "litcal_keys": [
-        "BlBenedictDaswa"
-      ],
-      "status": "draft",
-      "match": "minted",
-      "note": null
-    },
-    {
-      "id": "southern-africa:daudi-okelo-and-blessed-jildo-irwa",
-      "rite": [
-        "roman"
-      ],
-      "owner": "southern-africa",
-      "kind": "particular",
-      "cathopedia": null,
-      "martyrology": [],
-      "title_la": null,
-      "source": "wider_region:southern-africa",
-      "litcal_keys": [
-        "BlsDaudiOkeloJildoIrwa"
       ],
       "status": "draft",
       "match": "minted",
@@ -21524,6 +21476,44 @@
       "note": "same day, one shared word"
     },
     {
+      "id": "stephanus-wyszynski",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlStefanWyszynski"
+      ],
+      "status": "provisional",
+      "match": "curated",
+      "note": "Beatified or canonized after the 2004 Martyrology, no eulogy in crmedr yet (spec rule 7): provisional, Latin form by crmedr's rules until the Dicastery's eulogy settles it."
+    },
+    {
+      "id": "suitbertus-werdae",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0301-suitbertus-werdae"
+      ],
+      "title_la": null,
+      "source": "diocese:rotter_nl",
+      "litcal_keys": [
+        "HSwietbertbisschop"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name)."
+    },
+    {
       "id": "syrus-papiae",
       "rite": [
         "ambrosian"
@@ -21608,6 +21598,26 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "thecla",
+      "rite": [
+        "ambrosian"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0923-thecla"
+      ],
+      "title_la": null,
+      "source": "diocese:milano_it",
+      "litcal_keys": [
+        "SantaTecla"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Thecla of Iconium, titular of Milan's old cathedral."
     },
     {
       "id": "thomas-apostolus",
@@ -21995,6 +22005,46 @@
       "note": null
     },
     {
+      "id": "vincentius-kadlubek",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0308-vincentius-kadlubek"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlWincentyKadlubek"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+    },
+    {
+      "id": "vincentius-lewoniuk-et-socii",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0124-vincentius-lewoniuk-et-socii"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "BlWincentyLewoniukCompanions"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+    },
+    {
       "id": "vincentius-pallotti",
       "rite": [
         "roman"
@@ -22161,6 +22211,26 @@
       "note": null
     },
     {
+      "id": "zdislava-gablonae",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0101-zdislava-gablonae"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StZdislava"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
+    },
+    {
       "id": "zeno-veronae",
       "rite": [
         "ambrosian",
@@ -22180,6 +22250,26 @@
       "status": "draft",
       "match": "same-day",
       "note": null
+    },
+    {
+      "id": "zoerardus-et-benedictus",
+      "rite": [
+        "roman"
+      ],
+      "owner": null,
+      "kind": "sanctorale",
+      "cathopedia": null,
+      "martyrology": [
+        "mr:0717-zoerardus-et-benedictus"
+      ],
+      "title_la": null,
+      "source": "nation:PL",
+      "litcal_keys": [
+        "StsAndrewZoerardBenedict"
+      ],
+      "status": "draft",
+      "match": "curated",
+      "note": "Eulogy found under its Latin name; the matcher missed it (vernacular name, another day)."
     }
   ]
 }

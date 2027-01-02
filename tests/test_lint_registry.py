@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from litcal_inventory import build_inventory  # noqa: E402
-from lint_registry import lint, load_registry, save_registry  # noqa: E402
+from lint_registry import lint, load_registry, save_registry, stale_ambiguous  # noqa: E402
 
 FIX = ROOT / "tests" / "fixtures"
 CRMEDR = FIX / "crmedr"
@@ -203,6 +203,25 @@ class LintTest(unittest.TestCase):
         stale = sorted((f.level, f.message.split("'")[1]) for f in findings if f.code == "ambiguous-stale")
         # ioannes-bonus still names two current eulogies; petrus-claver one; circumcisio-domini only a deprecated one.
         self.assertEqual(stale, [("warning", "circumcisio-domini"), ("warning", "petrus-claver")])
+
+    def test_one_eulogy_printed_on_two_days_is_not_ambiguous(self):
+        # Durando: 10 June in the Latin print, 10 December in the CEI edition, linked by same_eulogy
+        entries = [
+            {"id": "mr:0610-marcus-antonius-durando", "same_eulogy": ["mr:1210-marcus-antonius-durando"]},
+            {"id": "mr:1210-marcus-antonius-durando", "same_eulogy": ["mr:0610-marcus-antonius-durando"]},
+            {"id": "mr:0101-testinus"}, {"id": "mr:0202-testinus"},
+        ]
+        self.assertEqual(stale_ambiguous(["marcus-antonius-durando", "testinus"], entries),
+                         ["marcus-antonius-durando"])
+
+    def test_a_linked_eulogy_counts_for_every_slug_it_carries_in_any_order(self):
+        entries = [
+            {"id": "mr:0101-testinus", "same_eulogy": ["mr:0202-alias"]},
+            {"id": "mr:0202-alias", "same_eulogy": ["mr:0101-testinus"]},
+            {"id": "mr:0303-testinus"},
+        ]
+        self.assertEqual(stale_ambiguous(["testinus"], entries), [])
+        self.assertEqual(stale_ambiguous(["testinus"], list(reversed(entries))), [])
 
     def test_save_registry_is_stable(self):
         with tempfile.TemporaryDirectory() as tmp:
