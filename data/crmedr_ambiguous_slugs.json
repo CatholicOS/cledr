@@ -1,10 +1,4 @@
 {
   "$comment": "crmedr slugs that name more than one subject once the MMDD- day is dropped. CLEDR does not adopt one silently: the linter warns, and the slug is settled in crmedr (CatholicOS/crmedr#324).",
-  "slugs": [
-    {
-      "slug": "marcus-antonius-durando",
-      "status": "to confirm",
-      "issue": "CatholicOS/crmedr#324"
-    }
-  ]
+  "slugs": []
 }
